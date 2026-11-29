@@ -112,7 +112,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
  if(!matchMedia('(max-width:640px)').matches) return;
  const nav=document.querySelector('.fd .jump'); if(!nav) return;
  const names={'takeaways-sec':'Key takeaways'}; nav.querySelectorAll('a').forEach(a=>names[a.getAttribute('href').slice(1)]=a.textContent);
- const groups=[['This week',['weekplan','recovery']],['Load and fitness',['load','fitnote','stress','intensity','hrzones']],['Power and FTP',['zones','zonetime','pro','power','pdcurve','sweetspot','efficiency','durability','indoor','climbs']],['Goal and plan',['goal','wkg','retest','tests','coach']],['Season so far',['takeaways-sec','ytd','trends']],['About the data',['data']]];
+ const groups=[['This week',['weekplan','recovery']],['Load and fitness',['load','fitnote','form','stress','intensity','hrzones']],['Power and FTP',['zones','zonetime','weekzones','intervals','pro','power','pdcurve','sweetspot','efficiency','durability','indoor','climbs']],['Goal and plan',['goal','wkg','retest','tests','coach']],['Season so far',['takeaways-sec','ytd','trends']],['About the data',['data']]];
  const root=document.querySelector('.fd'); const kpi=document.getElementById('kpi-top'); let anchor=kpi||nav;
  nav.replaceChildren();
  groups.forEach(([g,ids],gi)=>{
@@ -396,6 +396,19 @@ body{background:var(--bg)!important;color:var(--ink);padding:0!important;font-fa
 .zleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2)}
 .zleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .zleg b{color:var(--ink)}
+#intervals td.wrap{min-width:0}
+#form td:first-child,#form th:first-child{white-space:nowrap}
+@media (max-width:640px){#form .pt th:nth-child(4),#form .pt td:nth-child(4),#form .pt th:nth-child(5),#form .pt td:nth-child(5),#form .pt th:nth-child(7),#form .pt td:nth-child(7){display:none}#form .pt{min-width:0!important;width:100%}#form .pt td.wrap{min-width:0}#form .pt td,#form .pt th{padding-left:6px;padding-right:6px}}
+.zsum.fine,.fine{font-size:12.5px;color:var(--ink-2);opacity:.9}
+.pt tr.now td{background:var(--panel-2)}
+.pt .chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:99px;background:var(--accent);color:#fff;margin-left:4px;vertical-align:1px}
+.ivs{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:6px}
+.ivc{font-size:12px;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.ivc.a{background:rgba(239,100,32,.16);color:var(--accent-ink)}
+.ivc.b{background:rgba(59,127,196,.16);color:#3b7fc4}
+#form .psvg .l1{stroke:var(--accent)}
+#form .lg .k1{background:var(--accent)}#form .lg .k2{background:repeating-linear-gradient(90deg,#2a78d6 0 5px,transparent 5px 8px)}
+
 .zsum{font-size:14px!important}
 @media (max-width:640px){.zbar,.zu,.zp{display:none}.zt-t th.zbar,.zt-t th.zu,.zt-t th.zp{display:none}
  .zt-t td{padding:13px 4px!important;font-size:15px}.zt-t td b{font-size:17px}.zt-t td:first-child b{font-size:16px}
@@ -440,7 +453,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
     <p class="lede dash-skeleton" data-source="notes" data-field="text" data-where="key=headline-1">—</p>
   </header>
     <nav class="jump" aria-label="Sections">
-      <a href="#ytd">Year to date</a><a href="#trends">Monthly trends</a><a href="#load">Load</a><a href="#fitnote">Fitness events</a><a href="#stress">Ramp and stress</a><a href="#recovery">Recovery</a><a href="#intensity">Intensity</a><a href="#hrzones">Intensity by HR</a><a href="#weekplan">Plan vs actual</a><a href="#zones">Power zones</a><a href="#zonetime">Time in zones</a><a href="#pro">Pro metrics</a><a href="#power">Power</a><a href="#pdcurve">Power curve</a><a href="#sweetspot">Sweet spot</a><a href="#efficiency">Efficiency</a><a href="#durability">Durability</a><a href="#indoor">Indoor</a><a href="#climbs">Climbs</a><a href="#goal">Gap to goal</a><a href="#wkg">Weight</a><a href="#retest">FTP retest</a><a href="#tests">Test calendar</a><a href="#coach">Coaching plan</a><a href="#data">Data notes</a>
+      <a href="#ytd">Year to date</a><a href="#trends">Monthly trends</a><a href="#load">Load</a><a href="#fitnote">Fitness events</a><a href="#form">Form forecast</a><a href="#stress">Ramp and stress</a><a href="#recovery">Recovery</a><a href="#intensity">Intensity</a><a href="#hrzones">Intensity by HR</a><a href="#weekplan">Plan vs actual</a><a href="#zones">Power zones</a><a href="#zonetime">Time in zones</a><a href="#weekzones">Weekly zones</a><a href="#intervals">Intervals</a><a href="#pro">Pro metrics</a><a href="#power">Power</a><a href="#pdcurve">Power curve</a><a href="#sweetspot">Sweet spot</a><a href="#efficiency">Efficiency</a><a href="#durability">Durability</a><a href="#indoor">Indoor</a><a href="#climbs">Climbs</a><a href="#goal">Gap to goal</a><a href="#wkg">Weight</a><a href="#retest">FTP retest</a><a href="#tests">Test calendar</a><a href="#coach">Coaching plan</a><a href="#data">Data notes</a>
     </nav>
 
   <div class="tiles" id="kpi-top">

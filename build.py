@@ -406,11 +406,178 @@ def zones_section():
           f'<h2 id="zq-h">Where your last 28 days of riding went</h2></div>{tz}</section>') if tz else ''
     return zs + zt
 
+
+# ---- Form zones + forecast, weekly time in zones, auto-detected intervals
+import re as _re
+FORM_BANDS = [  # lower, upper, label, colour (same bands as intervals.icu)
+    (20, 60, 'Transition', '#d9a21f'), (5, 20, 'Fresh', '#3b9ac4'), (-10, 5, 'Grey zone', '#9a938c'),
+    (-30, -10, 'Optimal', '#3fa37a'), (-80, -30, 'High risk', '#d9483b')]
+
+def form_label(v):
+    for lo, hi, lab, _ in FORM_BANDS:
+        if lo <= v < hi: return lab
+    return 'Transition' if v >= 60 else 'High risk'
+
+def est_tss(r):
+    """Estimated TSS for a planned day: hours x (NP cap / FTP)^2. The NP cap in the plan text is an upper limit."""
+    if r['type'] == 'rest' or not r.get('planned_h_max'): return 0.0, ''
+    pl = r['plan'].lower()
+    if 'ftp test' in pl or 'ftp retest' in pl: return 95.0, 'test, estimated'
+    m = _re.search(r'np ≤(\d+)', pl)
+    if not m: return 0.0, 'no NP cap in plan, counted as 0'
+    return r['planned_h_max'] * (int(m.group(1)) / FTP) ** 2 * 100, 'at the NP cap'
+
+def form_section():
+    hist = [r for r in fd if r['date'] >= '2026-08-01']
+    c, a = fd[-1]['ctl'], fd[-1]['atl']
+    fc = []
+    for r in week:
+        if r['date'] <= fd[-1]['date'] or r['status'] != 'upcoming': continue
+        l, how = est_tss(r)
+        c += (l - c) / 42; a += (l - a) / 7
+        fc.append(dict(date=r['date'], load=l, how=how, ctl=c, atl=a, tsb=c - a, short=r.get('short') or r['plan'][:30]))
+    W, Hh, l_, r_, t_, b_ = 640, 280, 40, 78, 12, 28
+    n_f = len(fc)
+    d0 = D(hist[0]['date']); d1 = D(fc[-1]['date']) if fc else D(hist[-1]['date'])
+    span = max((d1 - d0).days, 1)
+    vals = [x['tsb'] for x in hist] + [x['tsb'] for x in fc]
+    ylo, yhi = min(-35, min(vals) - 5), max(25, max(vals) + 5)
+    sx = lambda d: l_ + (D(d) - d0).days / span * (W - l_ - r_)
+    sy = lambda v: t_ + (1 - (v - ylo) / (yhi - ylo)) * (Hh - t_ - b_)
+    o = [f'<svg viewBox="0 0 {W} {Hh}" width="100%" role="img" aria-label="Form (TSB) with fresh, grey, optimal and high-risk bands" class="psvg">']
+    for lo, hi, lab, col in FORM_BANDS:
+        top, bot = min(hi, yhi), max(lo, ylo)
+        if top <= bot: continue
+        o.append(f'<rect x="{l_}" y="{sy(top):.1f}" width="{W - l_ - r_}" height="{sy(bot) - sy(top):.1f}" fill="{col}" opacity=".16"/>')
+        o.append(f'<text x="{W - r_ + 6}" y="{(sy(top) + sy(bot)) / 2 + 4:.1f}" class="ax">{lab}</text>')
+    for v in range(int(-30), int(yhi) + 1, 10):
+        if v < ylo: continue
+        o.append(f'<line x1="{l_}" x2="{W - r_}" y1="{sy(v):.1f}" y2="{sy(v):.1f}" class="g"/><text x="{l_ - 6}" y="{sy(v) + 4:.1f}" text-anchor="end" class="ax">{v:+d}</text>')
+    m = d0.replace(day=1)
+    while m <= d1:
+        if m >= d0:
+            o.append(f'<text x="{sx(m.isoformat()):.1f}" y="{Hh - 8}" class="ax">{m:%b}</text>')
+        m = (m.replace(day=28) + dt.timedelta(5)).replace(day=1)
+    o.append('<path d="M' + ' L'.join(f'{sx(x["date"]):.1f},{sy(x["tsb"]):.1f}' for x in hist) + '" class="l1"/>')
+    if fc:
+        pts = [hist[-1]] + fc
+        o.append('<path d="M' + ' L'.join(f'{sx(x["date"]):.1f},{sy(x["tsb"]):.1f}' for x in pts) + '" fill="none" stroke="#2a78d6" stroke-width="2.5" stroke-dasharray="6 5"/>')
+        for x in fc:
+            o.append(f'<circle cx="{sx(x["date"]):.1f}" cy="{sy(x["tsb"]):.1f}" r="3.5" fill="#2a78d6"><title>{fday(x["date"])}: form {x["tsb"]:+.0f}</title></circle>')
+        o.append(f'<line x1="{sx(hist[-1]["date"]):.1f}" x2="{sx(hist[-1]["date"]):.1f}" y1="{t_}" y2="{Hh - b_}" class="ref"/>')
+    o.append('</svg>')
+    chart = ''.join(o)
+    last = hist[-1]
+    rows = [f'<tr class="now"><td>{fday(last["date"])} <span class="chip">now</span></td><td class="wrap">Actual</td><td class="n">{last["load"]:.0f}</td>'
+            f'<td class="n">{last["ctl"]:.0f}</td><td class="n">{last["atl"]:.0f}</td><td class="n"><b>{last["tsb"]:+.0f}</b></td><td>{form_label(last["tsb"])}</td></tr>']
+    for x in fc:
+        rows.append(f'<tr><td>{fday(x["date"])}</td><td class="wrap">{_h.escape(x["short"])}</td><td class="n">{x["load"]:.0f}</td>'
+                    f'<td class="n">{x["ctl"]:.0f}</td><td class="n">{x["atl"]:.0f}</td><td class="n"><b>{x["tsb"]:+.0f}</b></td><td>{form_label(x["tsb"])}</td></tr>')
+    tbl = ('<div class="tbl"><table class="pt"><thead><tr><th>Day</th><th>Planned</th><th class="n">TSS</th><th class="n">Fitness</th>'
+           '<th class="n">Fatigue</th><th class="n">Form</th><th>Zone</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>') if fc else ''
+    if fc:
+        tot = sum(x['load'] for x in fc)
+        lo_f = min(fc, key=lambda x: x['tsb'])
+        summ = (f'Plan to {fday(fc[-1]["date"])}: about <b>{tot:.0f} TSS</b> over {n_f} days. Form dips to <b>{lo_f["tsb"]:+.0f}</b> on {fday(lo_f["date"])} '
+                f'({form_label(lo_f["tsb"]).lower()}) and ends at <b>{fc[-1]["tsb"]:+.0f}</b> ({form_label(fc[-1]["tsb"]).lower()}). '
+                f'Fitness goes {fd[-1]["ctl"]:.0f} → {fc[-1]["ctl"]:.0f}. ')
+    else:
+        summ = 'No planned days after today, so there is nothing to forecast yet. '
+    note = ('This is an estimate. Planned TSS = planned hours × (NP cap in the plan ÷ FTP)², so it is an upper limit; the FTP test is counted as 95 TSS. '
+            f'It uses FTP {FTP} W and will change when FTP is updated. Bands as in intervals.icu: above +20 transition, +5 to +20 fresh, −10 to +5 grey, −30 to −10 optimal, below −30 high risk.')
+    leg = '<div class="lg"><span><i class="k k1"></i>Form so far</span><span><i class="k k2"></i>Forecast from the plan</span></div>'
+    return ('<section id="form" aria-labelledby="fm-h"><div class="sec-head"><span class="eyebrow">Form and forecast</span>'
+            '<h2 id="fm-h">Form (TSB) in zones, and where the plan takes it</h2></div>'
+            f'<div class="card"><h3>Form since 1 Aug, with the plan projected forward</h3>{leg}{chart}<p class="zsum">{summ}</p>{tbl}<p class="zsum fine">{note}</p></div></section>')
+
+def weekzones_section():
+    wk = {}
+    for v in _rm.values():
+        if 'zones' not in v or len(v['zones']) != 7: continue
+        d = D(v['date']); mon = (d - dt.timedelta(d.weekday())).isoformat()
+        z = wk.setdefault(mon, [0] * 7)
+        for i in range(7): z[i] += v['zones'][i]
+    mons = sorted(wk)[-12:]
+    if len(mons) < 2: return ''
+    W, Hh, l_, r_, t_, b_ = 640, 260, 36, 8, 22, 30
+    mx = max(sum(wk[m]) for m in mons) / 3600
+    top = (int(mx / 2) + 1) * 2
+    bw = (W - l_ - r_) / len(mons)
+    sy = lambda h: t_ + (1 - h / top) * (Hh - t_ - b_)
+    o = [f'<svg viewBox="0 0 {W} {Hh}" width="100%" role="img" aria-label="Hours in each power zone by week" class="psvg">']
+    for h in range(0, top + 1, 2):
+        o.append(f'<line x1="{l_}" x2="{W - r_}" y1="{sy(h):.1f}" y2="{sy(h):.1f}" class="g"/><text x="{l_ - 6}" y="{sy(h) + 4:.1f}" text-anchor="end" class="ax">{h}</text>')
+    for k, m in enumerate(mons):
+        x = l_ + k * bw + bw * .15; w_ = bw * .7; acc = 0
+        for i in range(7):
+            hh = wk[m][i] / 3600
+            if hh <= 0: continue
+            y1, y0 = sy(acc + hh), sy(acc)
+            o.append(f'<rect x="{x:.1f}" y="{y1:.1f}" width="{w_:.1f}" height="{y0 - y1:.1f}" fill="{ZCOL[i]}"><title>Week of {fday(m)} · Z{i + 1}: {hh:.1f} h</title></rect>')
+            acc += hh
+        o.append(f'<text x="{x + w_ / 2:.1f}" y="{sy(acc) - 5:.1f}" text-anchor="middle" class="ax">{acc:.1f}</text>')
+        o.append(f'<text x="{x + w_ / 2:.1f}" y="{Hh - 10}" text-anchor="middle" class="ax">{D(m).day} {D(m):%b}</text>')
+    o.append('</svg>')
+    leg = ''.join(f'<span><i style="background:{ZCOL[i]}"></i>Z{i + 1}</span>' for i in range(7))
+    # last full-ish weeks: easy / tempo / hard share
+    tail = []
+    for m in mons[-4:]:
+        z = wk[m]; t = sum(z) or 1
+        tail.append(f'<tr><td>{fday(m)}</td><td class="n">{t / 3600:.1f} h</td><td class="n">{(z[0] + z[1]) / t * 100:.0f}%</td><td class="n">{z[2] / t * 100:.0f}%</td><td class="n">{sum(z[3:]) / t * 100:.0f}%</td></tr>')
+    tt = ('<div class="tbl"><table class="pt"><thead><tr><th>Week of</th><th class="n">Hours</th><th class="n">Z1–Z2</th><th class="n">Z3 (grey)</th><th class="n">Z4+</th></tr></thead><tbody>'
+          + ''.join(tail) + '</tbody></table></div>')
+    return ('<section id="weekzones" aria-labelledby="wz-h"><div class="sec-head"><span class="eyebrow">Weekly time in zones</span>'
+            '<h2 id="wz-h">Hours in each power zone, week by week</h2></div>'
+            f'<div class="card"><h3>Moving time by zone, last {len(mons)} weeks</h3><div class="zleg">{leg}</div>{chart_wrap(o)}'
+            f'{tt}<p class="zsum fine">From 1-second power, all rides with a power meter, zones at FTP {FTP} W (rides are re-scored when FTP changes). '
+            'The sync keeps about 13 weeks of rides, so older weeks are not shown. Weeks are Monday to Sunday.</p></div></section>')
+
+def chart_wrap(o):
+    return ''.join(o)
+
+def mmss(s):
+    return f'{s // 60}:{s % 60:02d}'
+
+def intervals_section():
+    rows = []
+    for rid, v in sorted(_rm.items(), key=lambda kv: kv[1].get('date', ''), reverse=True):
+        iv = v.get('intervals')
+        if not iv: continue
+        A = [x for x in iv if x['t'] == 'A']; B = [x for x in iv if x['t'] == 'B']
+        parts = []
+        if A:
+            parts.append(f'{len(A)} × {mmss(round(sum(x["dur"] for x in A) / len(A)))} at {round(sum(x["w"] for x in A) / len(A))} W ({round(sum(x["pct"] for x in A) / len(A))}% FTP)')
+        if B:
+            parts.append(f'{len(B)} hard effort{"s" if len(B) > 1 else ""}, avg {round(sum(x["w"] for x in B) / len(B))} W')
+        fade = ''
+        if len(A) >= 2:
+            d = (A[-1]['w'] - A[0]['w']) / A[0]['w'] * 100
+            hd = (A[-1]['hr'] - A[0]['hr']) if A[0].get('hr') and A[-1].get('hr') else None
+            fade = f'First to last: {d:+.0f}% power' + (f', {hd:+d} bpm' if hd is not None else '')
+        chips = ''.join(
+            f'<span class="ivc {"a" if x["t"] == "A" else "b"}" title="starts at {mmss(x["start"])} of moving time">{mmss(x["dur"])} · {x["w"]} W'
+            + (f' · {x["hr"]} bpm' if x.get('hr') else '') + '</span>' for x in iv)
+        rows.append(f'<tr><td>{fday(v["date"])}</td><td class="wrap"><b>{_h.escape(v.get("name", ""))}</b>{" · indoor" if v.get("indoor") else ""}'
+                    f'<div class="ivs">{chips}</div></td><td class="wrap">{"; ".join(parts)}<div class="fine">{fade}</div></td></tr>')
+        if len(rows) >= 8: break
+    if rows:
+        body = ('<div class="tbl"><table class="pt"><thead><tr><th>Date</th><th>Ride and efforts found</th><th>Summary</th></tr></thead><tbody>'
+                + ''.join(rows) + '</tbody></table></div>')
+    else:
+        body = '<p class="zsum">No intervals found yet. The sync is re-analysing past rides and they will appear after the next one or two runs (every 30 minutes).</p>'
+    return ('<section id="intervals" aria-labelledby="iv-h"><div class="sec-head"><span class="eyebrow">Interval detection</span>'
+            '<h2 id="iv-h">Hard efforts found inside your recent rides</h2></div>'
+            f'<div class="card"><h3>Auto-detected intervals, latest rides</h3>{body}'
+            '<p class="zsum fine">Detected from 1-second power, not marked by you. Orange = sustained effort: 30-s power at 82% of FTP or more for 4 min or longer (sweet spot and above). '
+            'Blue = short hard effort: 106% of FTP or more for 1 min or longer. Short coasts under 20 s do not split an interval. Times are moving time. '
+            'Rides with no such effort (steady Z2) are not listed.</p></div></section>')
+
 pro_sec, pro_today = _pro.build(_rm, whoop, static.get('power_curve', []), FTP, KG, asof, week)
 _tp = today_panel()
 if pro_today:
     _tp = _tp[:-len('</div>')] + pro_today + '</div>'
-html = html.replace('__PRO__', pro_sec + zones_section())
+html = html.replace('__PRO__', pro_sec + zones_section() + weekzones_section() + intervals_section())
+html = html.replace('<section id="stress"', form_section() + '<section id="stress"', 1)
 html = html.replace('__TODAY__', hero_panel() + '<div class="top">' + _tp + week_panel() + '</div>')
 html = html.replace('__ASOF_LONG__', asof_l).replace('__ASOF__', asof_s)
 (ROOT / 'index.html').write_text(html, encoding='utf-8')

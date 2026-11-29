@@ -7,7 +7,7 @@ import numpy as np
 
 DURS = [1, 5, 10, 15, 30, 60, 120, 180, 300, 480, 600, 720, 900, 1200, 1800, 2400, 3600, 5400]
 GAP = 3  # seconds; longer recording gaps are treated as stopped
-VERSION = 2  # bump to make the sync job re-analyse every ride
+VERSION = 3  # bump to make the sync job re-analyse every ride
 
 
 def series(t, w, hr=None):
@@ -80,6 +80,51 @@ def decoupling(mv, hrm):
     return round(float((e1 - e2) / e1 * 100), 1)
 
 
+def intervals(mv, hrm, ftp):
+    """Auto-detect hard efforts in the moving 1-s power series.
+    Tier A: 30-s smoothed power at or above 82% of FTP (sweet spot and up) for 4 min or more.
+    Tier B: 30-s smoothed power at or above 106% of FTP (VO2max and up) for 1 min or more, outside tier A.
+    Gaps under 20 s are bridged, so a short coast does not split one interval. Times are moving seconds."""
+    n = len(mv)
+    if n < 600:
+        return []
+    k = 30
+    cs = np.concatenate([[0.0], np.cumsum(mv)])
+    sm = np.zeros(n)
+    for i in range(n):
+        a, b = max(0, i - k // 2), min(n, i + k // 2)
+        sm[i] = (cs[b] - cs[a]) / (b - a)
+
+    def blocks(mask, gap, minlen):
+        out, i = [], 0
+        while i < n:
+            if mask[i]:
+                j = i
+                while j < n and (mask[j] or mask[j:j + gap].any()):
+                    j += 1
+                while j > i and not mask[j - 1]:
+                    j -= 1
+                if j - i >= minlen:
+                    out.append((i, j))
+                i = max(j, i + 1)
+            else:
+                i += 1
+        return out
+
+    res = []
+    taken = np.zeros(n, dtype=bool)
+    for tier, thr, minlen in (('A', 0.82, 240), ('B', 1.06, 60)):
+        mask = (sm >= thr * ftp) & ~taken
+        for a, b in blocks(mask, 20, minlen):
+            seg = mv[a:b]
+            hseg = hrm[a:b] if hrm is not None and len(hrm) == n else None
+            hh = float(np.nanmean(hseg)) if hseg is not None and np.isfinite(hseg).any() else None
+            res.append(dict(t=tier, start=int(a), dur=int(b - a), w=round(float(np.mean(seg))),
+                            pct=round(float(np.mean(seg)) / ftp * 100), hr=round(hh) if hh else None))
+            taken[a:b] = True
+    return sorted(res, key=lambda x: x['start'])
+
+
 def despike(w):
     """Drop single-sample power-meter glitches: a sample over 2,000 W, or over 500 W and more than
     40% above the highest of the 2 samples either side. Real sprints build over several seconds."""
@@ -110,6 +155,7 @@ def ride_metrics(t, w, hr, ftp):
                tss=round(len(mv) / 3600 * IF ** 2 * 100), zones=zones(mv, ftp), mmp=mmp(el),
                avg_hr=round(float(np.nanmean(hrm)), 1) if hr is not None and np.isfinite(hrm).any() else None,
                spikes_removed=spikes, v=VERSION)
+    out['intervals'] = intervals(mv, hrm, ftp)
     steady = len(mv) >= 3600 and vi is not None and vi <= 1.15 and IF <= 0.85
     out['decoupling'] = decoupling(mv, hrm) if (steady and hr is not None) else None
     return out
