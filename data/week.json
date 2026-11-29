@@ -656,8 +656,8 @@
   "date": "2026-12-01",
   "dow": "Tue",
   "type": "ride",
-  "plan": "Backup test day if Monday recovery is under 66%; otherwise 1 h easy Z1–Z2 under 140 W",
-  "planned_h_max": 1.0,
+  "plan": "Z2 1.5 h, NP ≤140 W, cap 160 W, flat, no kicks. If the FTP test is moved to this day, test instead",
+  "planned_h_max": 1.5,
   "indoor": false,
   "actual_h": null,
   "np": null,
@@ -666,7 +666,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "Backup test / easy spin"
+  "short": "Z2 endurance, 1.5 h"
  },
  {
   "date": "2026-12-02",
@@ -688,8 +688,8 @@
   "date": "2026-12-03",
   "dow": "Thu",
   "type": "ride",
-  "plan": "Z2 1–1.5 h, NP ≤145 W, cap 160 W, flat, no kicks. WHOOP 66%+ full, 50–65% cap 1 h, under 50% rest",
-  "planned_h_max": 1.5,
+  "plan": "Z2 3 h, NP ≤150 W, cap 160 W, flat, no kicks, 70–90 g carbs/h. WHOOP 66%+ full 3 h, 50–65% cap 2 h, under 50% rest",
+  "planned_h_max": 3.0,
   "indoor": false,
   "actual_h": null,
   "np": null,
@@ -698,11 +698,27 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "Z2 endurance, 1–1.5 h"
+  "short": "Z2 endurance, 3 h"
  },
  {
   "date": "2026-12-04",
   "dow": "Fri",
+  "type": "ride",
+  "plan": "Quality: sweet spot 2×15 min at 88–94% of the NEW FTP, 1.5–2 h ride, NP ≤185 W. Needs WHOOP 60%+ on Thu and Fri mornings, else Z2 1.5 h",
+  "planned_h_max": 2.0,
+  "indoor": false,
+  "actual_h": null,
+  "np": null,
+  "max_w": null,
+  "tss": null,
+  "actual": "",
+  "flags": "",
+  "status": "upcoming",
+  "short": "Sweet spot 2×15"
+ },
+ {
+  "date": "2026-12-05",
+  "dow": "Sat",
   "type": "rest",
   "plan": "Rest",
   "planned_h_max": 0,
@@ -715,22 +731,6 @@
   "flags": "",
   "status": "upcoming",
   "short": "Rest"
- },
- {
-  "date": "2026-12-05",
-  "dow": "Sat",
-  "type": "ride",
-  "plan": "Quality: sweet spot 2×15 min at 88–94% of the NEW FTP, inside a 2–2.5 h ride, NP ≤185 W. Needs WHOOP 60%+ on Fri and Sat mornings, else Z2 2 h",
-  "planned_h_max": 2.5,
-  "indoor": false,
-  "actual_h": null,
-  "np": null,
-  "max_w": null,
-  "tss": null,
-  "actual": "",
-  "flags": "",
-  "status": "upcoming",
-  "short": "Sweet spot 2×15"
  },
  {
   "date": "2026-12-06",
