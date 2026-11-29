@@ -142,43 +142,63 @@ def today_panel():
     return '<div class="today">' + ''.join(parts) + '</div>'
 
 def week_panel():
-    """Mon–Sun plan for the week that holds the next planned day."""
+    """Plan card with tabs: this week and next week (Mon-Sun). Opens on the week with the next planned day."""
     try:
         notes = load('week_notes.json')
     except FileNotFoundError:
         notes = {}
     nxt = next((r for r in week if r['status'] == 'upcoming' and r['date'] >= asof), None)
-    ref = D(nxt['date']) if nxt else D(asof)
-    mon = ref - dt.timedelta(ref.weekday())
-    days = [(mon + dt.timedelta(i)).isoformat() for i in range(7)]
     byd = {r['date']: r for r in week}
-    if not any(d in byd for d in days):
+    a0 = D(asof)
+    mon0 = a0 - dt.timedelta(a0.weekday())
+    mons = [mon0, mon0 + dt.timedelta(7)]
+
+    def rows_for(mon):
+        days = [(mon + dt.timedelta(i)).isoformat() for i in range(7)]
+        if not any(d in byd for d in days):
+            return None
+        rows = []
+        for d in days:
+            r = byd.get(d)
+            if not r:
+                rows.append(f'<details class="wd"><summary><span class="dd">{D(d):%a} {D(d).day}</span><span class="dt">No plan yet</span></summary></details>')
+                continue
+            st = r['status']
+            title = r.get('short') or r['plan'].split(' (')[0].split('. ')[0]
+            if st == 'upcoming':
+                chip = '<span class="wc next">today</span>' if d == asof else ('<span class="wc next">next</span>' if nxt and d == nxt['date'] else '')
+                if r['type'] == 'rest': chip = '<span class="wc rest">rest</span>'
+                elif not chip and any(k in title.lower() for k in ('sweet spot', 'threshold', 'vo2', 'ftp test', 'ftp retest')):
+                    chip = '<span class="wc key">key session</span>'
+            else:
+                cls = {'on plan': 'ok', 'off plan': 'warn', 'rest ridden': 'bad', 'skipped': 'warn'}.get(st, 'ok')
+                chip = f'<span class="wc {cls}">{_h.escape(st)}</span>'
+            done = f'<div class="wa">Ridden: {_h.escape(r["actual"])}{" · " + str(r["tss"]) + " TSS" if r.get("tss") else ""}{" · " + _h.escape(r["flags"]) if r.get("flags") else ""}</div>' if st != 'upcoming' else ''
+            cur = ' cur' if nxt and d == nxt['date'] else ''
+            dl = f'{D(d):%a} {D(d).day}'
+            rows.append(f'<details class="wd{cur}"><summary><span class="dd">{dl}</span><span class="dt">{_h.escape(title)}</span>{chip}</summary>'
+                        f'<div class="wp">{_h.escape(r["plan"])}</div>{done}</details>')
+        note = notes.get(days[0], '')
+        return (f'<div class="wn">{_h.escape(note)}</div>' if note else '') + ''.join(rows)
+
+    panels = [rows_for(m) for m in mons]
+    if not any(panels):
         return ''
-    rows = []
-    for d in days:
-        r = byd.get(d)
-        if not r:
-            rows.append(f'<details class="wd"><summary><span class="dd">{D(d):%a} {D(d).day}</span><span class="dt">No plan yet</span></summary></details>')
+    labels = ['This week', 'Next week']
+    nmon = D(nxt['date']) - dt.timedelta(D(nxt['date']).weekday()) if nxt else mon0
+    default = 1 if (panels[1] and (nmon >= mons[1] or a0.weekday() == 6)) else 0
+    if not panels[default]: default = 0 if panels[0] else 1
+    tabs, bodies = [], []
+    for i, (m, pn) in enumerate(zip(mons, panels)):
+        if not pn:
             continue
-        st = r['status']
-        title = r.get('short') or r['plan'].split(' (')[0].split('. ')[0]
-        if st == 'upcoming':
-            chip = '<span class="wc next">today</span>' if d == asof else ('<span class="wc next">next</span>' if nxt and d == nxt['date'] else '')
-            if r['type'] == 'rest': chip = '<span class="wc rest">rest</span>'
-            elif not chip and any(k in title.lower() for k in ('sweet spot', 'threshold', 'vo2', 'ftp test', 'ftp retest')):
-                chip = '<span class="wc key">key session</span>'
-        else:
-            cls = {'on plan': 'ok', 'off plan': 'warn', 'rest ridden': 'bad', 'skipped': 'warn'}.get(st, 'ok')
-            chip = f'<span class="wc {cls}">{_h.escape(st)}</span>'
-        done = f'<div class="wa">Ridden: {_h.escape(r["actual"])}{" · " + str(r["tss"]) + " TSS" if r.get("tss") else ""}{" · " + _h.escape(r["flags"]) if r.get("flags") else ""}</div>' if st != 'upcoming' else ''
-        cur = ' cur' if nxt and d == nxt['date'] else ''
-        dl = f'{D(d):%a} {D(d).day}'
-        rows.append(f'<details class="wd{cur}"><summary><span class="dd">{dl}</span><span class="dt">{_h.escape(title)}</span>{chip}</summary>'
-                    f'<div class="wp">{_h.escape(r["plan"])}</div>{done}</details>')
-    note = notes.get(days[0], '')
-    head = f'<div class="t-h"><b>This week’s plan</b><span>{D(days[0]).day} {D(days[0]):%b} – {D(days[6]).day} {D(days[6]):%b}</span></div>'
-    return ('<div class="today wk">' + head + (f'<div class="wn">{_h.escape(note)}</div>' if note else '') +
-            ''.join(rows) + '</div>')
+        on = ' on' if i == default else ''
+        rng = f'{m.day} {m:%b} – {(m + dt.timedelta(6)).day} {(m + dt.timedelta(6)):%b}'
+        tabs.append(f'<button type="button" class="wk-tab{on}" data-wk="{i}" onclick="wkTab(this)"><b>{labels[i]}</b><span>{rng}</span></button>')
+        bodies.append(f'<div class="wk-body" data-wk="{i}"{"" if i == default else " hidden"}>{pn}</div>')
+    js = ('<script>function wkTab(b){var c=b.closest(".wk");c.querySelectorAll(".wk-tab").forEach(function(x){x.classList.toggle("on",x===b)});'
+          'c.querySelectorAll(".wk-body").forEach(function(x){x.hidden=x.getAttribute("data-wk")!==b.getAttribute("data-wk")});}</script>')
+    return '<div class="today wk"><div class="wk-tabs">' + ''.join(tabs) + '</div>' + ''.join(bodies) + js + '</div>'
 
 def hero_panel():
     """Orange header band: FTP now, progress to the W/kg goal, next test."""

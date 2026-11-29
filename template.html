@@ -401,6 +401,16 @@ body{background:var(--bg)!important;color:var(--ink);padding:0!important;font-fa
  .zt-t td{padding:13px 4px!important;font-size:15px}.zt-t td b{font-size:17px}.zt-t td:first-child b{font-size:16px}
  .zt-t td.zh{color:var(--ink-2);font-size:13px}.zt-t th{font-size:11px}}
 
+
+/* Week plan tabs */
+.wk-tabs{display:flex;gap:8px;margin-bottom:4px}
+.wk-tab{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);color:var(--ink-2);font:inherit;cursor:pointer;text-align:left}
+.wk-tab b{font-size:14px;font-weight:700;color:var(--ink)}
+.wk-tab span{font-size:12px}
+.wk-tab.on{background:var(--accent-soft);border-color:var(--accent)}
+.wk-tab.on b{color:var(--accent-ink)}
+.wk-body[hidden]{display:none}
+
 /* Mobile collapsible sections */
 @media (max-width:640px){
  .fd section.mc{background:var(--panel)!important;border:0!important;border-radius:16px!important;box-shadow:var(--shadow);padding:14px 16px!important}
