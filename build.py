@@ -141,64 +141,133 @@ def today_panel():
         parts.append(f'<div class="t-n"><b>Last ride · {fday(lr["date"])}</b>{hm(lr["moving_h"])} · NP {lr.get("np") or lr["avg_w"]} W · {t_:.0f} TSS</div>')
     return '<div class="today">' + ''.join(parts) + '</div>'
 
+def cal_kind(r):
+    ti = (r.get('short') or r['plan'].split(' (')[0].split('. ')[0]).lower()
+    if r['type'] == 'rest': return 'rest'
+    if 'ftp test' in ti or 'ftp retest' in ti: return 'test'
+    if any(k in ti for k in ('sweet spot', 'threshold', 'vo2', 'over-under', 'quality')): return 'hard'
+    return 'easy'
+
+KIND_NAME = {'rest': 'Rest', 'easy': 'Endurance', 'hard': 'Quality', 'test': 'FTP test'}
+
 def week_panel():
-    """Plan card with tabs: this week and next week (Mon-Sun). Opens on the week with the next planned day."""
+    """Month calendar of the plan (Mon-Sun grid). Tap a day for its details. Arrows switch month."""
     try:
         notes = load('week_notes.json')
     except FileNotFoundError:
         notes = {}
-    nxt = next((r for r in week if r['status'] == 'upcoming' and r['date'] >= asof), None)
+    esc = _h.escape
     byd = {r['date']: r for r in week}
-    a0 = D(asof)
-    mon0 = a0 - dt.timedelta(a0.weekday())
-    mons = [mon0, mon0 + dt.timedelta(7)]
-
-    def rows_for(mon):
-        days = [(mon + dt.timedelta(i)).isoformat() for i in range(7)]
-        if not any(d in byd for d in days):
-            return None
-        rows = []
-        for d in days:
-            r = byd.get(d)
-            if not r:
-                rows.append(f'<details class="wd"><summary><span class="dd">{D(d):%a} {D(d).day}</span><span class="dt">No plan yet</span></summary></details>')
-                continue
-            st = r['status']
-            title = r.get('short') or r['plan'].split(' (')[0].split('. ')[0]
-            if st == 'upcoming':
-                chip = '<span class="wc next">today</span>' if d == asof else ('<span class="wc next">next</span>' if nxt and d == nxt['date'] else '')
-                if r['type'] == 'rest': chip = '<span class="wc rest">rest</span>'
-                elif not chip and any(k in title.lower() for k in ('sweet spot', 'threshold', 'vo2', 'ftp test', 'ftp retest')):
-                    chip = '<span class="wc key">key session</span>'
-            else:
-                cls = {'on plan': 'ok', 'off plan': 'warn', 'rest ridden': 'bad', 'skipped': 'warn'}.get(st, 'ok')
-                chip = f'<span class="wc {cls}">{_h.escape(st)}</span>'
-            done = f'<div class="wa">Ridden: {_h.escape(r["actual"])}{" · " + str(r["tss"]) + " TSS" if r.get("tss") else ""}{" · " + _h.escape(r["flags"]) if r.get("flags") else ""}</div>' if st != 'upcoming' else ''
-            cur = ' cur' if nxt and d == nxt['date'] else ''
-            dl = f'{D(d):%a} {D(d).day}'
-            rows.append(f'<details class="wd{cur}"><summary><span class="dd">{dl}</span><span class="dt">{_h.escape(title)}</span>{chip}</summary>'
-                        f'<div class="wp">{_h.escape(r["plan"])}</div>{done}</details>')
-        note = notes.get(days[0], '')
-        return (f'<div class="wn">{_h.escape(note)}</div>' if note else '') + ''.join(rows)
-
-    panels = [rows_for(m) for m in mons]
-    if not any(panels):
+    if not byd:
         return ''
-    labels = ['This week', 'Next week']
-    nmon = D(nxt['date']) - dt.timedelta(D(nxt['date']).weekday()) if nxt else mon0
-    default = 1 if (panels[1] and (nmon >= mons[1] or a0.weekday() == 6)) else 0
-    if not panels[default]: default = 0 if panels[0] else 1
-    tabs, bodies = [], []
-    for i, (m, pn) in enumerate(zip(mons, panels)):
-        if not pn:
-            continue
-        on = ' on' if i == default else ''
-        rng = f'{m.day} {m:%b} – {(m + dt.timedelta(6)).day} {(m + dt.timedelta(6)):%b}'
-        tabs.append(f'<button type="button" class="wk-tab{on}" data-wk="{i}" onclick="wkTab(this)"><b>{labels[i]}</b><span>{rng}</span></button>')
-        bodies.append(f'<div class="wk-body" data-wk="{i}"{"" if i == default else " hidden"}>{pn}</div>')
-    js = ('<script>function wkTab(b){var c=b.closest(".wk");c.querySelectorAll(".wk-tab").forEach(function(x){x.classList.toggle("on",x===b)});'
-          'c.querySelectorAll(".wk-body").forEach(function(x){x.hidden=x.getAttribute("data-wk")!==b.getAttribute("data-wk")});}</script>')
-    return '<div class="today wk"><div class="wk-tabs">' + ''.join(tabs) + '</div>' + ''.join(bodies) + js + '</div>'
+    nxt = next((r for r in week if r['status'] == 'upcoming' and r['date'] >= asof), None)
+    months = sorted({r['date'][:7] for r in week})
+    a0 = D(asof)
+    # open on the month of the next planned day; in the last week of a month, open on the next month if it has a plan
+    cur = (nxt['date'][:7] if nxt else months[-1])
+    nm = (a0.replace(day=28) + dt.timedelta(5)).replace(day=1)
+    if (nm - a0).days <= 7 and nm.strftime('%Y-%m') in months:
+        cur = nm.strftime('%Y-%m')
+    draft_from = next((r['date'] for r in week if r['status'] == 'upcoming' and ('ftp test' in r['plan'].lower() or 'ftp retest' in r['plan'].lower())), None)
+
+    def cell(d, in_m, sel):
+        r = byd.get(d)
+        dd = D(d)
+        cls = ['cd'] + ([] if in_m else ['out']) + (['sel'] if sel else [])
+        if not r:
+            return f'<button type="button" class="{" ".join(cls)} k-none" data-d="{d}" onclick="calSel(this)"><span class="n">{dd.day}</span></button>'
+        k = cal_kind(r)
+        past = r['status'] != 'upcoming'
+        st = {'on plan': 'ok', 'off plan': 'warn', 'rest ridden': 'bad', 'skipped': 'warn'}.get(r['status'], '')
+        title = r.get('short') or r['plan'].split(' (')[0].split('. ')[0]
+        lab = 'Rest' if k == 'rest' else title.split(',')[0]
+        if past:
+            hrs = f'{r["actual_h"]:.1f} h' if r.get('actual_h') else ''
+        else:
+            hrs = '' if k == 'rest' else f'{r["planned_h_max"]:g} h'
+        cls += [f'k-{k}'] + ([f'st-{st}'] if st else []) + (['nx'] if nxt and d == nxt['date'] else [])
+        dot = '<i class="sd"></i>' if st else ''
+        return (f'<button type="button" class="{" ".join(cls)}" data-d="{d}" onclick="calSel(this)" title="{esc(title)}">'
+                f'<span class="n">{dd.day}</span>{dot}<span class="l">{esc(lab)}</span><span class="h">{hrs}</span></button>')
+
+    def detail(d, sel_d=None):
+        hid = '' if d == sel_d else ' hidden'
+        r = byd.get(d)
+        dd = D(d)
+        head = f'{dd:%A} {dd.day} {dd:%B}'
+        if not r:
+            return f'<div class="cdet" data-d="{d}"{hid}><b>{head}</b><p>No plan yet.</p></div>'
+        k = cal_kind(r)
+        title = r.get('short') or r['plan'].split(' (')[0].split('. ')[0]
+        past = r['status'] != 'upcoming'
+        chip = (f'<span class="wc {({"on plan": "ok", "off plan": "warn", "rest ridden": "bad", "skipped": "warn"}).get(r["status"], "ok")}">{esc(r["status"])}</span>' if past
+                else f'<span class="kc k-{k}">{KIND_NAME[k]}</span>')
+        done = (f'<p class="wa">Ridden: {esc(r["actual"])}{" · " + str(r["tss"]) + " TSS" if r.get("tss") else ""}{" · " + esc(r["flags"]) if r.get("flags") else ""}</p>' if past else '')
+        return f'<div class="cdet" data-d="{d}"{hid}><b>{head}</b> {chip}<div class="ct">{esc(title)}</div><p>{esc(r["plan"])}</p>{done}</div>'
+
+    bodies, titles = [], []
+    for mi, m in enumerate(months):
+        y, mo = int(m[:4]), int(m[5:])
+        first = dt.date(y, mo, 1)
+        last_d = (dt.date(y + (mo == 12), mo % 12 + 1, 1) - dt.timedelta(1))
+        start = first - dt.timedelta(first.weekday())
+        end = last_d + dt.timedelta(6 - last_d.weekday())
+        sel_d = nxt['date'] if nxt and nxt['date'][:7] == m else next((r['date'] for r in week if r['date'][:7] == m), first.isoformat())
+        rows_html, details = [], []
+        day = start
+        mon_h = mon_t = 0.0; est = False
+        while day <= end:
+            days = [(day + dt.timedelta(i)).isoformat() for i in range(7)]
+            cells = ''.join(cell(d, d[:7] == m, d == sel_d) for d in days)
+            details += [detail(d, sel_d) for d in days]
+            h = t = 0.0; has_est = False; any_row = False
+            for d in days:
+                r = byd.get(d)
+                if not r: continue
+                any_row = True
+                if r['status'] == 'upcoming':
+                    has_est = True
+                    h += r.get('planned_h_max') or 0
+                    t += est_tss(r)[0]
+                else:
+                    h += r.get('actual_h') or 0
+                    t += r.get('tss') or 0
+                if d[:7] == m:
+                    if r['status'] == 'upcoming':
+                        mon_h += r.get('planned_h_max') or 0; mon_t += est_tss(r)[0]; est = True
+                    else:
+                        mon_h += r.get('actual_h') or 0; mon_t += r.get('tss') or 0
+            note = notes.get(days[0], '')
+            if any_row:
+                tot = f'{"up to " if has_est else ""}{h:.1f} h · {"about " if has_est else ""}{t:.0f} TSS'
+                strip = f'<div class="cws"><b>Week of {D(days[0]).day} {D(days[0]):%b}</b> {tot}{" · " + esc(note) if note else ""}</div>'
+            else:
+                strip = ''
+            rows_html.append(f'<div class="cw">{cells}</div>{strip}')
+            day += dt.timedelta(7)
+        title = f'{first:%B %Y}'
+        titles.append(title)
+        drafty = draft_from and any(r['date'] > draft_from and r['date'][:7] == m for r in week)
+        foot = ('<p class="cfoot">Days after the FTP test are a first draft. Quality sessions are set in % of FTP, so the watts are fixed once the test is done. '
+                'Hours and TSS for planned days are estimates (hours are maximums, TSS is at the plan\'s NP cap).</p>') if drafty else \
+               '<p class="cfoot">Hours and TSS for planned days are estimates (hours are maximums, TSS is at the plan\'s NP cap).</p>'
+        summ = f'<div class="csum">{title}: {"up to " if est else ""}<b>{mon_h:.0f} h</b> · {"about " if est else ""}<b>{mon_t:.0f} TSS</b></div>'
+        hd = ''.join(['<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>'])
+        bodies.append(f'<div class="cal-body" data-i="{mi}" data-title="{title}"{"" if m == cur else " hidden"}>{summ}<div class="chd">{hd}</div>'
+                      f'{"".join(rows_html)}<div class="cdets">{"".join(details)}</div>{foot}</div>')
+    ci = months.index(cur)
+    legend = ('<div class="clg"><span><i class="k-easy"></i>Endurance</span><span><i class="k-hard"></i>Quality</span><span><i class="k-test"></i>FTP test</span>'
+              '<span><i class="k-rest"></i>Rest</span><span><i class="dot ok"></i>on plan</span><span><i class="dot warn"></i>off plan</span></div>')
+    js = ('<script>function calSel(b){var c=b.closest(".cal-body");c.querySelectorAll(".cd").forEach(function(x){x.classList.toggle("sel",x===b)});'
+          'c.querySelectorAll(".cdet").forEach(function(x){x.hidden=x.getAttribute("data-d")!==b.getAttribute("data-d")});}'
+          'function calMonth(b,d){var c=b.closest(".cal"),bs=c.querySelectorAll(".cal-body"),i=+c.getAttribute("data-i")+d;if(i<0||i>=bs.length)return;'
+          'c.setAttribute("data-i",i);bs.forEach(function(x,j){x.hidden=j!==i});c.querySelector(".cal-t").textContent=bs[i].getAttribute("data-title");'
+          'c.querySelector(".cal-p").disabled=i===0;c.querySelector(".cal-n").disabled=i===bs.length-1;}'
+          'document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".cal-body:not([hidden]) .cd.sel").forEach(function(b){calSel(b)})});</script>')
+    head = (f'<div class="cal-h"><button type="button" class="cal-p" onclick="calMonth(this,-1)" aria-label="Previous month"{" disabled" if ci == 0 else ""}>‹</button>'
+            f'<b class="cal-t">{titles[ci]}</b><button type="button" class="cal-n" onclick="calMonth(this,1)" aria-label="Next month"{" disabled" if ci == len(months) - 1 else ""}>›</button></div>')
+    return f'<div class="today cal" data-i="{ci}">{head}{legend}{"".join(bodies)}{js}</div>'
+
 
 def hero_panel():
     """Orange header band: FTP now, progress to the W/kg goal, next test."""
@@ -470,9 +539,17 @@ def form_section():
     last = hist[-1]
     rows = [f'<tr class="now"><td>{fday(last["date"])} <span class="chip">now</span></td><td class="wrap">Actual</td><td class="n">{last["load"]:.0f}</td>'
             f'<td class="n">{last["ctl"]:.0f}</td><td class="n">{last["atl"]:.0f}</td><td class="n"><b>{last["tsb"]:+.0f}</b></td><td>{form_label(last["tsb"])}</td></tr>']
-    for x in fc:
+    for x in fc[:7]:
         rows.append(f'<tr><td>{fday(x["date"])}</td><td class="wrap">{_h.escape(x["short"])}</td><td class="n">{x["load"]:.0f}</td>'
                     f'<td class="n">{x["ctl"]:.0f}</td><td class="n">{x["atl"]:.0f}</td><td class="n"><b>{x["tsb"]:+.0f}</b></td><td>{form_label(x["tsb"])}</td></tr>')
+    wk_groups = {}
+    for x in fc[7:]:
+        d = D(x['date']); wk_groups.setdefault((d - dt.timedelta(d.weekday())).isoformat(), []).append(x)
+    for mon, g in wk_groups.items():
+        e = g[-1]
+        lab = f'Week of {D(mon).day} {D(mon):%b}' + (f' (to {fday(e["date"])[4:]})' if len(g) < 7 else '')
+        rows.append(f'<tr class="wkr"><td>{lab}</td><td class="wrap">{sum(1 for x in g if x["load"] > 0)} rides planned, week end</td><td class="n">{sum(x["load"] for x in g):.0f}</td>'
+                    f'<td class="n">{e["ctl"]:.0f}</td><td class="n">{e["atl"]:.0f}</td><td class="n"><b>{e["tsb"]:+.0f}</b></td><td>{form_label(e["tsb"])}</td></tr>')
     tbl = ('<div class="tbl"><table class="pt"><thead><tr><th>Day</th><th>Planned</th><th class="n">TSS</th><th class="n">Fitness</th>'
            '<th class="n">Fatigue</th><th class="n">Form</th><th>Zone</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>') if fc else ''
     if fc:
@@ -483,7 +560,7 @@ def form_section():
                 f'Fitness goes {fd[-1]["ctl"]:.0f} → {fc[-1]["ctl"]:.0f}. ')
     else:
         summ = 'No planned days after today, so there is nothing to forecast yet. '
-    note = ('This is an estimate. Planned TSS = planned hours × (NP cap in the plan ÷ FTP)², so it is an upper limit; the FTP test is counted as 95 TSS. '
+    note = ('This is an estimate. Planned TSS = planned hours × (NP cap in the plan ÷ FTP)², with hours as maximums. Your recent easy rides ran above their NP caps (about 175 W against 150 W), so real fitness is likely to come out higher than shown. The FTP test is counted as 95 TSS. '
             f'It uses FTP {FTP} W and will change when FTP is updated. Bands as in intervals.icu: above +20 transition, +5 to +20 fresh, −10 to +5 grey, −30 to −10 optimal, below −30 high risk.')
     leg = '<div class="lg"><span><i class="k k1"></i>Form so far</span><span><i class="k k2"></i>Forecast from the plan</span></div>'
     return ('<section id="form" aria-labelledby="fm-h"><div class="sec-head"><span class="eyebrow">Form and forecast</span>'

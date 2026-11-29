@@ -31,9 +31,7 @@ Netlify publishes the repository root on every push. There is no build step on N
 3. **Plan.** If the coach changes the plan, edit or add rows in `data/week.json`
    (`date, dow, type ("ride"|"rest"), short (a 2–5 word title), plan, planned_h_max, indoor`,
    other fields null/"" and `status: "upcoming"`). Actuals for dates after 20 Nov are filled by
-   `build.py` from rides. The "This week's plan" card shows the Mon–Sun week holding the next
-   planned day; when a new week starts and it has no rows yet, add that week's 7 rows from the
-   training plan, and a short summary keyed by its Monday in `data/week_notes.json` (under 70 characters, e.g. "Target 250–290 TSS · FTP test Thu"). Keep `short` titles to 2–5 words.
+   `build.py` from rides. The plan card is a month calendar (arrows switch month, tap a day for details) built from all rows in `data/week.json`; it opens on the month of the next planned day. For a new week, add its 7 rows and a short summary keyed by its Monday in `data/week_notes.json` (under 70 characters, e.g. "Target 250–290 TSS · FTP test Thu"). The "Form and forecast" section projects fitness from the planned rows (NP cap in the plan text × planned hours), so keep "NP ≤N W" in each ride plan. Keep `short` titles to 2–5 words.
 4. Run `python3 build.py`. It prints CTL, ATL and TSB. It must finish without errors.
 5. Commit `data/`, `out/` and `index.html` with message `Daily update YYYY-MM-DD` and push to `main`.
 6. **Sync the Claude dashboard** (artifact https://claude.ai/artifact/XGAw1RAm8FtV3hmRTzFhkn, the
