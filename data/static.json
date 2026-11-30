@@ -2514,7 +2514,7 @@
   {
    "key": "fitnote-1",
    "section": "fitnote",
-   "text": "All rides, estimated from NP and moving time. The 9 to 15 Nov week (about 904 TSS) pushed fitness to 84 and fatigue to 117, so form fell to about −32, the deepest since early October. Five lighter days (about 220 TSS) cut fatigue to 81 while fitness held near 80, so form is back to about −1. Arrive at the 3 Dec test with form between 0 and +10.",
+   "text": "All rides, estimated from NP and moving time. The 9 to 15 Nov week (about 904 TSS) pushed fitness to 84 and fatigue to 117, so form fell to about −32, the deepest since early October. Five lighter days (about 220 TSS) cut fatigue to 81 while fitness held near 80, so form is back to about −1. Form was about −12 after the 30 Nov test day; the plan brings it back to fresh by the end of the test week.",
    "title": ""
   },
   {
@@ -2527,7 +2527,7 @@
    "key": "pd-1",
    "section": "power",
    "title": "Power-duration",
-   "text": "Short and medium power jumped on 14 Nov: 5 min 327 W (4.81 W/kg) and 10 min 305 W (4.49 W/kg) are your best on record. Long power has moved less: 20 min is still 266 W from 9 Oct, and the 59-minute climb at 255 W on 9 Nov says your FTP sits close to 255. Your 60-minute power is 78% of your 5-minute power, inside the usual 75 to 85% range, so the profile is balanced and threshold is what has to rise for the goal. The dashed line is the same curve scaled to a 292 W FTP: an illustration of what 4.3 W/kg asks for at each duration, not a prediction."
+   "text": "Short and medium power jumped on 14 Nov: 5 min 327 W (4.81 W/kg) and 10 min 305 W (4.49 W/kg) are your best on record. Long power caught up on 30 Nov: 20 min is now 290 W (4.14 W/kg), 5 min 298 W and 10 min 296 W that day. The 59-minute climb at 255 W on 9 Nov was set before this jump, so your 60-minute best is due to rise too. Your 60-minute power is 78% of your 5-minute power, inside the usual 75 to 85% range, so the profile is balanced and threshold is what has to rise for the goal. The dashed line is the same curve scaled to a 301 W FTP: an illustration of what 4.3 W/kg asks for at each duration, not a prediction."
   },
   {
    "key": "ramp-1",
@@ -3459,7 +3459,7 @@
    "hours": "10–14 to 15 Nov, then 5 h (recovery) and 8 h",
    "focus": "Raise the ceiling under threshold, then recover from a ~900 TSS week (9–15 Nov)",
    "workouts": "Sweet spot 3×12 (28 Oct) → 3×15 (4 Nov) → 2×15 on a climb (12 Nov, 227.5 and 232.4 W). 14 Nov was a hard 12-min climb at 292 W (new 5-, 10- and 15-min bests), 15 Nov a 3 h group ride at 41% recovery. From 16 Nov: Tuesday is the one quality day, Wednesday is off. 16–22 Nov = recovery week (150–200 TSS, no sweet spot). 24 Nov = last sweet spot, 2×15 at 224–232 W (cap 235 W). Estimates: TSS from NP and moving time.",
-   "test": "None until 3 Dec"
+   "test": "Done 30 Nov (275 W)"
   },
   {
    "phase": "2 · Winter threshold",
