@@ -860,7 +860,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
     <div class="tiles">
       <div class="tile bad"><span class="lab">Gap to target</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=gap_est">—</span><span class="unit">W</span></span></div>
       <div class="tile bad"><span class="lab">Needed from working FTP</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=need_est">—</span><span class="unit">W/month</span></span></div>
-      <div class="tile"><span class="lab">Best 20 min, Garmin</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=best20">—</span><span class="unit">W</span></span></div>
+      <div class="tile"><span class="lab">Best 20 min</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=best20">—</span><span class="unit">W</span></span></div>
       <div class="tile"><span class="lab">Your pace, Mar → Oct</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=hist_rate">—</span><span class="unit">W/month</span></span></div>
       <div class="tile"><span class="lab">Best single month, Mar → Apr</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=best_rate">—</span><span class="unit">W/month</span></span></div>
     </div>
@@ -1351,7 +1351,7 @@ dash.calc('highlights', {
     if (st !== 'ok') { F.fail(el, st); return; }
     const R = F.rows('ftp'), K = F.rows('kpis');
     const kv = m => +((K.find(x => x.metric === m) || {}).value);
-    const start = new Date(Date.UTC(2026, 9, 9)), end = new Date(Date.UTC(2027, 5, 1));
+    const start = new Date(Date.UTC(2026, 10, 30)), end = new Date(Date.UTC(2027, 5, 1));
     const now = kv('ftp_est');
     const xs = [new Date(Date.UTC(2026, 2, 1)), end];
     const fr = F.timeFrame(el, { h: 290, xDomain: xs, yDomain: [200, 310], yTicks: [200, 220, 240, 260, 280, 300], yFmt: d3.format('d'), xTicks: d3.utcMonths(xs[0], new Date(Date.UTC(2027, 5, 2)), 2), xFmt: d3.utcFormat('%b %y'), padR: 96 });
@@ -1369,7 +1369,7 @@ dash.calc('highlights', {
       fr.svg.append('text').attr('x', fr.x(end) + 6).attr('y', y).attr('fill', c).style('font-size', 'var(--cds-font-size-caption)').text(t);
     });
     fr.svg.append('line').attr('x1', fr.x(start)).attr('x2', fr.x(start)).attr('y1', 10).attr('y2', 290 - 24).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
-    fr.svg.append('text').attr('x', fr.x(start) + 4).attr('y', 20).attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('FTP set 9 Oct');
+    fr.svg.append('text').attr('x', fr.x(start) + 4).attr('y', 20).attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('FTP set 30 Nov');
     fr.svg.append('rect').attr('x', fr.x(start)).attr('width', fr.x(end) - fr.x(start)).attr('y', 0).attr('height', 290).attr('fill', 'transparent')
       .on('mousemove', ev => F.showTip(ev, ['June 2027', 'Needed: ' + kv('target') + ' W (4.3 W/kg)', 'Realistic with structure: ' + kv('proj_low') + '–' + kv('proj_high') + ' W', 'At your 2026 pace: ' + kv('proj_hist') + ' W'])).on('mouseleave', F.hideTip);
   };

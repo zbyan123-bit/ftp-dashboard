@@ -2176,7 +2176,7 @@
   {
    "key": "t2",
    "date": "2027-01-07",
-   "name": "Indoor 20-min retest",
+   "name": "20-min retest on the same climb",
    "kind": "FTP test",
    "target": "Beat 275 W (20 min above 290 W)",
    "predicted": "About 281 W on your Mar to Oct pace (275 to 287)",
