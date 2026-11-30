@@ -493,7 +493,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
 
   <div class="tiles" id="kpi-top">
     <div class="tile"><span class="lab">Working FTP</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=ftp_est">—</span><span class="unit">W ·</span><span class="unit" data-source="kpis" data-field="value" data-where="metric=ftp_wkg">—</span><span class="unit">W/kg</span></span></div>
-    <div class="tile"><span class="lab">Target, 4.3 W/kg at 68 kg</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=target">—</span><span class="unit">W</span></span></div>
+    <div class="tile"><span class="lab">Target, 4.3 W/kg at 70 kg</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=target">—</span><span class="unit">W</span></span></div>
     <div class="tile bad"><span class="lab">Needed per month to reach target</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=need_est">—</span><span class="unit">W/month</span></span></div>
     <div class="tile"><span class="lab">Your pace, Mar → Oct</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=hist_rate">—</span><span class="unit">W/month</span></span></div>
     <div class="tile"><span class="lab">Form today (TSB)</span><span class="val"><span class="num dash-skeleton" data-source="fit_stats" data-field="value" data-where="metric=tsb">—</span><span class="unit">fitness − fatigue, all rides</span></span></div>
@@ -514,7 +514,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
     </div>
     <div class="card">
       <h3 id="standout-h">Standout rides</h3>
-      <p class="note">Hardest is shown two ways: Strava Relative Effort (heart-rate based) and training load from power (TSS, using FTP 255 W).</p>
+      <p class="note">Hardest is shown two ways: Strava Relative Effort (heart-rate based) and training load from power (TSS, using FTP 275 W).</p>
       <div class="tbl"><table id="standout" data-source="highlights" data-row-key="label"><thead><tr>
         <th data-field="label">Category</th><th data-field="date">Date</th><th class="n" data-field="km">km</th><th class="n" data-field="hours">Hours</th><th class="n" data-field="elev_m">Elev m</th><th class="n" data-field="np">NP W</th><th class="n" data-field="relative_effort">Rel. effort</th><th class="n" data-field="tss">TSS</th>
       </tr></thead><tbody></tbody></table></div>
@@ -712,7 +712,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
     <div class="card">
       <h3 id="ch-ftp-h">Effort-based FTP estimate by month</h3>
       <p class="note">Dot: best estimate from that month's hardest sustained effort. Bar: plausible range. May has only a lower bound. Dashed lines: your working FTP of 255 W and the 292 W target. Before October most efforts were not all-out, so earlier estimates are low.</p>
-      <div class="legend"><span><i id="lg-f"></i>Estimate and range</span><span><i class="dsh" id="lg-251"></i>Working FTP 255 W</span><span><i class="dsh" id="lg-297"></i>Target 292 W</span></div>
+      <div class="legend"><span><i id="lg-f"></i>Estimate and range</span><span><i class="dsh" id="lg-251"></i>Working FTP 275 W</span><span><i class="dsh" id="lg-297"></i>Target 292 W</span></div>
       <div class="chart tall" id="ch-ftp" data-source="ftp"></div>
     </div>
     <div class="card">
@@ -741,8 +741,8 @@ window.addEventListener('load',()=>setTimeout(()=>{
     </div>
     <div class="card">
       <h3 id="ch-pd-h">Best power by duration</h3>
-      <p class="note">Log time axis. Solid line and dots: your best known power at each duration (hollow dots are lower bounds). Dashed line: the same curve scaled to a 292 W FTP, an illustration of 4.3 W/kg at 68 kg. Grey dashed line: working FTP 255 W.</p>
-      <div class="legend"><span><i class="ln" id="lg-pd1"></i>Your best</span><span><i class="dsh" id="lg-pd2"></i>Same shape at 292 W FTP</span><span><i class="dsh" id="lg-pd3"></i>FTP 255 W</span></div>
+      <p class="note">Log time axis. Solid line and dots: your best known power at each duration (hollow dots are lower bounds). Dashed line: the same curve scaled to a 301 W FTP, an illustration of 4.3 W/kg at 70 kg. Grey dashed line: working FTP 275 W.</p>
+      <div class="legend"><span><i class="ln" id="lg-pd1"></i>Your best</span><span><i class="dsh" id="lg-pd2"></i>Same shape at 301 W FTP</span><span><i class="dsh" id="lg-pd3"></i>FTP 255 W</span></div>
       <div class="chart tall" id="ch-pd" data-source="power_curve"></div>
       <div class="tbl"><table id="pd-t" data-source="power_curve" data-row-key="key"><thead><tr>
         <th data-field="label">Duration</th><th class="n" data-field="watts">Watts</th><th class="n" data-field="wkg">W/kg</th><th class="n" data-field="goal_w">At 292 W FTP</th><th data-field="date">Date</th><th data-field="kind">Type</th><th data-field="source">Source</th>
@@ -761,7 +761,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
     </div>
     <div class="card">
       <h3 id="ch-ss-h">Heart rate against power, each effort</h3>
-      <p class="note">One dot per interval, from Strava laps. The shaded band is 224–240 W (sweet spot at FTP 255 W). Lower and further right means more power for less heart rate.</p>
+      <p class="note">One dot per interval, from Strava laps. The shaded band is 224–240 W (sweet spot at the old FTP of 255 W; from 3 Dec it is 242–259 W at FTP 275 W). Lower and further right means more power for less heart rate.</p>
       <div class="legend"><span><i id="lg-s1"></i>22 Oct</span><span><i id="lg-s2"></i>28 Oct</span><span><i id="lg-s3"></i>30 Oct (unplanned)</span><span><i id="lg-s4"></i>31 Oct (indoor)</span><span><i id="lg-s5"></i>4 Nov</span><span><i id="lg-s6"></i>12 Nov</span></div>
       <div class="chart" id="ch-ss" data-source="sweet_spot"></div>
     </div>
@@ -866,7 +866,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
     </div>
     <div class="card">
       <h3 id="ch-proj-h">Where June 2027 lands</h3>
-      <p class="note">Effort-based estimates to October (dots), then three paths to June 2027 starting from your 255 W FTP: the straight line you would need to reach 292 W, your 2026 pace, and the usual +8–12% from a well-run structured block (shaded).</p>
+      <p class="note">Effort-based estimates to October (dots), then three paths to June 2027 starting from your 275 W FTP: the straight line you would need to reach 301 W, your Mar→Oct pace, and a realistic +3–7% (shaded).</p>
       <div class="legend"><span><i id="lg-pf"></i>Effort-based estimate</span><span><i class="dsh" id="lg-pr"></i>Needed for 4.3 W/kg</span><span><i class="dsh" id="lg-ph"></i>At your 2026 pace</span><span><i id="lg-pb"></i>Realistic with structure</span></div>
       <div class="chart tall" id="ch-proj" data-source="ftp kpis"></div>
     </div>
@@ -877,14 +877,14 @@ window.addEventListener('load',()=>setTimeout(()=>{
     <div class="sec-head"><span class="eyebrow">Weight and W/kg</span><h2 id="wk-h">The goal in watts moves with your weight</h2></div>
     <div class="tiles">
       <div class="tile"><span class="lab">Weight used for W/kg</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=weight_now">—</span><span class="unit">kg</span></span></div>
-      <div class="tile"><span class="lab">Goal at 68 kg</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=goal68">—</span><span class="unit">W</span></span></div>
-      <div class="tile warn"><span class="lab">Goal at 69 kg (after creatine?)</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=goal69">—</span><span class="unit">W</span></span></div>
+      <div class="tile"><span class="lab">Goal at 70 kg</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=goal70">—</span><span class="unit">W</span></span></div>
+      <div class="tile warn"><span class="lab">Goal at 68 kg (if the water weight comes off)</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=goal68">—</span><span class="unit">W</span></span></div>
     </div>
     <div class="grid">
       <div class="card">
         <h3 id="gw-t-h">4.3 W/kg in watts, by weight</h3>
         <div class="tbl"><table id="gw-t" data-source="goal_by_weight" data-row-key="key"><thead><tr>
-          <th class="n" data-field="weight_kg">Weight kg</th><th class="n" data-field="goal_w">Goal W</th><th class="n" data-field="ftp_wkg_now">255 W is</th><th class="n" data-field="gap_w">Gap W</th>
+          <th class="n" data-field="weight_kg">Weight kg</th><th class="n" data-field="goal_w">Goal W</th><th class="n" data-field="ftp_wkg_now">275 W is</th><th class="n" data-field="gap_w">Gap W</th>
         </tr></thead><tbody></tbody></table></div>
       </div>
       <div class="card">
@@ -906,12 +906,12 @@ window.addEventListener('load',()=>setTimeout(()=>{
       <div class="tile"><span class="lab">Window closes</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="display" data-where="metric=window_end">—</span></span></div>
       <div class="tile"><span class="lab">Working FTP now</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=ftp_now">—</span><span class="unit">W</span></span></div>
       <div class="tile good"><span class="lab">FTP if you keep your pace</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=ftp_on_pace">—</span><span class="unit">W ·</span><span class="unit" data-source="retest" data-field="value" data-where="metric=wkg_on_pace">—</span><span class="unit">W/kg</span></span></div>
-      <div class="tile"><span class="lab">20-min power that confirms 255 W</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=p20_hold">—</span><span class="unit">W</span></span></div>
+      <div class="tile"><span class="lab">20-min power that confirms 275 W</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=p20_hold">—</span><span class="unit">W</span></span></div>
       <div class="tile"><span class="lab">20-min power that confirms on-pace FTP</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=p20_on_pace">—</span><span class="unit">W</span></span></div>
     </div>
     <div class="card">
       <h3 id="rt-checks-h">How to run the test</h3>
-      <p class="note">Suggested set-up, not a rule. The numbers above are straight-line: 255 W plus your Mar to Oct pace of 4.6 W a month, with FTP taken as 95% of a 20-min effort.</p>
+      <p class="note">Suggested set-up, not a rule. The numbers above are straight-line: 275 W plus your Mar to Oct pace of 4.6 W a month, with FTP taken as 95% of a 20-min effort.</p>
       <ol class="dq" id="rt-checks" data-source="retest"></ol>
     </div>
     <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=retest-1">—</p>
@@ -921,8 +921,8 @@ window.addEventListener('load',()=>setTimeout(()=>{
     <div class="sec-head"><span class="eyebrow">Test calendar</span><h2 id="ts-h">Four tests between now and June</h2></div>
     <div class="tiles">
       <div class="tile warn"><span class="lab">Next test</span><span class="val"><span class="num" id="ts-days">—</span><span class="unit" id="ts-days-u">days</span></span></div>
-      <div class="tile"><span class="lab">Predicted 20-min power, 3 Dec</span><span class="val"><span class="num">275</span><span class="unit">W (268–282)</span></span></div>
-      <div class="tile"><span class="lab">Predicted FTP, 3 Dec</span><span class="val"><span class="num">261</span><span class="unit">W (255–268)</span></span></div>
+      <div class="tile"><span class="lab">Predicted 20-min power, 7 Jan</span><span class="val"><span class="num">296</span><span class="unit">W (289–302)</span></span></div>
+      <div class="tile"><span class="lab">Predicted FTP, 7 Jan</span><span class="val"><span class="num">281</span><span class="unit">W (275–287)</span></span></div>
     </div>
     <div class="card">
       <h3 id="ch-ts-h">Tests from October to June</h3>
@@ -941,7 +941,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
     <div class="sl" id="limiters" data-source="notes"></div>
     <div class="card">
       <h3 id="plan-h">Plan to June 2027</h3>
-      <p class="note">All watt targets use FTP 255 W (3.75 W/kg). Update them after every retest. Keep weekly fitness (CTL) gains to 5 points or fewer, and make every fourth week a recovery week at about 60% of normal volume. Easy rides should stay easy: under 191 W (75% FTP) and below about 145 bpm.</p>
+      <p class="note">All watt targets use FTP 275 W (3.93 W/kg). Update them after every retest. Keep weekly fitness (CTL) gains to 5 points or fewer, and make every fourth week a recovery week at about 60% of normal volume. Easy rides should stay easy: under 206 W (75% FTP) and below about 145 bpm.</p>
       <div class="tbl"><table id="plan-t" data-source="plan" data-row-key="phase"><thead><tr>
         <th data-field="phase">Phase</th><th data-field="dates">Dates</th><th class="n" data-field="weeks">Weeks</th><th data-field="hours">Hours/week</th><th data-field="focus">Focus</th><th data-field="workouts">Key workouts</th><th data-field="test">FTP test</th>
       </tr></thead><tbody></tbody></table></div>
@@ -1274,8 +1274,8 @@ dash.calc('highlights', {
       const R = F.rows('ftp');
       const xs = R.map(d => F.parseMonth(d.month));
       const fr = F.timeFrame(el, { h: 280, xDomain: [xs[0], xs[xs.length - 1]], yDomain: [200, 310], yTicks: [200, 220, 240, 260, 280, 300], yFmt: d3.format('d'), xTicks: xs, xFmt: F.fmtMon, padR: 16 });
-      F.refLine(fr.svg, fr.m.l, fr.W - fr.m.r, 255, fr.y, 'Working FTP 255 W', 'var(--color-fg-muted)');
-      F.refLine(fr.svg, fr.m.l, fr.W - fr.m.r, 292, fr.y, 'Target 292 W (4.3 W/kg)', 'var(--cds-chart-status-critical)');
+      F.refLine(fr.svg, fr.m.l, fr.W - fr.m.r, 275, fr.y, 'Working FTP 275 W', 'var(--color-fg-muted)');
+      F.refLine(fr.svg, fr.m.l, fr.W - fr.m.r, 301, fr.y, 'Target 301 W (4.3 W/kg)', 'var(--cds-chart-status-critical)');
       const g = fr.svg.append('g');
       R.forEach(d => {
         const cx = fr.x(F.parseMonth(d.month));
@@ -1739,8 +1739,8 @@ dash.calc('indoor_stats', {
     const ticks = [60, 120, 300, 600, 1200, 1800, 3600], lab = { 60: '1 min', 120: '2', 300: '5', 600: '10', 1200: '20', 1800: '30', 3600: '60 min' };
     const ymax = Math.ceil(d3.max(P, d => Math.max(+d.watts, +d.goal_w)) / 50) * 50;
     const fr = frame(document.getElementById('ch-pd'), { h: 290, x: d3.scaleLog().domain([55, 5400]), xTicks: ticks, xFmt: d => lab[d], yDomain: [150, ymax], yTicks: d3.range(150, ymax + 1, 50), yFmt: d3.format('d') });
-    ref(fr, 255);
-    fr.svg.append('text').attr('x', fr.W - fr.m.r).attr('y', fr.y(255) - 5).attr('text-anchor', 'end').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('FTP 255 W');
+    ref(fr, 275);
+    fr.svg.append('text').attr('x', fr.W - fr.m.r).attr('y', fr.y(275) - 5).attr('text-anchor', 'end').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('FTP 275 W');
     const meas = P.filter(d => d.kind !== 'Lower bound' || d.seconds < 300);
     F.path(fr.svg, meas.map(d => ({ x: +d.seconds, y: +d.goal_w })), fr.x, fr.y, F.C[2], 1.5, '6 4');
     F.path(fr.svg, meas.map(d => ({ x: +d.seconds, y: +d.watts })), fr.x, fr.y, F.C[0], 2.5);

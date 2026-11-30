@@ -7,7 +7,7 @@ import numpy as np
 
 DURS = [1, 5, 10, 15, 30, 60, 120, 180, 300, 480, 600, 720, 900, 1200, 1800, 2400, 3600, 5400]
 GAP = 3  # seconds; longer recording gaps are treated as stopped
-VERSION = 3  # bump to make the sync job re-analyse every ride
+VERSION = 4  # bump to make the sync job re-analyse every ride
 
 
 def series(t, w, hr=None):

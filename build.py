@@ -7,8 +7,8 @@ Everything in data/static.json is a snapshot from 20 Nov 2026 and is not recompu
 import json, datetime as dt, pathlib
 
 ROOT = pathlib.Path(__file__).parent
-FTP = 255  # working FTP in W. Change here when FTP changes.
-KG = 68  # body weight for W/kg. Change when the athlete gives a new weight.
+FTP = 275  # working FTP in W. Change here when FTP changes.
+KG = 70  # body weight for W/kg. Change when the athlete gives a new weight.
 GOAL_WKG = 4.3  # target W/kg
 GOAL_BY = 'June 2027'
 D = dt.date.fromisoformat
