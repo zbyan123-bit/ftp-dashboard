@@ -412,8 +412,9 @@ try:
 except FileNotFoundError:
     _rm = {}
 # ---- Power zones section (follows FTP automatically)
-HR_MAX = 202  # estimated maximum heart rate (not measured)
-HR_ZONES = [(0, 120), (121, 140), (141, 160), (161, 180), (181, None), (None, None), (None, None)]
+HR_MAX = 202  # estimated maximum heart rate (not measured; no longer used for the zone table)
+# Heart-rate zones set from this athlete's own rides (30 Nov 2026): steady Z2 power gives 140-152 bpm, threshold HR about 190 bpm.
+HR_ZONES = [(0, 137), (138, 153), (154, 167), (168, 189), (190, None), (None, None), (None, None)]
 ZONES = [  # name, lower %, upper %, what it is for
     ('Z1', 'Recovery', 0, 55, 'Spinning. Active recovery, warm-up and cool-down.'),
     ('Z2', 'Endurance', 56, 75, 'Base miles. You can talk. Most of your hours should be here.'),
@@ -470,7 +471,8 @@ def zones_section():
     zs = ('<section id="zones" aria-labelledby="zn-h"><div class="sec-head"><span class="eyebrow">Power zones</span>'
           f'<h2 id="zn-h">Your zones at FTP {FTP} W ({FTP / KG:.2f} W/kg)</h2></div>'
           f'<div class="card">{table}<p class="note">Based on % of FTP (Coggan). Sweet spot is {ssl}–{ssh} W (88–94%). '
-          f'Heart rate zones use an estimated maximum of about {HR_MAX} bpm, not a tested one. The zones change by themselves when FTP is updated.</p></div></section>')
+          'Heart-rate zones are estimates from your own rides, not a percentage of max: steady Z2 power gives about 140–152 bpm (heat adds to this) and your 30 Nov test averaged 190 bpm. '
+          'Go by power first and use heart rate to check drift and fatigue. Power zones change by themselves when FTP is updated.</p></div></section>')
     zt = (f'<section id="zonetime" aria-labelledby="zq-h"><div class="sec-head"><span class="eyebrow">Time in zones</span>'
           f'<h2 id="zq-h">Where your last 28 days of riding went</h2></div>{tz}</section>') if tz else ''
     return zs + zt
