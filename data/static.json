@@ -2449,7 +2449,7 @@
    "key": "data-4",
    "section": "data",
    "title": "Zones",
-   "text": "Strava has no power zones set, and your heart-rate zones are Strava defaults. Power zones and training load use your working FTP of 275 W (Coggan zones), from the 30 Nov outdoor test. Heart-rate zones use % of 201 bpm, the highest you recorded (24 May race)."
+   "text": "Strava has no power zones set, and your heart-rate zones are Strava defaults. Power zones and training load use your working FTP of 275 W (Coggan zones), from the 30 Nov outdoor test. Heart-rate zones are estimated from your own rides, not from % of max: Z2 is 138–153 bpm, because steady Z2 power (154–206 W) runs at 140–152 bpm. The highest heart rate on record is 201 bpm (24 May race). The WHOOP heart-rate charts still use WHOOP's own % of max bands."
   },
   {
    "key": "data-5",

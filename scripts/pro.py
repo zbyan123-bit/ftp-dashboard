@@ -7,6 +7,9 @@ import math
 
 D = dt.date.fromisoformat
 CP_DURS = [180, 300, 480, 600, 720, 900, 1200]
+def dlabel(d):
+    if d in LABEL: return LABEL[d]
+    return f'{d} s' if d < 60 else (f'{d//60} min' if d % 60 == 0 else f'{d//60}:{d%60:02d} min')
 LABEL = {1: '1 s', 5: '5 s', 10: '10 s', 15: '15 s', 30: '30 s', 60: '1 min', 120: '2 min', 180: '3 min',
          300: '5 min', 480: '8 min', 600: '10 min', 720: '12 min', 900: '15 min', 1200: '20 min',
          1800: '30 min', 2400: '40 min', 3600: '60 min', 5400: '90 min'}
@@ -94,7 +97,7 @@ def curve_svg(series, ftp, goal):
         d = 'M' + ' L'.join(f'{lx(x):.1f},{sy(p):.1f}' for x, p in pts)
         o.append(f'<path d="{d}" class="{s["cls"]}"/>')
         for x, p in pts:
-            o.append(f'<circle cx="{lx(x):.1f}" cy="{sy(p):.1f}" r="3" class="{s["cls"]}d"><title>{LABEL.get(x, x)}: {p:.0f} W</title></circle>')
+            o.append(f'<circle cx="{lx(x):.1f}" cy="{sy(p):.1f}" r="3" class="{s["cls"]}d"><title>{dlabel(x)}: {p:.0f} W</title></circle>')
     o.append('</svg>')
     return ''.join(o)
 

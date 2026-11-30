@@ -675,7 +675,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
   <section id="intensity" aria-labelledby="in-h">
     <div class="sec-head"><span class="eyebrow">4 · Intensity distribution</span><h2 id="in-h">Mostly easy by power, but with almost no planned hard work</h2></div>
     <div class="grid">
-      <div class="card"><h3 id="ch-pz-h">Power zones, Mar–Oct</h3><p class="note">Share of pedalling time (coasting removed). Coggan zones on FTP 255 W. Sampled from a subset of rides (see data notes).</p><div class="chart short" id="ch-pz" data-source="zones"></div></div>
+      <div class="card"><h3 id="ch-pz-h">Power zones, Mar–Oct</h3><p class="note">Share of pedalling time (coasting removed). Coggan zones on the old FTP of 255 W (before the 30 Nov test). Sampled from a subset of rides (see data notes).</p><div class="chart short" id="ch-pz" data-source="zones"></div></div>
       <div class="card"><h3 id="ch-hz-h">Heart-rate zones, full year</h3><p class="note">Share of moving time. Zones are % of your highest recorded heart rate. Sampled from a subset of rides (see data notes).</p><div class="chart short" id="ch-hz" data-source="zones"></div></div>
     </div>
     <div class="card">
@@ -711,8 +711,8 @@ window.addEventListener('load',()=>setTimeout(()=>{
     <div class="sec-head"><span class="eyebrow">5 · Power progression</span><h2 id="pw-h">Best efforts since March and what they say about FTP</h2></div>
     <div class="card">
       <h3 id="ch-ftp-h">Effort-based FTP estimate by month</h3>
-      <p class="note">Dot: best estimate from that month's hardest sustained effort. Bar: plausible range. May has only a lower bound. Dashed lines: your working FTP of 255 W and the 292 W target. Before October most efforts were not all-out, so earlier estimates are low.</p>
-      <div class="legend"><span><i id="lg-f"></i>Estimate and range</span><span><i class="dsh" id="lg-251"></i>Working FTP 275 W</span><span><i class="dsh" id="lg-297"></i>Target 292 W</span></div>
+      <p class="note">Dot: best estimate from that month's hardest sustained effort. Bar: plausible range. May has only a lower bound. Dashed lines: your working FTP of 275 W (set 30 Nov) and the 301 W target at 70 kg. Before October most efforts were not all-out, so earlier estimates are low.</p>
+      <div class="legend"><span><i id="lg-f"></i>Estimate and range</span><span><i class="dsh" id="lg-251"></i>Working FTP 275 W</span><span><i class="dsh" id="lg-297"></i>Target 301 W</span></div>
       <div class="chart tall" id="ch-ftp" data-source="ftp"></div>
     </div>
     <div class="card">
@@ -742,10 +742,10 @@ window.addEventListener('load',()=>setTimeout(()=>{
     <div class="card">
       <h3 id="ch-pd-h">Best power by duration</h3>
       <p class="note">Log time axis. Solid line and dots: your best known power at each duration (hollow dots are lower bounds). Dashed line: the same curve scaled to a 301 W FTP, an illustration of 4.3 W/kg at 70 kg. Grey dashed line: working FTP 275 W.</p>
-      <div class="legend"><span><i class="ln" id="lg-pd1"></i>Your best</span><span><i class="dsh" id="lg-pd2"></i>Same shape at 301 W FTP</span><span><i class="dsh" id="lg-pd3"></i>FTP 255 W</span></div>
+      <div class="legend"><span><i class="ln" id="lg-pd1"></i>Your best</span><span><i class="dsh" id="lg-pd2"></i>Same shape at 301 W FTP</span><span><i class="dsh" id="lg-pd3"></i>FTP 275 W</span></div>
       <div class="chart tall" id="ch-pd" data-source="power_curve"></div>
       <div class="tbl"><table id="pd-t" data-source="power_curve" data-row-key="key"><thead><tr>
-        <th data-field="label">Duration</th><th class="n" data-field="watts">Watts</th><th class="n" data-field="wkg">W/kg</th><th class="n" data-field="goal_w">At 292 W FTP</th><th data-field="date">Date</th><th data-field="kind">Type</th><th data-field="source">Source</th>
+        <th data-field="label">Duration</th><th class="n" data-field="watts">Watts</th><th class="n" data-field="wkg">W/kg</th><th class="n" data-field="goal_w">At 301 W FTP</th><th data-field="date">Date</th><th data-field="kind">Type</th><th data-field="source">Source</th>
       </tr></thead><tbody></tbody></table></div>
     </div>
     <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=pd-1">—</p>
@@ -799,7 +799,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
     <div class="grid">
       <div class="card">
         <h3 id="ch-du-h">Effort power against work already done</h3>
-        <p class="note">One dot per lap-recorded effort: work done before it (kJ) against its average power. Larger dots are longer efforts. Shaded band: sweet spot 224–240 W.</p>
+        <p class="note">One dot per lap-recorded effort: work done before it (kJ) against its average power. Larger dots are longer efforts. Shaded band: the old sweet spot 224–240 W (FTP 255 W).</p>
         <div class="legend"><span><i id="lg-du1"></i>Sweet spot (target)</span><span><i id="lg-du2"></i>All-out climb</span></div>
         <div class="chart" id="ch-du" data-source="durability"></div>
       </div>
@@ -899,7 +899,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
   </section>
 
   <section id="retest" aria-labelledby="rt-h">
-    <div class="sec-head"><span class="eyebrow">FTP retest</span><h2 id="rt-h">Next FTP test: end of the base block</h2></div>
+    <div class="sec-head"><span class="eyebrow">FTP retest</span><h2 id="rt-h">Next FTP test: Thu 7 Jan, outdoors on the same climb</h2></div>
     <div class="tiles" data-source="retest">
       <div class="tile warn"><span class="lab">Test window opens in</span><span class="val"><span class="num" id="rt-days">—</span><span class="unit" id="rt-days-u">days</span></span></div>
       <div class="tile"><span class="lab">Window opens</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="display" data-where="metric=window_start">—</span></span></div>
@@ -1746,7 +1746,7 @@ dash.calc('indoor_stats', {
     F.path(fr.svg, meas.map(d => ({ x: +d.seconds, y: +d.watts })), fr.x, fr.y, F.C[0], 2.5);
     fr.svg.append('g').selectAll('circle').data(P).join('circle').attr('cx', d => fr.x(+d.seconds)).attr('cy', d => fr.y(+d.watts)).attr('r', 5)
       .attr('fill', d => d.kind === 'Lower bound' ? 'var(--color-panel)' : F.C[0]).attr('stroke', F.C[0]).attr('stroke-width', 2)
-      .on('mousemove', (ev, d) => F.showTip(ev, [d.label + ' · ' + F.fmtDayY(F.parseDay(d.date)), f0(+d.watts) + ' W · ' + f2(+d.wkg) + ' W/kg', d.kind + ': ' + d.source, 'At a 292 W FTP: about ' + f0(+d.goal_w) + ' W']))
+      .on('mousemove', (ev, d) => F.showTip(ev, [d.label + ' · ' + F.fmtDayY(F.parseDay(d.date)), f0(+d.watts) + ' W · ' + f2(+d.wkg) + ' W/kg', d.kind + ': ' + d.source, 'At a 301 W FTP: about ' + f0(+d.goal_w) + ' W']))
       .on('mouseleave', F.hideTip);
     F.table(document.getElementById('pd-t'), P, [{ f: 'label' }, { f: 'watts', cls: 'n', fmt: f0 }, { f: 'wkg', cls: 'n', fmt: f2 }, { f: 'goal_w', cls: 'n', fmt: f0 }, { f: 'date', fmt: v => F.fmtDayY(F.parseDay(v)) }, { f: 'kind' }, { f: 'source', cls: 'wrap' }], 'key');
   };

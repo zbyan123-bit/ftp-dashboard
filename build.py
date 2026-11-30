@@ -101,12 +101,13 @@ for r in week:
     mw = max((x.get('max_w') or 0) for x in rs) or None
     ind = all(x.get('indoor') for x in rs)
     flags = []
+    is_test = 'ftp test' in (r.get('short') or r['plan']).lower()
     if r['type'] == 'rest': flags.append('rest day ridden')
-    if r['planned_h_max'] and h > r['planned_h_max'] + 0.1: flags.append('longer than planned')
-    if mw and mw >= 500: flags.append('kick over 500 W')
+    if r['planned_h_max'] and h > r['planned_h_max'] + 0.1 and not is_test: flags.append('longer than planned')
+    if mw and mw >= 500 and not is_test: flags.append('kick over 500 W')
     status = 'rest ridden' if r['type'] == 'rest' else ('off plan' if 'longer than planned' in flags else 'on plan')
     r.update(actual_h=round(h, 2), np=np_, max_w=mw, tss=round(t), indoor=ind,
-             actual=('Indoor ' if ind else '') + f'{hm(h)} at NP {np_} W',
+             actual=('Indoor ' if ind else '') + f'{hm(h)} at NP {np_} W' + (f' ({len(rs)} rides)' if len(rs) > 1 else ''),
              flags=', '.join(flags), status=status)
 
 # ---- "Today" panel at the top of the page
@@ -133,7 +134,8 @@ def today_panel():
         cards.append(('Sleep', f'{w["asleep_h"]:.1f} h', f'bed {w["bedtime"]} · {w["sleep_perf"]}% performance'))
     tsb = last['tsb']; tcls = 'ok' if tsb >= -10 else ('warn' if tsb >= -25 else 'bad')
     cards.append(('Form (TSB)', f'<span class="{tcls}">{int(tsb + 0.5) if tsb >= 0 else -int(-tsb + 0.5):+d}</span>', f'fitness {last["ctl"]:.0f} · fatigue {last["atl"]:.0f}'))
-    cards.append(('This week', f'{wk_tss:.0f} TSS', f'{wk_h:.1f} h · {len(wk_r)} ride{"s" if len(wk_r) != 1 else ""} since {fday(mon.isoformat())}'))
+    n_r = sum(1 for x in rides if mon.isoformat() <= x['date'] <= asof)
+    cards.append(('This week', f'{wk_tss:.0f} TSS', f'{wk_h:.1f} h · {n_r} ride{"s" if n_r != 1 else ""} since {fday(mon.isoformat())}'))
     g = ''.join(f'<div class="t-c"><div class="l">{l}</div><div class="v">{v}</div><div class="s">{_h.escape(s)}</div></div>' for l, v, s in cards)
     parts = [f'<div class="t-h"><b>Today</b><span>updated {fday(asof)}</span></div>', f'<div class="t-g">{g}</div>']
     if lr:
