@@ -1289,8 +1289,8 @@ dash.calc('highlights', {
       const R = F.rows('ftp');
       const xs = R.map(d => F.parseMonth(d.month));
       const fr = F.timeFrame(el, { h: 280, xDomain: [xs[0], xs[xs.length - 1]], yDomain: [200, 310], yTicks: [200, 220, 240, 260, 280, 300], yFmt: d3.format('d'), xTicks: xs, xFmt: F.fmtMon, padR: 16 });
-      F.refLine(fr.svg, fr.m.l, fr.W - fr.m.r, 275, fr.y, 'Working FTP 275 W', 'var(--color-fg-muted)');
-      F.refLine(fr.svg, fr.m.l, fr.W - fr.m.r, 301, fr.y, 'Target 301 W (4.3 W/kg)', 'var(--cds-chart-status-critical)');
+      F.refLine(fr.svg, fr.m.l, fr.W - fr.m.r, 275, fr.y, '', 'var(--color-fg-muted)'); fr.svg.append('text').attr('x', fr.m.l + 4).attr('y', fr.y(275) - 5).attr('text-anchor', 'start').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('Working FTP 275 W');
+      F.refLine(fr.svg, fr.m.l, fr.W - fr.m.r, 301, fr.y, '', 'var(--cds-chart-status-critical)'); fr.svg.append('text').attr('x', fr.m.l + 4).attr('y', fr.y(301) - 5).attr('text-anchor', 'start').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('Target 301 W (4.3 W/kg)');
       const g = fr.svg.append('g');
       R.forEach(d => {
         const cx = fr.x(F.parseMonth(d.month));
