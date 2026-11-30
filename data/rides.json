@@ -94,5 +94,33 @@
   "max_w": 500,
   "km": 92.11,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-11-30",
+  "strava_id": 21172756230,
+  "name": "Morning Ride",
+  "indoor": false,
+  "moving_h": 1.725,
+  "np": 208,
+  "avg_w": 178.2,
+  "avg_hr": 159.3,
+  "max_hr": 196.0,
+  "max_w": 496,
+  "km": 46.27,
+  "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-11-30",
+  "strava_id": 21172934268,
+  "name": "Lunch Ride",
+  "indoor": false,
+  "moving_h": 0.882,
+  "np": 171,
+  "avg_w": 154.7,
+  "avg_hr": 150.9,
+  "max_hr": 177.0,
+  "max_w": 799,
+  "km": 27.18,
+  "np_source": "strava weighted average"
  }
 ]
