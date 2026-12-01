@@ -688,8 +688,8 @@
   "date": "2026-12-03",
   "dow": "Thu",
   "type": "ride",
-  "plan": "Quality: sweet spot 2×15 min at 88–94% of FTP 275 W (242–259 W), 1.5–2 h ride, NP ≤200 W. Needs WHOOP 60%+ on Wed and Thu mornings, else Z2 1.5 h",
-  "planned_h_max": 2.0,
+  "plan": "Your choice: 3 h ride with the quality in it. 20 min warm-up, then sweet spot 2×15 min at 88–94% of FTP 275 W (242–259 W) with 5 min easy between, then Z2 at 155–175 W for the rest. NP ≤200 W, no kicks, 70–90 g carbs/h. Needs WHOOP 60%+ on Wed and Thu mornings; if missed, ride Z2 3 h at 155–175 W (NP ≤170 W). WHOOP 50–65% on Thu: cap at 2 h",
+  "planned_h_max": 3.0,
   "indoor": false,
   "actual_h": null,
   "np": null,
@@ -698,7 +698,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "Sweet spot 2×15"
+  "short": "Sweet spot 2×15, 3 h"
  },
  {
   "date": "2026-12-04",
