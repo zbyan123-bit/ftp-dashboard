@@ -122,5 +122,19 @@
   "max_w": 799,
   "km": 27.18,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-01",
+  "strava_id": 21186942994,
+  "name": "MyWhoosh - Hudayriyat",
+  "indoor": true,
+  "moving_h": 1.502,
+  "np": 177,
+  "avg_w": 176.2,
+  "avg_hr": 146.6,
+  "max_hr": 158.0,
+  "max_w": 233,
+  "km": 48.23,
+  "np_source": "strava weighted average"
  }
 ]
