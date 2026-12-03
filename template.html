@@ -488,7 +488,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
     <p class="lede dash-skeleton" data-source="notes" data-field="text" data-where="key=headline-1">—</p>
   </header>
     <nav class="jump" aria-label="Sections">
-      <a href="#ytd">Year to date</a><a href="#trends">Monthly trends</a><a href="#load">Load</a><a href="#fitnote">Fitness events</a><a href="#form">Form forecast</a><a href="#stress">Ramp and stress</a><a href="#recovery">Recovery</a><a href="#intensity">Intensity</a><a href="#hrzones">Intensity by HR</a><a href="#weekplan">Plan vs actual</a><a href="#zones">Power zones</a><a href="#zonetime">Time in zones</a><a href="#weekzones">Weekly zones</a><a href="#intervals">Intervals</a><a href="#pro">Pro metrics</a><a href="#power">Power</a><a href="#pdcurve">Power curve</a><a href="#sweetspot">Sweet spot</a><a href="#efficiency">Efficiency</a><a href="#durability">Durability</a><a href="#indoor">Indoor</a><a href="#climbs">Climbs</a><a href="#goal">Gap to goal</a><a href="#wkg">Weight</a><a href="#retest">FTP retest</a><a href="#tests">Test calendar</a><a href="#coach">Coaching plan</a><a href="#data">Data notes</a>
+      <a href="#ytd">Year to date</a><a href="#trends">Monthly trends</a><a href="#load">Load</a><a href="#fitnote">Fitness events</a><a href="#form">Form forecast</a><a href="#stress">Ramp and stress</a><a href="#recovery">Recovery</a><a href="#intensity">Intensity</a><a href="#hrzones">Intensity by HR</a><a href="#weekplan">Plan vs actual</a><a href="#zones">Power zones</a><a href="#zonetime">Time in zones</a><a href="#weekzones">Weekly zones</a><a href="#intervals">Intervals</a><a href="#pro">Pro metrics</a><a href="#power">Power</a><a href="#pdcurve">Power curve</a><a href="#sweetspot">Sweet spot</a><a href="#efficiency">Efficiency</a><a href="#durability">Durability</a><a href="#indoor">Indoor</a><a href="#climbs">Climbs</a><a href="#goal">Gap to goal</a><a href="#wkg">Weight</a><a href="#retest">FTP check</a><a href="#tests">Test calendar</a><a href="#coach">Coaching plan</a><a href="#data">Data notes</a>
     </nav>
 
   <div class="tiles" id="kpi-top">
@@ -899,18 +899,18 @@ window.addEventListener('load',()=>setTimeout(()=>{
   </section>
 
   <section id="retest" aria-labelledby="rt-h">
-    <div class="sec-head"><span class="eyebrow">FTP retest</span><h2 id="rt-h">Next FTP test: Thu 7 Jan, outdoors on the same climb</h2></div>
+    <div class="sec-head"><span class="eyebrow">FTP check</span><h2 id="rt-h">No January test: FTP stays 275 W until April</h2></div>
     <div class="tiles" data-source="retest">
       <div class="tile warn"><span class="lab">Test window opens in</span><span class="val"><span class="num" id="rt-days">—</span><span class="unit" id="rt-days-u">days</span></span></div>
-      <div class="tile"><span class="lab">Window opens</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="display" data-where="metric=window_start">—</span></span></div>
-      <div class="tile"><span class="lab">Window closes</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="display" data-where="metric=window_end">—</span></span></div>
+      <div class="tile"><span class="lab">Next planned test</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="display" data-where="metric=window_start">—</span></span></div>
+      <div class="tile"><span class="lab">Bike break starts</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="display" data-where="metric=window_end">—</span></span></div>
       <div class="tile"><span class="lab">Working FTP now</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=ftp_now">—</span><span class="unit">W</span></span></div>
       <div class="tile good"><span class="lab">FTP if you keep your pace</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=ftp_on_pace">—</span><span class="unit">W ·</span><span class="unit" data-source="retest" data-field="value" data-where="metric=wkg_on_pace">—</span><span class="unit">W/kg</span></span></div>
       <div class="tile"><span class="lab">20-min power that confirms 275 W</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=p20_hold">—</span><span class="unit">W</span></span></div>
       <div class="tile"><span class="lab">20-min power that confirms on-pace FTP</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=p20_on_pace">—</span><span class="unit">W</span></span></div>
     </div>
     <div class="card">
-      <h3 id="rt-checks-h">How to run the test</h3>
+      <h3 id="rt-checks-h">If you decide to test later</h3>
       <p class="note">Suggested set-up, not a rule. The numbers above are straight-line: 275 W plus your Mar to Oct pace of 4.6 W a month, with FTP taken as 95% of a 20-min effort.</p>
       <ol class="dq" id="rt-checks" data-source="retest"></ol>
     </div>
@@ -918,12 +918,10 @@ window.addEventListener('load',()=>setTimeout(()=>{
   </section>
 
   <section id="tests" aria-labelledby="ts-h">
-    <div class="sec-head"><span class="eyebrow">Test calendar</span><h2 id="ts-h">Four tests between now and June</h2></div>
+    <div class="sec-head"><span class="eyebrow">Test calendar</span><h2 id="ts-h">Three tests between now and June</h2></div>
     <div class="tiles">
       <div class="tile warn"><span class="lab">Next test</span><span class="val"><span class="num" id="ts-days">—</span><span class="unit" id="ts-days-u">days</span></span></div>
-      <div class="tile"><span class="lab">Predicted 20-min power, 7 Jan</span><span class="val"><span class="num">296</span><span class="unit">W (289–302)</span></span></div>
-      <div class="tile"><span class="lab">Predicted FTP, 7 Jan</span><span class="val"><span class="num">281</span><span class="unit">W (275–287)</span></span></div>
-    </div>
+                </div>
     <div class="card">
       <h3 id="ch-ts-h">Tests from October to June</h3>
       <p class="note">Filled dot: done. Hollow dot: planned. Each test is a 20-minute effort (the 30 Nov test was outdoors on a climb); FTP is 95% of the 20-minute average.</p>

@@ -2174,22 +2174,12 @@
    "status": "done"
   },
   {
-   "key": "t2",
-   "date": "2027-01-07",
-   "name": "20-min retest on the same climb",
-   "kind": "FTP test",
-   "target": "Beat 275 W (20 min above 290 W)",
-   "predicted": "About 281 W on your Mar to Oct pace (275 to 287)",
-   "result": "",
-   "status": "planned"
-  },
-  {
    "key": "t3",
    "date": "2027-04-24",
    "name": "Retest and Tanwang full gas (24 to 25 Apr)",
    "kind": "FTP test",
-   "target": "Back to your January level, about 280 W (4.0 W/kg)",
-   "predicted": "Set after the January test",
+   "target": "About 280 W (4.0 W/kg) after the break",
+   "predicted": "Set from your training: no January test, so this is the next measured FTP",
    "result": "",
    "status": "planned"
   },
@@ -2491,7 +2481,7 @@
    "key": "retest-1",
    "section": "retest",
    "title": "",
-   "text": "Next test: 7 Jan. On your Mar to Oct pace of +4.6 W a month, 275 W points to about 281 W (4.01 W/kg), which needs a 20-min average near 296 W. The 30 Nov result came after a heavy week at WHOOP 53%, so a fully rested test may beat it. Do not test at the end of a heavy week: a flat result then tells you about the week, not your fitness. Use the same climb as 30 Nov so the results compare."
+   "text": "No January test (your choice). FTP stays 275 W until the April test, so every zone and target keeps using 275 W. On your Mar to Oct pace of +4.6 W a month, 275 W could point to about 281 W by early January (4.01 W/kg), but that is only a straight-line guess. A normal ride can still tell you: if any ride has 20 minutes at 296 W or more, FTP is probably 281 W or higher, and I will raise it. If your sweet-spot sessions feel easy at 255–259 W, say so. Zones that are too low cost you training value, so check this every few weeks."
   },
   {
    "key": "data-10",
@@ -2533,7 +2523,7 @@
    "key": "ramp-1",
    "section": "ramp",
    "title": "Ramp and stress",
-   "text": "Weekly load rose from 562 to 668 TSS between 19 Oct and 8 Nov, then jumped to about 904 TSS in the week of 9 Nov: a fitness ramp of +8.4 points, above the 5 to 7 points a week that is usually sustainable. The same happened in the week of 5 Oct (931 TSS, +11), and WHOOP dipped to 44% on 10 Oct. After the November spike recovery fell to 41% on 15 Nov. Monotony stayed low (about 1.0 to 1.3), so the problem is total load in one week, not too many similar days. Keep build weeks at 350 to 420 TSS until the January test."
+   "text": "Weekly load rose from 562 to 668 TSS between 19 Oct and 8 Nov, then jumped to about 904 TSS in the week of 9 Nov: a fitness ramp of +8.4 points, above the 5 to 7 points a week that is usually sustainable. The same happened in the week of 5 Oct (931 TSS, +11), and WHOOP dipped to 44% on 10 Oct. After the November spike recovery fell to 41% on 15 Nov. Monotony stayed low (about 1.0 to 1.3), so the problem is total load in one week, not too many similar days. Keep build weeks at 350 to 420 TSS until the break starts on 23 Jan."
   },
   {
    "key": "dur-1",
@@ -2569,7 +2559,7 @@
    "key": "tests-1",
    "section": "tests",
    "title": "Tests",
-   "text": "The 30 Nov test is done: 289.9 W for 20 minutes, FTP 275 W. The January test (7 Jan) sets the peak before the school break. There is no test during the break; April (after 7 weeks of riding) and June are the progress tests."
+   "text": "The 30 Nov test is done: 289.9 W for 20 minutes, FTP 275 W. You chose not to retest in January, so FTP stays 275 W until the April test (after 7 weeks of riding). There is no test during the school break. April and June are the progress tests."
   },
   {
    "key": "data-11",
@@ -3462,13 +3452,13 @@
    "test": "Done 30 Nov (275 W)"
   },
   {
-   "phase": "2 · Winter build + retest",
+   "phase": "2 · Winter build",
    "dates": "30 Nov – 22 Jan",
    "weeks": 8,
    "hours": "9.5 (test week), 12–13 (Dec), about 5 (deload 28 Dec), up to 15 (Jan)",
    "focus": "Two quality days a week (Tue and Sat) to push FTP before the school break",
-   "workouts": "7–27 Dec: sweet spot on Tuesday (3×15 → 2×25 → 3×20) at 242–259 W; Saturday VO2max 5×4 → threshold 3×10 → VO2max 6×4 (303–330 W / 261–275 W); Z2 at 155–185 W on Thu and Fri; Sunday group ride kept in Z1–Z2. Deload 28 Dec. From 4 Jan: build toward 15 h a week by adding at most 1–1.5 h a week, same Tue + Sat quality. No riding on Wednesdays until 10 Jan. Watts are recomputed after each test.",
-   "test": "Outdoor test done 30 Nov (275 W); retest Thu 7 Jan"
+   "workouts": "7–27 Dec: sweet spot on Tuesday (3×15 → 2×25 → 3×20) at 242–259 W; Saturday VO2max 5×4 → threshold 3×10 → VO2max 6×4 (303–330 W / 261–275 W); Z2 at 155–185 W on Thu and Fri; Sunday group ride kept in Z1–Z2. Deload 28 Dec. From 4 Jan: build toward 15 h a week by adding at most 1–1.5 h a week, same Tue + Sat quality. No riding on Wednesdays until 10 Jan. Watts stay on FTP 275 W until the April test, unless a normal ride shows 20 min at 296 W or more.",
+   "test": "Outdoor test done 30 Nov (275 W); no January test (your choice)"
   },
   {
    "phase": "3 · School break, no bike",
@@ -3476,7 +3466,7 @@
    "weeks": 6,
    "hours": "0 riding; running 3×/week + strength 2×/week",
    "focus": "Keep the aerobic base and strength, and limit how much FTP drops. No tests.",
-   "workouts": "Running 3×/week (two easy, one longer; start at 20–30 min and add no more than about 10% a week) and strength 2×/week (legs and core). Ride only if the shop schedule allows (shop hours not yet given). Expect FTP to fall; the January test is the number to rebuild to.",
+   "workouts": "Running 3×/week (two easy, one longer; start at 20–30 min and add no more than about 10% a week) and strength 2×/week (legs and core). Ride only if the shop schedule allows (shop hours not yet given). Expect FTP to fall; your fitness before the break is the number to rebuild to.",
    "test": "None"
   },
   {
@@ -3485,7 +3475,7 @@
    "weeks": 7,
    "hours": "8 → 14",
    "focus": "Rebuild the base first, then lift the top end so threshold can rise again",
-   "workouts": "Weeks 1–3: Z2 rebuild at 8–10 h with one sweet-spot session. Weeks 4–7: two quality days a week, VO2 5×5 → 6×5 min and threshold 2×20–25 min, plus one Tanwang climb on the weekend. Use the zones from the January test (275 W gives VO2 303–330 W, threshold 261–275 W) until you retest.",
+   "workouts": "Weeks 1–3: Z2 rebuild at 8–10 h with one sweet-spot session. Weeks 4–7: two quality days a week, VO2 5×5 → 6×5 min and threshold 2×20–25 min, plus one Tanwang climb on the weekend. Use the FTP 275 W zones until the April test (275 W gives VO2 303–330 W, threshold 261–275 W) until you retest.",
    "test": "Retest 24–25 Apr + Tanwang full gas"
   },
   {
@@ -3494,26 +3484,26 @@
    "weeks": 7,
    "hours": "11–13, then taper",
    "focus": "Long climbs at FTP, then freshen up",
-   "workouts": "40–60 min climbs near FTP, one VO2 session a week, long rides with race-pace blocks. Cut volume 30–40% in the final 10 days. Goal climb: Tanwang at 4.3 W/kg (301 W at 70 kg, 292 W at 68 kg); time to be estimated from the January test.",
+   "workouts": "40–60 min climbs near FTP, one VO2 session a week, long rides with race-pace blocks. Cut volume 30–40% in the final 10 days. Goal climb: Tanwang at 4.3 W/kg (301 W at 70 kg, 292 W at 68 kg); time to be estimated from the April test.",
    "test": "Final test 12–13 Jun"
   }
  ],
  "retest": [
   {
    "metric": "window_start",
-   "label": "Window opens",
-   "value": "2027-01-04",
+   "label": "Next planned test",
+   "value": "2027-04-24",
    "unit": "",
    "note": "",
-   "display": "4 Jan"
+   "display": "24–25 Apr"
   },
   {
    "metric": "window_end",
-   "label": "Window closes",
-   "value": "2027-01-10",
+   "label": "Bike break starts",
+   "value": "2027-01-23",
    "unit": "",
    "note": "",
-   "display": "10 Jan"
+   "display": "23 Jan"
   },
   {
    "metric": "ftp_now",
@@ -3533,10 +3523,10 @@
   },
   {
    "metric": "ftp_on_pace",
-   "label": "FTP if you keep that pace",
+   "label": "FTP if you keep that pace, early Jan",
    "value": 281,
    "unit": "W",
-   "note": "275 W plus 4.6 W/month for 38 days (30 Nov to 7 Jan)",
+   "note": "275 W plus 4.6 W/month for 38 days (30 Nov to 7 Jan). A guess, not a test.",
    "display": ""
   },
   {
