@@ -704,8 +704,8 @@
   "date": "2026-12-04",
   "dow": "Fri",
   "type": "ride",
-  "plan": "Z2 3 h at 155–180 W, NP ≤175 W, cap 200 W, flat, no kicks, 70–90 g carbs/h. WHOOP 66%+ full 3 h, 50–65% cap 2 h, under 50% rest",
-  "planned_h_max": 3.0,
+  "plan": "Z2 about 2.5 h (your choice) at 155–180 W, NP ≤175 W, cap 200 W, flat, no kicks, 60–80 g carbs/h. WHOOP 83% this morning: full ride. WHOOP 66%+ full, 50–65% cap 2 h, under 50% rest",
+  "planned_h_max": 2.5,
   "indoor": false,
   "actual_h": null,
   "np": null,
@@ -714,7 +714,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "Z2 endurance, 3 h"
+  "short": "Z2 endurance, 2.5 h"
  },
  {
   "date": "2026-12-05",
