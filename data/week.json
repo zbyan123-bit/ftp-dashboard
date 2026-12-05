@@ -800,7 +800,7 @@
   "date": "2026-12-10",
   "dow": "Thu",
   "type": "ride",
-  "plan": "Z2 2.5 h at 155–185 W, NP ≤180 W, cap 200 W, flat, no kicks. 60–80 g carbs/h.",
+  "plan": "Quality 1 (moved from Tuesday): 20 min warm-up, sweet spot 3×15 min at 88–94% of FTP 275 W (242–259 W), 5 min easy between, then Z2 at 155–170 W, up to 2.5 h total, NP ≤200 W, no kicks. Needs WHOOP 60%+ on Wed and Thu mornings; if missed, Z2 2.5 h at 155–170 W. WHOOP 50–65% on Thu: cap 2 h",
   "planned_h_max": 2.5,
   "indoor": false,
   "actual_h": null,
@@ -810,7 +810,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "Z2 endurance, 2.5 h"
+  "short": "Sweet spot 3×15, 2.5 h"
  },
  {
   "date": "2026-12-11",
