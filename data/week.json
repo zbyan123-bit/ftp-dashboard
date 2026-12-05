@@ -768,8 +768,8 @@
   "date": "2026-12-08",
   "dow": "Tue",
   "type": "ride",
-  "plan": "Quality 1: sweet spot 3×15 min at 88–94% of FTP 275 W (242–259 W), 5 min easy between, 2 h ride, NP ≤205 W. Needs WHOOP 60%+ on the previous and the current morning.",
-  "planned_h_max": 2.0,
+  "plan": "No key session (your choice). Indoor trainer Z2, up to 1.5 h at 155–170 W, steady, NP ≤170 W, fan on, 40–60 g carbs/h. WHOOP under 50%: rest; 50–65%: cap 1 h",
+  "planned_h_max": 1.5,
   "indoor": false,
   "actual_h": null,
   "np": null,
@@ -778,7 +778,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "Sweet spot 3×15"
+  "short": "Trainer Z2, 1.5 h"
  },
  {
   "date": "2026-12-09",
