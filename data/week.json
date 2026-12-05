@@ -719,9 +719,9 @@
  {
   "date": "2026-12-05",
   "dow": "Sat",
-  "type": "rest",
-  "plan": "Rest",
-  "planned_h_max": 0,
+  "type": "ride",
+  "plan": "Indoor trainer Z2 about 1 h (your choice instead of the planned rest day) at 155–170 W, NP ≤165 W, no kicks",
+  "planned_h_max": 1.0,
   "indoor": false,
   "actual_h": null,
   "np": null,
@@ -730,7 +730,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "Rest"
+  "short": "Trainer Z2, 1 h"
  },
  {
   "date": "2026-12-06",
