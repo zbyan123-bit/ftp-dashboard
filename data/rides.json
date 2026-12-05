@@ -164,5 +164,19 @@
   "max_w": 795,
   "km": 69.53,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-05",
+  "strava_id": 21235298864,
+  "name": "MyWhoosh - Hudayriyat Outer Loop",
+  "indoor": true,
+  "moving_h": 1.001,
+  "np": 160,
+  "avg_w": 159.9,
+  "avg_hr": 141.5,
+  "max_hr": 156.0,
+  "max_w": 211,
+  "km": 32.01,
+  "np_source": "strava weighted average"
  }
 ]
