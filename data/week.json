@@ -736,7 +736,7 @@
   "date": "2026-12-06",
   "dow": "Sun",
   "type": "ride",
-  "plan": "Easy Z1–Z2 up to 1.5 h at 140–170 W, NP ≤160 W. Rest if WHOOP is under 50%",
+  "plan": "Indoor trainer Z2 (your choice), up to 1.5 h at 155–170 W, steady, NP ≤170 W, fan on, 40–60 g carbs/h. Indoor power is not compared with outdoor rides. Rest if WHOOP is under 50%; 50–65%: cap 1 h",
   "planned_h_max": 1.5,
   "indoor": false,
   "actual_h": null,
@@ -746,7 +746,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "Easy ride, up to 1.5 h"
+  "short": "Trainer Z2, up to 1.5 h"
  },
  {
   "date": "2026-12-07",
