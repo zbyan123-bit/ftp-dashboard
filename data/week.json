@@ -736,8 +736,8 @@
   "date": "2026-12-06",
   "dow": "Sun",
   "type": "ride",
-  "plan": "Indoor trainer Z2 (your choice), up to 1.5 h at 155–170 W, steady, NP ≤170 W, fan on, 40–60 g carbs/h. Indoor power is not compared with outdoor rides. Rest if WHOOP is under 50%; 50–65%: cap 1 h",
-  "planned_h_max": 1.5,
+  "plan": "Indoor trainer Z2 (your choice), up to 2 h at 155–170 W, steady, NP ≤170 W, fan on, 40–60 g carbs/h. WHOOP 95% this morning. Indoor power is not compared with outdoor rides",
+  "planned_h_max": 2.0,
   "indoor": false,
   "actual_h": null,
   "np": null,
@@ -746,7 +746,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "Trainer Z2, up to 1.5 h"
+  "short": "Trainer Z2, 2 h"
  },
  {
   "date": "2026-12-07",
