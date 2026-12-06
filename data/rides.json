@@ -178,5 +178,19 @@
   "max_w": 211,
   "km": 32.01,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-06",
+  "strava_id": 21248155999,
+  "name": "MyWhoosh - Al Wathba-S",
+  "indoor": true,
+  "moving_h": 2.002,
+  "np": 167,
+  "avg_w": 164.9,
+  "avg_hr": 145.8,
+  "max_hr": 158.0,
+  "max_w": 226,
+  "km": 64.13,
+  "np_source": "strava weighted average"
  }
 ]
