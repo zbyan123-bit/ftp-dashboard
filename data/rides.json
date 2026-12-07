@@ -192,5 +192,19 @@
   "max_w": 226,
   "km": 64.13,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-07",
+  "strava_id": 21256771781,
+  "name": "MyWhoosh - Lake Lucerne Loop",
+  "indoor": true,
+  "moving_h": 1.171,
+  "np": 180,
+  "avg_w": 173.7,
+  "avg_hr": 149.0,
+  "max_hr": 160.0,
+  "max_w": 216,
+  "km": 36.84,
+  "np_source": "strava weighted average"
  }
 ]
