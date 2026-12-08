@@ -206,5 +206,33 @@
   "max_w": 216,
   "km": 36.84,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-08",
+  "strava_id": 21270223176,
+  "name": "MyWhoosh - Vo2max 4x5 mins",
+  "indoor": true,
+  "moving_h": 0.71,
+  "np": 236,
+  "avg_w": 206.2,
+  "avg_hr": 153.4,
+  "max_hr": 186.0,
+  "max_w": 370,
+  "km": 23.96,
+  "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-08",
+  "strava_id": 21270912718,
+  "name": "MyWhoosh - The Long View",
+  "indoor": true,
+  "moving_h": 1.002,
+  "np": 159,
+  "avg_w": 156.9,
+  "avg_hr": 136.7,
+  "max_hr": 145.0,
+  "max_w": 233,
+  "km": 31.17,
+  "np_source": "strava weighted average"
  }
 ]
