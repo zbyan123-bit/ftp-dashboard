@@ -768,7 +768,7 @@
   "date": "2026-12-08",
   "dow": "Tue",
   "type": "ride",
-  "plan": "No key session (your choice). Indoor trainer Z2, up to 1.5 h at 155–170 W, steady, NP ≤170 W, fan on, 40–60 g carbs/h. WHOOP under 50%: rest; 50–65%: cap 1 h",
+  "plan": "Quality 1 (your choice, moved up from Saturday): indoor trainer, 20 min warm-up with 3×1 min at 260–280 W, then VO2max 5 × 4 min at 110–120% of FTP 275 W (303–330 W), 4 min easy (<130 W) between, 10–15 min cool-down, about 1.5 h, NP ≤195 W. WHOOP 94% on Mon and Tue: gate met. Stop at 4 reps if you cannot hold 300 W in rep 4",
   "planned_h_max": 1.5,
   "indoor": false,
   "actual_h": null,
@@ -778,7 +778,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "Trainer Z2, 1.5 h"
+  "short": "VO2max 5×4, trainer"
  },
  {
   "date": "2026-12-09",
@@ -832,8 +832,8 @@
   "date": "2026-12-12",
   "dow": "Sat",
   "type": "ride",
-  "plan": "Quality 2: 5 × 4 min at 110–120% of FTP 275 W (303–330 W), 4 min easy between, 2 h ride, NP ≤195 W. Needs WHOOP 60%+ on the previous and the current morning. Otherwise Z2 2 h, NP ≤150 W.",
-  "planned_h_max": 2.0,
+  "plan": "Long Z2 (VO2max moved to Tuesday): 2.5 h at 155–175 W, NP ≤175 W, cap 200 W, flat, no kicks, 60–80 g carbs/h. WHOOP under 50%: rest or 1 h Z1",
+  "planned_h_max": 2.5,
   "indoor": false,
   "actual_h": null,
   "np": null,
@@ -842,7 +842,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "VO2max 5×4"
+  "short": "Z2 endurance, 2.5 h"
  },
  {
   "date": "2026-12-13",
