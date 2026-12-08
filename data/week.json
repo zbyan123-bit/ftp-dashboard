@@ -768,7 +768,7 @@
   "date": "2026-12-08",
   "dow": "Tue",
   "type": "ride",
-  "plan": "Quality 1 (your choice, moved up from Saturday): indoor trainer, 20 min warm-up with 3×1 min at 260–280 W, then VO2max 5 × 4 min at 110–120% of FTP 275 W (303–330 W), 4 min easy (<130 W) between, 10–15 min cool-down, about 1.5 h, NP ≤195 W. WHOOP 94% on Mon and Tue: gate met. Stop at 4 reps if you cannot hold 300 W in rep 4",
+  "plan": "Quality 1 (your choice, moved up from Saturday): indoor trainer, 20 min warm-up ramp 130–170 W, then VO2max 4 × 5 min at 300–305 W (about 110% of FTP 275 W), 5 min easy (about 120 W) between, 10 min cool-down, about 1.5 h, NP ≤195 W. MyWhoosh builder only has 5 min blocks. Stop at 3 reps if you cannot hold 295 W in rep 3",
   "planned_h_max": 1.5,
   "indoor": false,
   "actual_h": null,
@@ -778,7 +778,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "VO2max 5×4, trainer"
+  "short": "VO2max 4×5, trainer"
  },
  {
   "date": "2026-12-09",
