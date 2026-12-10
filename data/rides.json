@@ -234,5 +234,33 @@
   "max_w": 233,
   "km": 31.17,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-10",
+  "strava_id": 21293313000,
+  "name": "MyWhoosh - Sweet spot 3x15mins",
+  "indoor": true,
+  "moving_h": 1.585,
+  "np": 214,
+  "avg_w": 197.2,
+  "avg_hr": 161.8,
+  "max_hr": 183.0,
+  "max_w": 303,
+  "km": 53.31,
+  "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-10",
+  "strava_id": 21293531400,
+  "name": "MyWhoosh - A Steady Resolve",
+  "indoor": true,
+  "moving_h": 1.001,
+  "np": 159,
+  "avg_w": 158.4,
+  "avg_hr": 138.4,
+  "max_hr": 152.0,
+  "max_w": 213,
+  "km": 31.47,
+  "np_source": "strava weighted average"
  }
 ]
