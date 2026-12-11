@@ -262,5 +262,33 @@
   "max_w": 213,
   "km": 31.47,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-11",
+  "strava_id": 21305591319,
+  "name": "MyWhoosh - Velodrome",
+  "indoor": true,
+  "moving_h": 1.501,
+  "np": 169,
+  "avg_w": 169.3,
+  "avg_hr": 142.3,
+  "max_hr": 156.0,
+  "max_w": 235,
+  "km": 47.47,
+  "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-11",
+  "strava_id": 21305992004,
+  "name": "MyWhoosh - Hudayriyat Sprint",
+  "indoor": true,
+  "moving_h": 0.753,
+  "np": 167,
+  "avg_w": 166.0,
+  "avg_hr": 140.5,
+  "max_hr": 152.0,
+  "max_w": 243,
+  "km": 23.52,
+  "np_source": "strava weighted average"
  }
 ]
