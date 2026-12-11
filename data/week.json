@@ -816,8 +816,8 @@
   "date": "2026-12-11",
   "dow": "Fri",
   "type": "ride",
-  "plan": "Z2 2 h at 155–185 W, NP ≤180 W, cap 200 W, flat, no kicks. Rest if WHOOP is under 50%, so Saturday stays possible.",
-  "planned_h_max": 2.0,
+  "plan": "Z2 3 h at about 170 W (your choice, longer than the 2 h in the plan; WHOOP was 57%). Hold 160–175 W, NP ≤175 W, flat, no kicks. Eat 60 g carbs per hour. Stop at 2 h if HR is above about 155 bpm at 170 W or power fades.",
+  "planned_h_max": 3.0,
   "indoor": false,
   "actual_h": null,
   "np": null,
@@ -826,7 +826,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "Z2 endurance, 2 h"
+  "short": "Z2 endurance, 3 h"
  },
  {
   "date": "2026-12-12",
