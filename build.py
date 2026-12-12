@@ -501,8 +501,8 @@ def est_tss(r):
     return r['planned_h_max'] * (int(m.group(1)) / FTP) ** 2 * 100, 'at the NP cap'
 
 def form_section():
-    _h0 = (D(fd[-1]['date']) - dt.timedelta(84)).isoformat()
-    hist = [r for r in fd if r['date'] >= _h0]  # last 12 weeks, so the forecast is readable
+    _h0 = (D(fd[-1]['date']) - dt.timedelta(56)).isoformat()
+    hist = [r for r in fd if r['date'] >= _h0]  # last 8 weeks, so the forecast is readable
     c, a = fd[-1]['ctl'], fd[-1]['atl']
     fc = []
     for r in week:
@@ -535,13 +535,31 @@ def form_section():
     o.append('<path d="M' + ' L'.join(f'{sx(x["date"]):.1f},{sy(x["tsb"]):.1f}' for x in hist) + '" class="l1"/>')
     if fc:
         pts = [hist[-1]] + fc
-        o.append('<path d="M' + ' L'.join(f'{sx(x["date"]):.1f},{sy(x["tsb"]):.1f}' for x in pts) + '" fill="none" stroke="#2a78d6" stroke-width="2.5" stroke-dasharray="6 5"/>')
+        o.append('<path d="M' + ' L'.join(f'{sx(x["date"]):.1f},{sy(x["tsb"]):.1f}' for x in pts) + '" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="6 5"/>')
         for x in fc:
-            o.append(f'<circle cx="{sx(x["date"]):.1f}" cy="{sy(x["tsb"]):.1f}" r="3.5" fill="#2a78d6"><title>{fday(x["date"])}: form {x["tsb"]:+.0f}</title></circle>')
+            o.append(f'<circle cx="{sx(x["date"]):.1f}" cy="{sy(x["tsb"]):.1f}" r="3.5" fill="var(--accent)"><title>{fday(x["date"])}: form {x["tsb"]:+.0f}</title></circle>')
         o.append(f'<line x1="{sx(hist[-1]["date"]):.1f}" x2="{sx(hist[-1]["date"]):.1f}" y1="{t_}" y2="{Hh - b_}" class="ref"/>')
         o.append(f'<circle cx="{sx(hist[-1]["date"]):.1f}" cy="{sy(hist[-1]["tsb"]):.1f}" r="5" fill="#e8590c"/><text x="{sx(hist[-1]["date"]) - 9:.1f}" y="{sy(hist[-1]["tsb"]) - 10:.1f}" text-anchor="end" class="ax" font-weight="700">Now {hist[-1]["tsb"]:+.0f}</text>')
     o.append('</svg>')
     chart = ''.join(o)
+    # top panel: fitness and fatigue, same x scale as the form chart
+    HA = 170
+    allp = hist + fc
+    ya_lo = int(min(min(x['ctl'], x['atl']) for x in allp) // 20 * 20); ya_hi = int(-(-max(max(x['ctl'], x['atl']) for x in allp) // 20) * 20)
+    sya = lambda v: 10 + (1 - (v - ya_lo) / (ya_hi - ya_lo)) * (HA - 10 - 6)
+    pa = [f'<svg viewBox="0 0 {W} {HA}" width="100%" role="img" aria-label="Fitness and fatigue" class="psvg">']
+    for v in range(ya_lo, ya_hi + 1, 20):
+        pa.append(f'<line x1="{l_}" x2="{W - r_}" y1="{sya(v):.1f}" y2="{sya(v):.1f}" class="g"/><text x="{l_ - 6}" y="{sya(v) + 4:.1f}" text-anchor="end" class="ax">{v}</text>')
+    for key, col, wd in (('atl', '#8a4fd0', 1.75), ('ctl', '#2a78d6', 2.5)):
+        pa.append(f'<path d="M' + ' L'.join(f'{sx(x["date"]):.1f},{sya(x[key]):.1f}' for x in hist) + f'" fill="none" stroke="{col}" stroke-width="{wd}"/>')
+        if fc:
+            pa.append(f'<path d="M' + ' L'.join(f'{sx(x["date"]):.1f},{sya(x[key]):.1f}' for x in [hist[-1]] + fc) + f'" fill="none" stroke="{col}" stroke-width="{wd}" stroke-dasharray="6 5"/>')
+        end = (fc or hist)[-1]
+        pa.append(f'<text x="{W - r_ + 6}" y="{sya(end[key]) + (-7 if (key == "ctl") == (end["ctl"] >= end["atl"]) else 7):.1f}" class="ax" fill="{col}" font-weight="700">{"Fitness" if key == "ctl" else "Fatigue"}</text>')
+    if fc:
+        pa.append(f'<line x1="{sx(hist[-1]["date"]):.1f}" x2="{sx(hist[-1]["date"]):.1f}" y1="10" y2="{HA - 6}" class="ref"/>')
+    pa.append('</svg>')
+    chart = ''.join(pa) + chart
     last = hist[-1]
     rows = [f'<tr class="now"><td>{fday(last["date"])} <span class="chip">now</span></td><td class="wrap">Actual</td><td class="n">{last["load"]:.0f}</td>'
             f'<td class="n">{last["ctl"]:.0f}</td><td class="n">{last["atl"]:.0f}</td><td class="n"><b>{last["tsb"]:+.0f}</b></td><td>{form_label(last["tsb"])}</td></tr>']
@@ -568,10 +586,10 @@ def form_section():
         summ = 'No planned days after today, so there is nothing to forecast yet. '
     note = ('This is an estimate. Planned TSS = planned hours × (NP cap in the plan ÷ FTP)², with hours as maximums. Your recent easy rides ran above their NP caps (about 175 W against 150 W), so real fitness is likely to come out higher than shown. The FTP test is counted as 95 TSS. '
             f'It uses FTP {FTP} W and will change when FTP is updated. Bands as in intervals.icu: above +20 transition, +5 to +20 fresh, −10 to +5 grey, −30 to −10 optimal, below −30 high risk.')
-    leg = '<div class="lg"><span><i class="k k1"></i>Form so far</span><span><i class="k k2"></i>Forecast from the plan</span></div>'
+    leg = '<div class="lg"><span><i class="k" style="background:#2a78d6"></i>Fitness</span><span><i class="k" style="background:#8a4fd0"></i>Fatigue</span><span><i class="k k1"></i>Form so far</span><span><i class="k k2"></i>Forecast (dashed)</span></div>'
     return ('<section id="form" aria-labelledby="fm-h"><div class="sec-head"><span class="eyebrow">Form and forecast</span>'
             '<h2 id="fm-h">Form (TSB) in zones, and where the plan takes it</h2></div>'
-            f'<div class="card"><h3>Form over the last 12 weeks, with the plan projected forward</h3>{leg}{chart}<p class="zsum">{summ}</p>{tbl}<p class="zsum fine">{note}</p></div></section>')
+            f'<div class="card"><h3>Fitness, fatigue and form: last 8 weeks and the plan ahead</h3>{leg}{chart}<p class="zsum">{summ}</p>{tbl}<p class="zsum fine">{note}</p></div></section>')
 
 def weekzones_section():
     wk = {}
@@ -660,7 +678,7 @@ _tp = today_panel()
 if pro_today:
     _tp = _tp[:-len('</div>')] + pro_today + '</div>'
 html = html.replace('__PRO__', pro_sec + zones_section() + weekzones_section() + intervals_section())
-html = html.replace('<section id="stress"', form_section() + '<section id="stress"', 1)
+html = html.replace('<section id="ytd"', form_section() + '<section id="ytd"', 1)
 html = html.replace('__TODAY__', hero_panel() + '<div class="top">' + _tp + week_panel() + '</div>')
 html = html.replace('__ASOF_LONG__', asof_l).replace('__ASOF__', asof_s)
 (ROOT / 'index.html').write_text(html, encoding='utf-8')
