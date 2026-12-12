@@ -290,5 +290,19 @@
   "max_w": 243,
   "km": 23.52,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-12",
+  "strava_id": 21316256132,
+  "name": "MyWhoosh - Heart of Switzerland",
+  "indoor": true,
+  "moving_h": 2.504,
+  "np": 168,
+  "avg_w": 166.5,
+  "avg_hr": 137.8,
+  "max_hr": 149.0,
+  "max_w": 243,
+  "km": 76.89,
+  "np_source": "strava weighted average"
  }
 ]
