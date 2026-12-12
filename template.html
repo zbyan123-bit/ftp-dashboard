@@ -16,6 +16,7 @@ window.addEventListener('load',()=>{ handlers.forEach(h=>{try{h()}catch(e){conso
 .today .t-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .today .t-c{border:1px solid var(--color-border-line);border-radius:8px;padding:8px 10px;min-width:0}
 .today .t-c .l{font-size:12px;color:var(--color-fg-muted)}.today .t-c .v{font-size:22px;font-weight:600;line-height:1.2}
+.today .t-btn{cursor:pointer;outline-offset:2px}.today .t-btn:hover{box-shadow:inset 0 0 0 2px var(--accent)}.today .t-tap{font-size:10px;font-weight:600;color:var(--accent);margin-left:6px;text-transform:none;letter-spacing:0}.today .t-fx{margin-top:10px;border-radius:12px;background:var(--panel-2);padding:10px}.today .t-fx svg{display:block;width:100%;height:auto}.today .t-more{display:inline-block;margin-top:6px;font-size:12px}
 .today .t-c .s{font-size:12px;color:var(--color-fg-muted)}
 .today .ok{color:var(--color-ok)}.today .warn{color:var(--color-warn)}.today .bad{color:var(--color-bad)}
 .today .t-n{font-size:14px;line-height:1.4}.today .t-n b{display:block;font-size:12px;color:var(--color-fg-muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}

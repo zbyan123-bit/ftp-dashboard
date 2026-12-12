@@ -136,8 +136,15 @@ def today_panel():
     cards.append(('Form (TSB)', f'<span class="{tcls}">{int(tsb + 0.5) if tsb >= 0 else -int(-tsb + 0.5):+d}</span>', f'fitness {last["ctl"]:.0f} · fatigue {last["atl"]:.0f}'))
     n_r = sum(1 for x in rides if mon.isoformat() <= x['date'] <= asof)
     cards.append(('This week', f'{wk_tss:.0f} TSS', f'{wk_h:.1f} h · {n_r} ride{"s" if n_r != 1 else ""} since {fday(mon.isoformat())}'))
-    g = ''.join(f'<div class="t-c"><div class="l">{l}</div><div class="v">{v}</div><div class="s">{_h.escape(s)}</div></div>' for l, v, s in cards)
-    parts = [f'<div class="t-h"><b>Today</b><span>updated {fday(asof)}</span></div>', f'<div class="t-g">{g}</div>']
+    g = ''.join((f'<div class="t-c t-btn" id="t-form" role="button" tabindex="0" aria-expanded="false" aria-controls="t-form-x">' if l == 'Form (TSB)' else '<div class="t-c">')
+                + f'<div class="l">{l}{" <span class=t-tap>tap for graph ▾</span>" if l == "Form (TSB)" else ""}</div><div class="v">{v}</div><div class="s">{_h.escape(s)}</div></div>' for l, v, s in cards)
+    fx = ('<div class="t-fx" id="t-form-x" hidden></div>'
+          '<script>(function(){var b=document.getElementById("t-form"),x=document.getElementById("t-form-x");if(!b||!x)return;'
+          'function t(){var o=x.hidden;if(o&&!x.childNodes.length){var c=document.querySelector("#form .card");if(c){c.querySelectorAll("svg").forEach(function(s){x.appendChild(s.cloneNode(true));});'
+          'var a=document.createElement("a");a.href="#form";a.textContent="Full form table and forecast \u2193";a.className="t-more";x.appendChild(a);}}'
+          'x.hidden=!o;b.setAttribute("aria-expanded",String(o));b.querySelector(".t-tap").textContent=o?"hide graph \u25b4":"tap for graph \u25be";}'
+          'b.addEventListener("click",t);b.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();t();}});})();</script>')
+    parts = [f'<div class="t-h"><b>Today</b><span>updated {fday(asof)}</span></div>', f'<div class="t-g">{g}</div>', fx]
     if lr:
         t_ = tss(lr)
         parts.append(f'<div class="t-n"><b>Last ride · {fday(lr["date"])}</b>{hm(lr["moving_h"])} · NP {lr.get("np") or lr["avg_w"]} W · {t_:.0f} TSS</div>')
