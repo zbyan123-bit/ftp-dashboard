@@ -504,8 +504,50 @@ def est_tss(r):
     if not m: return 0.0, 'no NP cap in plan, counted as 0'
     return r['planned_h_max'] * (int(m.group(1)) / FTP) ** 2 * 100, 'at the NP cap'
 
+FZCOL = {'Transition': '#d9a21f', 'Fresh': '#3b9ac4', 'Grey zone': '#9a938c', 'Optimal': '#3fa37a', 'High risk': '#d9483b'}
+def _sg(v):
+    r = round(v)
+    return ('+' if r > 0 else ('−' if r < 0 else '')) + str(abs(r))
+
+def form_bars(hist, fc):
+    pts = [dict(x, plan=False) for x in hist] + [dict(x, plan=True) for x in fc]
+    W, H, l, r, t, b = 820, 300, 40, 12, 62, 26
+    n = len(pts); step = (W - l - r) / n; bw = step * 0.82
+    fv = [x['ctl'] - x['atl'] for x in pts]
+    lo = min(-35, (int(min(fv) - 4) // 10) * 10); hi = max(25, -((-int(max(fv) + 4)) // 10) * 10)
+    sy = lambda v: t + (1 - (v - lo) / (hi - lo)) * (H - t - b)
+    o = [f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="Form each day, coloured by zone" class="psvg fbars">']
+    for a_, b_, nm in ((20, 999, 'Transition'), (5, 20, 'Fresh'), (-10, 5, 'Grey zone'), (-30, -10, 'Optimal'), (-999, -30, 'High risk')):
+        tp, bt = min(b_, hi), max(a_, lo)
+        if tp > bt: o.append(f'<rect x="{l}" y="{sy(tp):.1f}" width="{W - l - r}" height="{sy(bt) - sy(tp):.1f}" fill="{FZCOL[nm]}" opacity=".09"/>')
+    for v in (-30, -10, 0, 5, 20):
+        if lo < v < hi:
+            o.append(f'<line x1="{l}" x2="{W - r}" y1="{sy(v):.1f}" y2="{sy(v):.1f}" stroke="{"#888" if v == 0 else "#e6e2dc"}"/><text x="{l - 6}" y="{sy(v) + 4:.1f}" text-anchor="end" class="ax">{_sg(v)}</text>')
+    nh = len(hist)
+    xn = l + nh * step - step * 0.09
+    o.append(f'<line x1="{xn:.1f}" x2="{xn:.1f}" y1="{t - 6}" y2="{H - b}" stroke="currentColor" stroke-dasharray="3 3"/>')
+    o.append(f'<text x="{xn - 6:.1f}" y="{t - 10}" text-anchor="end" class="ax">← ridden</text>')
+    if fc: o.append(f'<text x="{xn + 6:.1f}" y="{t - 10}" class="ax">plan →</text>')
+    for i, (x, f) in enumerate(zip(pts, fv)):
+        z = form_label(f); xx = l + i * step
+        y0, y1 = sy(0), sy(max(lo, f))
+        extra = ' opacity=".38" stroke="' + FZCOL[z] + '" stroke-dasharray="2 2"' if x['plan'] else (' stroke="currentColor" stroke-width="2"' if i == nh - 1 else '')
+        o.append(f'<rect x="{xx:.1f}" y="{min(y0, y1):.1f}" width="{bw:.1f}" height="{max(1.5, abs(y1 - y0)):.1f}" rx="1.5" fill="{FZCOL[z]}"{extra}><title>{fday(x["date"])}{" (plan)" if x["plan"] else ""}: form {_sg(f)} ({z}), fitness {x["ctl"]:.0f}, fatigue {x["atl"]:.0f}, {x["load"]:.0f} TSS</title></rect>')
+        if D(x['date']).weekday() == 0:
+            o.append(f'<text x="{xx + bw / 2:.1f}" y="{H - 8}" text-anchor="middle" class="ax">{D(x["date"]).day} {D(x["date"]):%b}</text>')
+    cur = hist[-1]; cf = cur['ctl'] - cur['atl']; cz = form_label(cf)
+    o.append(f'<text x="{l}" y="14" class="ax">Today</text><text x="{l}" y="42" font-size="28" font-weight="700" fill="{FZCOL[cz]}">{_sg(cf)}</text><text x="{l + 54}" y="40" font-size="17" font-weight="600" fill="{FZCOL[cz]}">{cz}</text>')
+    if fc:
+        low = min(fc, key=lambda x: x['ctl'] - x['atl']); lf = low['ctl'] - low['atl']; lz = form_label(lf)
+        o.append(f'<text x="{W - r}" y="14" text-anchor="end" class="ax">Lowest point in the plan</text><text x="{W - r}" y="40" text-anchor="end" font-size="15" font-weight="600" fill="{FZCOL[lz]}">{_sg(lf)} {lz}, {D(low["date"]).day} {D(low["date"]):%b}</text>')
+    o.append('</svg>')
+    key = ''.join(f'<div><i style="background:{FZCOL[nm]}"></i><b>{nm}, {rng}</b> <span>{txt}</span></div>' for nm, rng, txt in (
+        ('Transition', 'above +20', 'rested too long, fitness fading'), ('Fresh', '+5 to +20', 'ready for a test or hard session'),
+        ('Grey zone', '−10 to +5', 'normal training days'), ('Optimal', '−30 to −10', 'building fitness'), ('High risk', 'below −30', 'too much, ease off')))
+    return ''.join(o) + f'<div class="zk">{key}</div>'
+
 def form_section():
-    _h0 = (D(fd[-1]['date']) - dt.timedelta(56)).isoformat()
+    _h0 = (D(fd[-1]['date']) - dt.timedelta(41)).isoformat()
     hist = [r for r in fd if r['date'] >= _h0]  # last 8 weeks, so the forecast is readable
     c, a = fd[-1]['ctl'], fd[-1]['atl']
     fc = []
@@ -563,7 +605,7 @@ def form_section():
     if fc:
         pa.append(f'<line x1="{sx(hist[-1]["date"]):.1f}" x2="{sx(hist[-1]["date"]):.1f}" y1="10" y2="{HA - 6}" class="ref"/>')
     pa.append('</svg>')
-    chart = ''.join(pa) + chart
+    chart = form_bars(hist, fc) + ''.join(pa)
     last = hist[-1]
     rows = [f'<tr class="now"><td>{fday(last["date"])} <span class="chip">now</span></td><td class="wrap">Actual</td><td class="n">{last["load"]:.0f}</td>'
             f'<td class="n">{last["ctl"]:.0f}</td><td class="n">{last["atl"]:.0f}</td><td class="n"><b>{last["tsb"]:+.0f}</b></td><td>{form_label(last["tsb"])}</td></tr>']
@@ -590,10 +632,10 @@ def form_section():
         summ = 'No planned days after today, so there is nothing to forecast yet. '
     note = ('This is an estimate. Planned TSS = planned hours × (NP cap in the plan ÷ FTP)², with hours as maximums. Your recent easy rides ran above their NP caps (about 175 W against 150 W), so real fitness is likely to come out higher than shown. The FTP test is counted as 95 TSS. '
             f'It uses FTP {FTP} W and will change when FTP is updated. Bands as in intervals.icu: above +20 transition, +5 to +20 fresh, −10 to +5 grey, −30 to −10 optimal, below −30 high risk.')
-    leg = '<div class="lg"><span><i class="k" style="background:#2a78d6"></i>Fitness</span><span><i class="k" style="background:#8a4fd0"></i>Fatigue</span><span><i class="k k1"></i>Form so far</span><span><i class="k k2"></i>Forecast (dashed)</span></div>'
+    leg = '<p class="zsum fine">One bar per day, coloured by zone. Solid bars are what happened; pale dashed bars are the plan. Below the key: fitness (blue) and fatigue (purple).</p>'
     return ('<section id="form" aria-labelledby="fm-h"><div class="sec-head"><span class="eyebrow">Form and forecast</span>'
             '<h2 id="fm-h">Form (TSB) in zones, and where the plan takes it</h2></div>'
-            f'<div class="card"><h3>Fitness, fatigue and form: last 8 weeks and the plan ahead</h3>{leg}{chart}<p class="zsum">{summ}</p>{tbl}<p class="zsum fine">{note}</p></div></section>')
+            f'<div class="card"><h3>Form: how fresh you are each day</h3>{leg}{chart}<p class="zsum">{summ}</p>{tbl}<p class="zsum fine">{note}</p></div></section>')
 
 def weekzones_section():
     wk = {}
