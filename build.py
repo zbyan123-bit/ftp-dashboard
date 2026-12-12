@@ -501,7 +501,8 @@ def est_tss(r):
     return r['planned_h_max'] * (int(m.group(1)) / FTP) ** 2 * 100, 'at the NP cap'
 
 def form_section():
-    hist = [r for r in fd if r['date'] >= '2026-08-01']
+    _h0 = (D(fd[-1]['date']) - dt.timedelta(84)).isoformat()
+    hist = [r for r in fd if r['date'] >= _h0]  # last 12 weeks, so the forecast is readable
     c, a = fd[-1]['ctl'], fd[-1]['atl']
     fc = []
     for r in week:
@@ -538,6 +539,7 @@ def form_section():
         for x in fc:
             o.append(f'<circle cx="{sx(x["date"]):.1f}" cy="{sy(x["tsb"]):.1f}" r="3.5" fill="#2a78d6"><title>{fday(x["date"])}: form {x["tsb"]:+.0f}</title></circle>')
         o.append(f'<line x1="{sx(hist[-1]["date"]):.1f}" x2="{sx(hist[-1]["date"]):.1f}" y1="{t_}" y2="{Hh - b_}" class="ref"/>')
+        o.append(f'<circle cx="{sx(hist[-1]["date"]):.1f}" cy="{sy(hist[-1]["tsb"]):.1f}" r="5" fill="#e8590c"/><text x="{sx(hist[-1]["date"]) - 9:.1f}" y="{sy(hist[-1]["tsb"]) - 10:.1f}" text-anchor="end" class="ax" font-weight="700">Now {hist[-1]["tsb"]:+.0f}</text>')
     o.append('</svg>')
     chart = ''.join(o)
     last = hist[-1]
@@ -569,7 +571,7 @@ def form_section():
     leg = '<div class="lg"><span><i class="k k1"></i>Form so far</span><span><i class="k k2"></i>Forecast from the plan</span></div>'
     return ('<section id="form" aria-labelledby="fm-h"><div class="sec-head"><span class="eyebrow">Form and forecast</span>'
             '<h2 id="fm-h">Form (TSB) in zones, and where the plan takes it</h2></div>'
-            f'<div class="card"><h3>Form since 1 Aug, with the plan projected forward</h3>{leg}{chart}<p class="zsum">{summ}</p>{tbl}<p class="zsum fine">{note}</p></div></section>')
+            f'<div class="card"><h3>Form over the last 12 weeks, with the plan projected forward</h3>{leg}{chart}<p class="zsum">{summ}</p>{tbl}<p class="zsum fine">{note}</p></div></section>')
 
 def weekzones_section():
     wk = {}
