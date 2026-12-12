@@ -848,7 +848,7 @@
   "date": "2026-12-13",
   "dow": "Sun",
   "type": "ride",
-  "plan": "Sunday group ride: Z1–Z2 only (cap 200 W, short climbs up to 230 W), NP ≤180 W, no chasing. Up to 2.5 h. WHOOP 50–65%: cap at 2 h. Under 50%: rest or 1 h Z1.",
+  "plan": "Trainer Z2 (your choice instead of the group ride), 2–2.5 h, varied to beat boredom: 15 min warm-up 130→160 W, then repeat [5 min 155 W, 5 min 175 W, 5 min 165 W, 5 min 185 W] with cadence changes (95–100 rpm on the 175 W block, 75 rpm on the 165 W block), 10 min easy cool-down. NP ≤175 W, cap 200 W, 60 g carbs/h, fans on. WHOOP 50–65%: 2 h. Under 50%: rest or 1 h Z1.",
   "planned_h_max": 2.5,
   "indoor": false,
   "actual_h": null,
@@ -858,7 +858,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "Group ride, Z2 cap"
+  "short": "Trainer Z2, 2–2.5 h"
  },
  {
   "date": "2026-12-14",
