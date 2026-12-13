@@ -304,5 +304,33 @@
   "max_w": 243,
   "km": 76.89,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-13",
+  "strava_id": 21327723575,
+  "name": "MyWhoosh - 90 Minute Endurance",
+  "indoor": true,
+  "moving_h": 1.503,
+  "np": 177,
+  "avg_w": 173.5,
+  "avg_hr": 143.8,
+  "max_hr": 155.0,
+  "max_w": 253,
+  "km": 48.09,
+  "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-13",
+  "strava_id": 21327964305,
+  "name": "MyWhoosh - Build the Rhythm",
+  "indoor": true,
+  "moving_h": 0.501,
+  "np": 170,
+  "avg_w": 168.6,
+  "avg_hr": 137.2,
+  "max_hr": 148.0,
+  "max_w": 206,
+  "km": 14.93,
+  "np_source": "strava weighted average"
  }
 ]
