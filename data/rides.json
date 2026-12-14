@@ -332,5 +332,19 @@
   "max_w": 206,
   "km": 14.93,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-14",
+  "strava_id": 21338322503,
+  "name": "MyWhoosh - Small Hills, Long Roads",
+  "indoor": true,
+  "moving_h": 1.002,
+  "np": 174,
+  "avg_w": 171.5,
+  "avg_hr": 148.2,
+  "max_hr": 161.0,
+  "max_w": 262,
+  "km": 30.68,
+  "np_source": "strava weighted average"
  }
 ]
