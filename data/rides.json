@@ -346,5 +346,33 @@
   "max_w": 262,
   "km": 30.68,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-15",
+  "strava_id": 21351255409,
+  "name": "MyWhoosh - Vo2max 4x5 mins",
+  "indoor": true,
+  "moving_h": 1.085,
+  "np": 234,
+  "avg_w": 201.3,
+  "avg_hr": 156.9,
+  "max_hr": 186.0,
+  "max_w": 378,
+  "km": 35.14,
+  "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-15",
+  "strava_id": 21351870955,
+  "name": "MyWhoosh - A Steady Resolve",
+  "indoor": true,
+  "moving_h": 1.051,
+  "np": 174,
+  "avg_w": 171.5,
+  "avg_hr": 142.7,
+  "max_hr": 155.0,
+  "max_w": 268,
+  "km": 31.64,
+  "np_source": "strava weighted average"
  }
 ]
