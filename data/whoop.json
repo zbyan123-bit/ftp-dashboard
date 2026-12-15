@@ -790,5 +790,16 @@
 "asleep_h": 7.79,
 "sleep_perf": 87,
 "consistency": 82
+},
+{
+"date": "2026-12-15",
+"recovery": 80,
+"rhr": 52,
+"hrv": 87.1,
+"bedtime": "01:19",
+"bed_h": 1.32,
+"asleep_h": 7.04,
+"sleep_perf": 85,
+"consistency": 82
 }
 ]
