@@ -22,5 +22,101 @@
   "max_hr": 172,
   "terrain": "Climb",
   "in_band": true
+ },
+ {
+  "key": "2026-11-24 #1",
+  "date": "2026-11-24",
+  "session": "Planned session, indoor",
+  "effort": 1,
+  "minutes": 14.6,
+  "avg_w": 233,
+  "avg_hr": 167,
+  "max_hr": null,
+  "terrain": "Indoor",
+  "in_band": true
+ },
+ {
+  "key": "2026-11-24 #2",
+  "date": "2026-11-24",
+  "session": "Planned session, indoor",
+  "effort": 2,
+  "minutes": 14.5,
+  "avg_w": 233,
+  "avg_hr": 172,
+  "max_hr": null,
+  "terrain": "Indoor",
+  "in_band": true
+ },
+ {
+  "key": "2026-11-24 #3",
+  "date": "2026-11-24",
+  "session": "Planned session, indoor (third block split)",
+  "effort": 3,
+  "minutes": 13.7,
+  "avg_w": 233.5,
+  "avg_hr": 171,
+  "max_hr": null,
+  "terrain": "Indoor",
+  "in_band": true
+ },
+ {
+  "key": "2026-12-03 #1",
+  "date": "2026-12-03",
+  "session": "Planned session, outdoor",
+  "effort": 1,
+  "minutes": 12.3,
+  "avg_w": 256,
+  "avg_hr": 168,
+  "max_hr": null,
+  "terrain": "Outdoor, not classified",
+  "in_band": true
+ },
+ {
+  "key": "2026-12-03 #2",
+  "date": "2026-12-03",
+  "session": "Planned session, outdoor",
+  "effort": 2,
+  "minutes": 14.8,
+  "avg_w": 261,
+  "avg_hr": 171,
+  "max_hr": null,
+  "terrain": "Outdoor, not classified",
+  "in_band": false
+ },
+ {
+  "key": "2026-12-10 #1",
+  "date": "2026-12-10",
+  "session": "Planned session, indoor",
+  "effort": 1,
+  "minutes": 14.7,
+  "avg_w": 250,
+  "avg_hr": 176,
+  "max_hr": null,
+  "terrain": "Indoor",
+  "in_band": true
+ },
+ {
+  "key": "2026-12-10 #2",
+  "date": "2026-12-10",
+  "session": "Planned session, indoor",
+  "effort": 2,
+  "minutes": 14.7,
+  "avg_w": 251,
+  "avg_hr": 178,
+  "max_hr": null,
+  "terrain": "Indoor",
+  "in_band": true
+ },
+ {
+  "key": "2026-12-10 #3",
+  "date": "2026-12-10",
+  "session": "Planned session, indoor",
+  "effort": 3,
+  "minutes": 14.7,
+  "avg_w": 252,
+  "avg_hr": 176,
+  "max_hr": null,
+  "terrain": "Indoor",
+  "in_band": true
  }
 ]
