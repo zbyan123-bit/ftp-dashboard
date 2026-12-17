@@ -1257,8 +1257,8 @@
   "status": "upcoming",
   "type": "ride",
   "planned_h_max": 3.0,
-  "short": "Chain gang, 3 h",
-  "plan": "Quality 2: Local chain gang, 3 h: first half steady (Z2, NP ≤190 W), second half hard. Sit in where you can, take turns at 260–300 W, no sprinting for every sign. 70–90 g carbs/h. WHOOP under 60%: ride the steady half only. Under 50%: rest or 1 h Z1. No chain gang: threshold 3 × 12 min at 265–275 W, then Z2 to 3 h."
+  "short": "Threshold 3×12 + Z2",
+  "plan": "Quality 2: 20 min warm-up, threshold 3 × 12 min at 265–275 W, 5 min easy between, then Z2 at 155–170 W to 3 h. NP ≤205 W, 70–90 g carbs/h. Needs WHOOP 60%+ on the previous and the current morning; if not, ride Z2 at 155–170 W for the same time (NP ≤170 W)."
  },
  {
   "date": "2027-01-08",
@@ -1369,8 +1369,8 @@
   "status": "upcoming",
   "type": "ride",
   "planned_h_max": 3.0,
-  "short": "Chain gang, 3 h",
-  "plan": "Quality 2: Local chain gang, 3 h: first half steady (Z2, NP ≤190 W), second half hard. Sit in where you can, take turns at 260–300 W, no sprinting for every sign. 70–90 g carbs/h. WHOOP under 60%: ride the steady half only. Under 50%: rest or 1 h Z1. No chain gang: threshold 3 × 15 min at 265–275 W, then Z2 to 3 h."
+  "short": "Sweet spot 2×30 + Z2",
+  "plan": "Quality 2: 20 min warm-up, sweet spot 2 × 30 min at 245–255 W, 10 min easy between, then Z2 at 155–170 W to 3 h. NP ≤210 W, 70–90 g carbs/h. Needs WHOOP 60%+ on the previous and the current morning; if not, ride Z2 at 155–170 W for the same time (NP ≤170 W)."
  },
  {
   "date": "2027-01-15",
@@ -1481,8 +1481,8 @@
   "status": "upcoming",
   "type": "ride",
   "planned_h_max": 3.0,
-  "short": "Chain gang, 3 h",
-  "plan": "Quality 2: Local chain gang, 3 h: first half steady (Z2, NP ≤190 W), second half hard. Sit in where you can, take turns at 260–300 W, no sprinting for every sign. 70–90 g carbs/h. WHOOP under 60%: ride the steady half only. Under 50%: rest or 1 h Z1. Last hard day before the school holiday."
+  "short": "Threshold 3×15 + Z2",
+  "plan": "Quality 2: 20 min warm-up, threshold 3 × 15 min at 265–275 W, 5 min easy between, then Z2 at 155–170 W to 3 h. NP ≤210 W, 70–90 g carbs/h. Last hard day before the school holiday. Needs WHOOP 60%+ on the previous and the current morning; if not, ride Z2 at 155–170 W for the same time (NP ≤170 W)."
  },
  {
   "date": "2027-01-22",
