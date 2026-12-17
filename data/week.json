@@ -912,7 +912,7 @@
   "date": "2026-12-17",
   "dow": "Thu",
   "type": "ride",
-  "plan": "Z2 3 h at 155–180 W, NP ≤178 W, cap 200 W, no kicks, 60–80 g carbs/h. WHOOP 50–65%: cap at 2 h. Under 50%: rest or 1 h Z1.",
+  "plan": "Quality (moved up from Sat): 20 min warm-up, threshold 3 × 11–12 min on the hill at 261–275 W (95–100% of FTP), 5 min easy between, then Z2 at 155–170 W to 3 h total. NP ≤205 W, 70–90 g carbs/h. WHOOP was 63% (Wed 61%).",
   "planned_h_max": 3.0,
   "indoor": false,
   "actual_h": null,
@@ -922,7 +922,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "Z2 endurance, 3 h"
+  "short": "Threshold 3×11 + Z2"
  },
  {
   "date": "2026-12-18",
@@ -944,7 +944,7 @@
   "date": "2026-12-19",
   "dow": "Sat",
   "type": "ride",
-  "plan": "Quality 2: 20 min warm-up, threshold 3 × 12 min at 261–275 W (95–100% of FTP), 5 min easy between, then Z2 at 155–170 W to 3 h total. NP ≤205 W, 70–90 g carbs/h. Needs WHOOP 60%+ on the previous and the current morning; if not, ride Z2 at 155–170 W for the same time (NP ≤170 W).",
+  "plan": "Z2 3 h at 155–170 W, NP ≤170 W, no kicks, 60–80 g carbs/h (threshold was ridden on Thu 17). WHOOP 50–65%: cap at 2 h. Under 50%: rest or 1 h Z1.",
   "planned_h_max": 3.0,
   "indoor": false,
   "actual_h": null,
@@ -954,7 +954,7 @@
   "actual": "",
   "flags": "",
   "status": "upcoming",
-  "short": "Threshold 3×12 + Z2"
+  "short": "Z2 endurance, 3 h"
  },
  {
   "date": "2026-12-20",
