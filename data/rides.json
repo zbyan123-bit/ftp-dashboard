@@ -416,5 +416,19 @@
   "max_w": 220,
   "km": 34.79,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-20",
+  "strava_id": 21406005581,
+  "name": "MyWhoosh - The Long View",
+  "indoor": true,
+  "moving_h": 1.502,
+  "np": 170,
+  "avg_w": 167.6,
+  "avg_hr": 140.0,
+  "max_hr": 151.0,
+  "max_w": 223,
+  "km": 47.29,
+  "np_source": "strava weighted average"
  }
 ]
