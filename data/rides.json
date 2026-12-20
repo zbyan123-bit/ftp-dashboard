@@ -430,5 +430,19 @@
   "max_w": 223,
   "km": 47.29,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-20",
+  "strava_id": 21406664427,
+  "name": "MyWhoosh - 90 Minute Endurance",
+  "indoor": true,
+  "moving_h": 1.502,
+  "np": 174,
+  "avg_w": 171.0,
+  "avg_hr": 141.2,
+  "max_hr": 152.0,
+  "max_w": 237,
+  "km": 47.38,
+  "np_source": "strava weighted average"
  }
 ]
