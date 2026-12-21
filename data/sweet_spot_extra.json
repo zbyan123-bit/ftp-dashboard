@@ -118,5 +118,17 @@
   "max_hr": null,
   "terrain": "Indoor",
   "in_band": true
+ },
+ {
+  "key": "2026-12-21 #1",
+  "date": "2026-12-21",
+  "session": "Unplanned, outdoor",
+  "effort": 1,
+  "minutes": 12.2,
+  "avg_w": 246.9,
+  "avg_hr": 162.1,
+  "max_hr": 168.0,
+  "terrain": "Flat",
+  "in_band": false
  }
 ]
