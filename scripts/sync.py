@@ -114,14 +114,15 @@ def strava_sync(tok, changed):
                           max_hr=a.get('max_heartrate'), max_w=a.get('max_watts'),
                           km=round(a.get('distance', 0) / 1000, 2), np_source='strava weighted average'))
         new += 1
-        # sweet-spot laps: 8-40 min at 215-250 W
+        # sweet-spot laps: the blocks the rider marked with the Garmin lap button, 8-40 min at 85-95% of FTP
+        ftp = ftp_now()
         laps = http('GET', f'https://www.strava.com/api/v3/activities/{a["id"]}/laps', headers=H) or []
         n = 0
         plan = (week.get(d) or {}).get('plan', '').lower()
         for lap in laps:
             m = lap.get('moving_time', 0) / 60
             w = lap.get('average_watts') or 0
-            if 8 <= m <= 40 and 215 <= w <= 250:
+            if 8 <= m <= 40 and 0.85 * ftp <= w <= 0.95 * ftp:
                 n += 1
                 key = f'{d} #{n}'
                 if key in ss_keys:
@@ -131,7 +132,7 @@ def strava_sync(tok, changed):
                                minutes=round(m, 1), avg_w=round(w, 1), avg_hr=lap.get('average_heartrate'),
                                max_hr=lap.get('max_heartrate'),
                                terrain='Climb' if (lap.get('total_elevation_gain') or 0) >= 60 else 'Flat',
-                               in_band=224 <= w <= 240))
+                               in_band=0.88 * ftp <= w <= 0.94 * ftp))
                 ss_keys.add(key)
     if new:
         rides.sort(key=lambda r: r['date'])

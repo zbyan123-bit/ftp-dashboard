@@ -122,13 +122,37 @@
  {
   "key": "2026-12-21 #1",
   "date": "2026-12-21",
-  "session": "Unplanned, outdoor",
+  "session": "Planned session, outdoor",
   "effort": 1,
+  "minutes": 15.7,
+  "avg_w": 254.9,
+  "avg_hr": 163.8,
+  "max_hr": 173,
+  "terrain": "Climb",
+  "in_band": true
+ },
+ {
+  "key": "2026-12-21 #2",
+  "date": "2026-12-21",
+  "session": "Planned session, outdoor",
+  "effort": 2,
+  "minutes": 33.0,
+  "avg_w": 251.5,
+  "avg_hr": 167.4,
+  "max_hr": 176,
+  "terrain": "Climb",
+  "in_band": true
+ },
+ {
+  "key": "2026-12-21 #3",
+  "date": "2026-12-21",
+  "session": "Planned session, outdoor",
+  "effort": 3,
   "minutes": 12.2,
   "avg_w": 246.9,
   "avg_hr": 162.1,
-  "max_hr": 168.0,
+  "max_hr": 168,
   "terrain": "Flat",
-  "in_band": false
+  "in_band": true
  }
 ]
