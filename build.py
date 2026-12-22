@@ -8,7 +8,7 @@ import json, datetime as dt, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 FTP = 275  # working FTP in W. Change here when FTP changes.
-KG = 70  # body weight for W/kg. Change when the athlete gives a new weight.
+KG = 71  # body weight for W/kg. Change when the athlete gives a new weight.
 GOAL_WKG = 4.3  # target W/kg
 GOAL_BY = 'June 2027'
 D = dt.date.fromisoformat
@@ -890,6 +890,6 @@ print(f'built index.html as of {asof}: CTL {last["ctl"]}, ATL {last["atl"]}, TSB
 # ---- exports for the Claude dashboard (same rows as this page)
 out = ROOT / 'out'; out.mkdir(exist_ok=True)
 for name in ('fitness_daily', 'whoop', 'week', 'sweet_spot', 'kpis', 'elite_kpis', 'monthly', 'efficiency', 'indoor', 'decoupling',
-             'durability', 'events', 'hr_zones_weekly', 'tests', 'goal_by_weight', 'notes', 'weekly', 'load_weekly'):
+             'durability', 'events', 'hr_zones_weekly', 'tests', 'goal_by_weight', 'weight', 'power_curve', 'retest', 'plan', 'notes', 'weekly', 'load_weekly'):
     (out / f'{name}.json').write_text(json.dumps(data[name], ensure_ascii=False), encoding='utf-8')
 (out / 'asof.txt').write_text(asof, encoding='utf-8')

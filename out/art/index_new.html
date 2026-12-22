@@ -82,7 +82,7 @@
 
   <div class="tiles" id="kpi-top">
     <div class="tile"><span class="lab">Working FTP</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=ftp_est">—</span><span class="unit">W ·</span><span class="unit" data-source="kpis" data-field="value" data-where="metric=ftp_wkg">—</span><span class="unit">W/kg</span></span></div>
-    <div class="tile"><span class="lab">Target, 4.3 W/kg at 70 kg</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=target">—</span><span class="unit">W</span></span></div>
+    <div class="tile"><span class="lab">Target, 4.3 W/kg at 71 kg</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=target">—</span><span class="unit">W</span></span></div>
     <div class="tile bad"><span class="lab">Needed per month to reach target</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=need_est">—</span><span class="unit">W/month</span></span></div>
     <div class="tile"><span class="lab">Your pace, Mar → Oct</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=hist_rate">—</span><span class="unit">W/month</span></span></div>
     <div class="tile"><span class="lab">Form today (TSB)</span><span class="val"><span class="num dash-skeleton" data-source="fit_stats" data-field="value" data-where="metric=tsb">—</span><span class="unit">fitness − fatigue, all rides</span></span></div>
@@ -341,8 +341,8 @@
     <div class="sec-head"><span class="eyebrow">5 · Power progression</span><h2 id="pw-h">Best efforts since March and what they say about FTP</h2></div>
     <div class="card">
       <h3 id="ch-ftp-h">Effort-based FTP estimate by month</h3>
-      <p class="note">Dot: best estimate from that month's hardest sustained effort. Bar: plausible range. May has only a lower bound. Dashed lines: your working FTP of 275 W (set 30 Nov) and the 301 W target at 70 kg. Before October most efforts were not all-out, so earlier estimates are low.</p>
-      <div class="legend"><span><i id="lg-f"></i>Estimate and range</span><span><i class="dsh" id="lg-251"></i>Working FTP 275 W</span><span><i class="dsh" id="lg-297"></i>Target 301 W</span></div>
+      <p class="note">Dot: best estimate from that month's hardest sustained effort. Bar: plausible range. May has only a lower bound. Dashed lines: your working FTP of 275 W (set 30 Nov) and the 305 W target at 71 kg. Before October most efforts were not all-out, so earlier estimates are low.</p>
+      <div class="legend"><span><i id="lg-f"></i>Estimate and range</span><span><i class="dsh" id="lg-251"></i>Working FTP 275 W</span><span><i class="dsh" id="lg-297"></i>Target 305 W</span></div>
       <div class="chart tall" id="ch-ftp" data-source="ftp"></div>
     </div>
     <div class="card">
@@ -371,11 +371,11 @@
     </div>
     <div class="card">
       <h3 id="ch-pd-h">Best power by duration</h3>
-      <p class="note">Log time axis. Solid line and dots: your best known power at each duration (hollow dots are lower bounds). Dashed line: the same curve scaled to a 301 W FTP, an illustration of 4.3 W/kg at 70 kg. Grey dashed line: working FTP 275 W.</p>
-      <div class="legend"><span><i class="ln" id="lg-pd1"></i>Your best</span><span><i class="dsh" id="lg-pd2"></i>Same shape at 301 W FTP</span><span><i class="dsh" id="lg-pd3"></i>FTP 275 W</span></div>
+      <p class="note">Log time axis. Solid line and dots: your best known power at each duration (hollow dots are lower bounds). Dashed line: the same curve scaled to a 305 W FTP, an illustration of 4.3 W/kg at 71 kg. Grey dashed line: working FTP 275 W.</p>
+      <div class="legend"><span><i class="ln" id="lg-pd1"></i>Your best</span><span><i class="dsh" id="lg-pd2"></i>Same shape at 305 W FTP</span><span><i class="dsh" id="lg-pd3"></i>FTP 275 W</span></div>
       <div class="chart tall" id="ch-pd" data-source="power_curve"></div>
       <div class="tbl"><table id="pd-t" data-source="power_curve" data-row-key="key"><thead><tr>
-        <th data-field="label">Duration</th><th class="n" data-field="watts">Watts</th><th class="n" data-field="wkg">W/kg</th><th class="n" data-field="goal_w">At 301 W FTP</th><th data-field="date">Date</th><th data-field="kind">Type</th><th data-field="source">Source</th>
+        <th data-field="label">Duration</th><th class="n" data-field="watts">Watts</th><th class="n" data-field="wkg">W/kg</th><th class="n" data-field="goal_w">At 305 W FTP</th><th data-field="date">Date</th><th data-field="kind">Type</th><th data-field="source">Source</th>
       </tr></thead><tbody></tbody></table></div>
     </div>
     <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=pd-1">—</p>
@@ -486,7 +486,7 @@
   </section>
 
   <section id="goal" aria-labelledby="gl-h">
-    <div class="sec-head"><span class="eyebrow">Goal, weight and tests</span><h2 id="gl-h">4.3 W/kg by June: 283–295 W is realistic, 301 W is a stretch</h2></div>
+    <div class="sec-head"><span class="eyebrow">Goal, weight and tests</span><h2 id="gl-h">4.3 W/kg by June: 283–295 W is realistic, 305 W is a stretch</h2></div>
     <div class="tiles">
       <div class="tile bad"><span class="lab">Goal at your weight</span><span class="val"><span class="num" id="wt-goal">—</span><span class="unit" id="wt-gap">W</span></span></div>
       <div class="tile bad"><span class="lab">Needed per month</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=need_est">—</span><span class="unit">W</span></span></div>
@@ -497,7 +497,7 @@
     </div>
     <div class="card">
       <h3 id="ch-proj-h">Where June 2027 lands</h3>
-      <p class="note">Effort-based estimates to October (dots), then three paths to June 2027 from your 275 W FTP: the straight line to 301 W, your Mar to Oct pace, and a realistic +3–7% (shaded).</p>
+      <p class="note">Effort-based estimates to October (dots), then three paths to June 2027 from your 275 W FTP: the straight line to 305 W, your Mar to Oct pace, and a realistic +3–7% (shaded).</p>
       <div class="legend"><span><i id="lg-pf"></i>Effort-based estimate</span><span><i class="dsh" id="lg-pr"></i>Needed for 4.3 W/kg</span><span><i class="dsh" id="lg-ph"></i>At your 2026 pace</span><span><i id="lg-pb"></i>Realistic with structure</span></div>
       <div class="chart tall" id="ch-proj" data-source="ftp kpis"></div>
     </div>
@@ -873,7 +873,7 @@ dash.calc('highlights', {
       const xs = R.map(d => F.parseMonth(d.month));
       const fr = F.timeFrame(el, { h: 280, xDomain: [xs[0], xs[xs.length - 1]], yDomain: [200, 310], yTicks: [200, 220, 240, 260, 280, 300], yFmt: d3.format('d'), xTicks: xs, xFmt: F.fmtMon, padR: 16 });
       F.refLine(fr.svg, fr.m.l, fr.W - fr.m.r, 275, fr.y, '', 'var(--color-fg-muted)'); fr.svg.append('text').attr('x', fr.m.l + 4).attr('y', fr.y(275) - 5).attr('text-anchor', 'start').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('Working FTP 275 W');
-      F.refLine(fr.svg, fr.m.l, fr.W - fr.m.r, 301, fr.y, '', 'var(--cds-chart-status-critical)'); fr.svg.append('text').attr('x', fr.m.l + 4).attr('y', fr.y(301) - 5).attr('text-anchor', 'start').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('Target 301 W (4.3 W/kg at 70 kg)');
+      F.refLine(fr.svg, fr.m.l, fr.W - fr.m.r, 305, fr.y, '', 'var(--cds-chart-status-critical)'); fr.svg.append('text').attr('x', fr.m.l + 4).attr('y', fr.y(305) - 5).attr('text-anchor', 'start').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('Target 305 W (4.3 W/kg at 71 kg)');
       const g = fr.svg.append('g');
       R.forEach(d => {
         const cx = fr.x(F.parseMonth(d.month));
@@ -949,7 +949,7 @@ dash.calc('highlights', {
     if (st !== 'ok') { F.fail(el, st); return; }
     const R = F.rows('ftp'), K = F.rows('kpis');
     const kv = m => +((K.find(x => x.metric === m) || {}).value);
-    const start = new Date(Date.UTC(2026, 9, 9)), end = new Date(Date.UTC(2027, 5, 1));
+    const start = new Date(Date.UTC(2026, 10, 30)), end = new Date(Date.UTC(2027, 5, 1));
     const now = kv('ftp_est');
     const xs = [new Date(Date.UTC(2026, 2, 1)), end];
     const fr = F.timeFrame(el, { h: 290, xDomain: xs, yDomain: [200, 310], yTicks: [200, 220, 240, 260, 280, 300], yFmt: d3.format('d'), xTicks: d3.utcMonths(xs[0], new Date(Date.UTC(2027, 5, 2)), el.clientWidth < 520 ? 5 : 2), xFmt: d3.utcFormat('%b %y'), padR: 96 });
@@ -967,7 +967,7 @@ dash.calc('highlights', {
       fr.svg.append('text').attr('x', fr.x(end) + 6).attr('y', y).attr('fill', c).style('font-size', 'var(--cds-font-size-caption)').text(t);
     });
     fr.svg.append('line').attr('x1', fr.x(start)).attr('x2', fr.x(start)).attr('y1', 10).attr('y2', 290 - 24).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
-    fr.svg.append('text').attr('x', fr.x(start) + 4).attr('y', 20).attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('FTP set 9 Oct');
+    fr.svg.append('text').attr('x', fr.x(start) + 4).attr('y', 20).attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('FTP set 30 Nov');
     fr.svg.append('rect').attr('x', fr.x(start)).attr('width', fr.x(end) - fr.x(start)).attr('y', 0).attr('height', 290).attr('fill', 'transparent')
       .on('mousemove', ev => F.showTip(ev, ['June 2027', 'Needed: ' + kv('target') + ' W (4.3 W/kg)', 'Realistic with structure: ' + kv('proj_low') + '–' + kv('proj_high') + ' W', 'At your 2026 pace: ' + kv('proj_hist') + ' W'])).on('mouseleave', F.hideTip);
   };
@@ -1348,7 +1348,7 @@ dash.calc('indoor_stats', {
     F.path(fr.svg, meas.map(d => ({ x: +d.seconds, y: +d.watts })), fr.x, fr.y, F.C[0], 2.5);
     fr.svg.append('g').selectAll('circle').data(P).join('circle').attr('cx', d => fr.x(+d.seconds)).attr('cy', d => fr.y(+d.watts)).attr('r', 5)
       .attr('fill', d => d.kind === 'Lower bound' ? 'var(--color-panel)' : F.C[0]).attr('stroke', F.C[0]).attr('stroke-width', 2)
-      .on('mousemove', (ev, d) => F.showTip(ev, [d.label + ' · ' + F.fmtDayY(F.parseDay(d.date)), f0(+d.watts) + ' W · ' + f2(+d.wkg) + ' W/kg', d.kind + ': ' + d.source, 'At a 301 W FTP: about ' + f0(+d.goal_w) + ' W']))
+      .on('mousemove', (ev, d) => F.showTip(ev, [d.label + ' · ' + F.fmtDayY(F.parseDay(d.date)), f0(+d.watts) + ' W · ' + f2(+d.wkg) + ' W/kg', d.kind + ': ' + d.source, 'At a 305 W FTP: about ' + f0(+d.goal_w) + ' W']))
       .on('mouseleave', F.hideTip);
     F.table(document.getElementById('pd-t'), P, [{ f: 'label' }, { f: 'watts', cls: 'n', fmt: f0 }, { f: 'wkg', cls: 'n', fmt: f2 }, { f: 'goal_w', cls: 'n', fmt: f0 }, { f: 'date', fmt: v => F.fmtDayY(F.parseDay(v)) }, { f: 'kind' }, { f: 'source', cls: 'wrap' }], 'key');
   };
