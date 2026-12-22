@@ -301,6 +301,44 @@ def extras_sync(tok, changed):
         print(f'Extras: {len(rows)} activities stored')
 
 
+# ---------- climbs: laps that go uphill, and every effort on the two starred climbs (VAM section) ----------
+SEGMENTS = {13746597: 'Jietai Temple climb', 7104010: 'Tanwang Rd climb'}
+
+def climbs_sync(tok, changed, limit=45):
+    at = strava_token(tok)
+    ap = DATA / 'acts.json'
+    if not at or not ap.exists():
+        return
+    H = {'Authorization': f'Bearer {at}'}
+    path = DATA / 'climbs_live.json'
+    store = json.loads(path.read_text()) if path.exists() else {'seen': [], 'laps': [], 'segments': {}, 'efforts': []}
+    todo = [a for a in json.loads(ap.read_text()) if not a['indoor'] and a['id'] not in store['seen']]
+    if not todo:
+        return
+    for a in todo[-limit:]:
+        for i, l in enumerate(http('GET', f'https://www.strava.com/api/v3/activities/{a["id"]}/laps', headers=H) or []):
+            up, sec, dist = l.get('total_elevation_gain') or 0, l.get('moving_time') or 0, l.get('distance') or 0
+            if up >= 100 and sec >= 300 and dist and up / dist >= 0.03 and (l.get('elapsed_time') or sec) <= sec * 1.05:
+                store['laps'].append(dict(key=f'{a["date"]} {a["id"]} {i}', date=a['date'], sec=sec, km=round(dist / 1000, 2), up=round(up, 1),
+                                          w=l.get('average_watts') if l.get('device_watts') else None, hr=l.get('average_heartrate')))
+        store['seen'].append(a['id'])
+    for sid, name in SEGMENTS.items():
+        try:
+            if str(sid) not in store['segments']:
+                s = http('GET', f'https://www.strava.com/api/v3/segments/{sid}', headers=H) or {}
+                store['segments'][str(sid)] = dict(name=name, km=round(s.get('distance', 0) / 1000, 2), grade=s.get('average_grade'), low=s.get('elevation_low'),
+                                                   high=s.get('elevation_high'), up=s.get('total_elevation_gain'))
+            ef = http('GET', f'https://www.strava.com/api/v3/segment_efforts?segment_id={sid}&per_page=200', headers=H) or []
+            store['efforts'] = [e for e in store['efforts'] if e['seg'] != name] + [
+                dict(seg=name, date=e['start_date_local'][:10], sec=e['moving_time'], elapsed=e['elapsed_time'],
+                     w=e.get('average_watts') if e.get('device_watts') else None, hr=e.get('average_heartrate')) for e in ef]
+        except Exception as e:
+            print(f'Climbs: segment {sid} skipped ({e})')
+    path.write_text(json.dumps(store, separators=(',', ':'), ensure_ascii=False))
+    changed.append('climbs')
+    print(f'Climbs: {len(store["laps"])} climbing laps, {len(store["efforts"])} segment efforts')
+
+
 def main():
     if not os.environ.get('TOKEN_KEY', '').strip():
         print('Not set up yet: add the TOKEN_KEY secret')
@@ -308,7 +346,7 @@ def main():
     tok = load_tokens()
     changed = []
     errors = []
-    for name, fn in (('Strava', strava_sync), ('Metrics', strava_metrics), ('WHOOP', whoop_sync), ('Extras', extras_sync)):
+    for name, fn in (('Strava', strava_sync), ('Metrics', strava_metrics), ('WHOOP', whoop_sync), ('Extras', extras_sync), ('Climbs', climbs_sync)):
         try:
             fn(tok, changed)
         except Exception as e:  # keep going so one service failing doesn't block the other
