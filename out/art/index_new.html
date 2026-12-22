@@ -76,7 +76,7 @@
     <h1 id="title">FTP goal dashboard</h1>
     <p class="lede dash-skeleton" data-source="notes" data-field="text" data-where="key=headline-1">—</p>
     <nav class="jump" aria-label="Sections">
-      <a href="#ytd">Year to date</a><a href="#trends">Monthly trends</a><a href="#load">Load</a><a href="#fitnote">Fitness events</a><a href="#stress">Ramp and stress</a><a href="#recovery">Recovery</a><a href="#intensity">Intensity</a><a href="#hrzones">Intensity by HR</a><a href="#weekplan">Plan vs actual</a><a href="#quality">Quality minutes</a><a href="#power">Power</a><a href="#pdcurve">Power curve</a><a href="#sweetspot">Sweet spot</a><a href="#efficiency">Efficiency</a><a href="#durability">Durability</a><a href="#indoor">Indoor</a><a href="#climbs">Climbs</a><a href="#goal">Goal and weight</a><a href="#coach">Coaching plan</a><a href="#data">Data notes</a>
+      <a href="#ytd">Year to date</a><a href="#trends">Monthly trends</a><a href="#load">Load</a><a href="#fitnote">Fitness events</a><a href="#stress">Ramp and stress</a><a href="#recovery">Recovery</a><a href="#intensity">Intensity</a><a href="#hrzones">Intensity by HR</a><a href="#weekplan">Plan vs actual</a><a href="#quality">Quality minutes</a><a href="#power">Power</a><a href="#pdcurve">Power curve</a><a href="#sweetspot">Sweet spot</a><a href="#efficiency">Efficiency</a><a href="#durability">Durability</a><a href="#indoor">Indoor</a><a href="#climbs">Climbs and VAM</a><a href="#goal">Goal and weight</a><a href="#coach">Coaching plan</a><a href="#data">Data notes</a>
     </nav>
   </header>
 
@@ -470,16 +470,29 @@
   </section>
 
   <section id="climbs" aria-labelledby="cl-h">
-    <div class="sec-head"><span class="eyebrow">7 · Repeat routes and climbs</span><h2 id="cl-h">PRs on both climbs in October</h2></div>
-    <div class="grid">
-      <div class="card"><h3 id="ch-jt-h">Jietai Temple climb, 4.8 km at 4.5%</h3><p class="note">Every effort on your starred segment. Lower is faster. Hollow dot: 2025.</p><div class="chart" id="ch-jt" data-source="climbs"></div></div>
-      <div class="card"><h3 id="ch-tw-h">Tanwang Rd climb, 11.6 km at 4.5%</h3><p class="note">Every effort on your starred segment. Lower is faster. Hollow dot: 2025.</p><div class="chart" id="ch-tw" data-source="climbs"></div></div>
+    <div class="sec-head"><span class="eyebrow">Climbing and VAM</span><h2 id="cl-h">How fast you gain height, in metres per hour</h2></div>
+    <div class="tiles">
+      <div class="tile good"><span class="lab">Best VAM</span><span class="val"><span class="num" id="vm-best">—</span><span class="unit" id="vm-best-u">m/h</span></span></div>
+      <div class="tile good"><span class="lab">Best VAM, 30 min or longer</span><span class="val"><span class="num" id="vm-long">—</span><span class="unit" id="vm-long-u">m/h</span></span></div>
+      <div class="tile"><span class="lab">Best climbing W/kg by VAM</span><span class="val"><span class="num" id="vm-wkg">—</span><span class="unit" id="vm-wkg-u">W/kg</span></span></div>
+      <div class="tile"><span class="lab">Latest climbing day</span><span class="val"><span class="num" id="vm-last">—</span><span class="unit" id="vm-last-u">m/h</span></span></div>
+      <div class="tile"><span class="lab">VAM that equals 4.3 W/kg</span><span class="val"><span class="num">1,054</span><span class="unit">m/h on a 4.5% climb</span></span></div>
     </div>
     <div class="card">
-      <h3 id="climbs-t-h">All efforts</h3>
-      <p class="note">Measured power comes from your power stream. Estimated power comes from the time on the climb (calibrated physics model). Use measured power when both are shown.</p>
+      <h3 id="ch-vam-h">VAM on every climb</h3>
+      <p class="note">VAM is metres climbed ÷ time × 3,600. Compare it only between climbs of similar steepness, because steeper roads give a higher VAM for the same power. Bigger dots are longer climbs. Laps are climbs of 100 m or more at 3% or steeper that you marked with the lap button, since late September.</p>
+      <div class="legend"><span><i style="background:#3b7fc4"></i>Jietai Temple</span><span><i style="background:#e07b1a"></i>Tanwang Rd</span><span><i style="background:#8b8f98"></i>Lap you marked</span></div>
+      <div class="chart" id="ch-vam" data-source="climbs"></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3 id="ch-jt-h">Jietai Temple, 4.8 km at 4.5%</h3><p class="note">Every effort on your starred segment. Lower is faster. Hollow dot: 2025.</p><div class="chart" id="ch-jt" data-source="climbs"></div></div>
+      <div class="card"><h3 id="ch-tw-h">Tanwang Rd, 11.6 km at 4.5%</h3><p class="note">Every effort on your starred segment. Lower is faster. Hollow dot: 2025.</p><div class="chart" id="ch-tw" data-source="climbs"></div></div>
+    </div>
+    <div class="card">
+      <h3 id="climbs-t-h">All climbs</h3>
+      <p class="note">VAM W/kg is estimated from climbing speed and gradient: VAM ÷ (200 + 10 × gradient %). It knows nothing about wind, drafting or bike weight. Power W/kg comes from your power meter and your logged weight that day, so trust it when the two differ. 2025 climbs had no power meter.</p>
       <div class="tbl scroll"><table id="climbs-t" data-source="climbs" data-row-key="key"><thead><tr>
-        <th data-field="segment">Segment</th><th data-field="date">Date</th><th class="n" data-field="time">Time</th><th class="n" data-field="measured_w">Measured W</th><th class="n" data-field="est_w">Est. W</th><th class="n" data-field="wkg">W/kg</th><th data-field="note">Note</th>
+        <th data-field="segment">Climb</th><th data-field="date">Date</th><th class="n" data-field="time">Time</th><th class="n" data-field="vam">VAM m/h</th><th class="n" data-field="vam_wkg">VAM W/kg</th><th class="n" data-field="up_m">Climbed m</th><th class="n" data-field="measured_w">Power W</th><th class="n" data-field="wkg">Power W/kg</th><th class="n" data-field="avg_hr">Avg HR</th><th data-field="note">Note</th>
       </tr></thead><tbody></tbody></table></div>
     </div>
     <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=climbs-1">—</p>
@@ -925,7 +938,7 @@ dash.calc('highlights', {
     const C = F.rows('climbs');
     const one = (el, seg) => {
       const R = C.filter(d => d.segment === seg).sort((a, b) => a.date.localeCompare(b.date));
-      const xs = [new Date(Date.UTC(2025, 9, 1)), new Date(Date.UTC(2026, 9, 20))];
+      const xs = [new Date(Date.UTC(2025, 9, 1)), new Date(d3.max(R, d => F.parseDay(d.date)).getTime() + 12 * 864e5)];
       const lo = Math.floor(d3.min(R, d => +d.minutes) - 1), hi = Math.ceil(d3.max(R, d => +d.minutes) + 1);
       const step = (hi - lo) > 10 ? 4 : 2;
       const ticks = d3.range(Math.ceil(lo / step) * step, hi + 0.001, step);
@@ -936,11 +949,30 @@ dash.calc('highlights', {
         .on('mousemove', (ev, d) => F.showTip(ev, [F.fmtDayY(F.parseDay(d.date)), 'Time ' + d.time, (F.num(d.measured_w) !== null ? 'Measured ' + d.measured_w + ' W' : 'Estimated ≈' + d.est_w + ' W'), d.note || ''].filter(Boolean)))
         .on('mouseleave', F.hideTip);
       const b = R.find(d => +d.minutes === best);
-      fr.svg.append('text').attr('x', Math.min(fr.x(F.parseDay(b.date)) + 9, fr.W - 60)).attr('y', fr.y(best) + 4).attr('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text('Best ' + b.time);
+      fr.svg.append('text').attr('x', fr.x(F.parseDay(b.date)) - 10).attr('text-anchor', 'end').attr('y', fr.y(best) + 4).attr('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').text('Best ' + b.time);
     };
     one(els[0], 'Jietai Temple climb'); one(els[1], 'Tanwang Rd climb');
-    const T = C.slice().sort((a, b) => a.segment.localeCompare(b.segment) || b.date.localeCompare(a.date));
-    F.table(document.getElementById('climbs-t'), T, [{ f: 'segment' }, { f: 'date', fmt: v => F.fmtDayY(F.parseDay(v)) }, { f: 'time', cls: 'n' }, { f: 'measured_w', cls: 'n', fmt: f0 }, { f: 'est_w', cls: 'n', fmt: f0 }, { f: 'wkg', cls: 'n', fmt: f2 }, { f: 'note', cls: 'wrap' }], 'key');
+    // VAM: every climb by date, plus the tiles
+    const V = C.filter(d => F.num(d.vam) !== null && d.date >= '2026'), put = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    const nm = d => d.segment.startsWith('Lap') ? 'a marked lap' : d.segment.replace(' climb', ''), top = (a, k) => a.reduce((m, d) => !m || +d[k] > +m[k] ? d : m, null);
+    const day = d => F.fmtDay(F.parseDay(d.date)), fV = d3.format(',.0f');
+    const v1 = top(V, 'vam'), v2 = top(V.filter(d => +d.minutes >= 30), 'vam'), v3 = top(V, 'vam_wkg'), ld = V.map(d => d.date).sort().pop(), v4 = top(V.filter(d => d.date === ld), 'vam');
+    if (v1) { put('vm-best', fV(v1.vam)); put('vm-best-u', 'm/h · ' + nm(v1) + ', ' + day(v1)); }
+    if (v2) { put('vm-long', fV(v2.vam)); put('vm-long-u', 'm/h · ' + nm(v2) + ', ' + day(v2)); }
+    if (v3) { put('vm-wkg', f2(+v3.vam_wkg)); put('vm-wkg-u', 'W/kg · ' + v3.time + ' min, ' + day(v3)); }
+    if (v4) { put('vm-last', fV(v4.vam)); put('vm-last-u', 'm/h · ' + v4.time + ' min, ' + day(v4)); }
+    const ve = document.getElementById('ch-vam');
+    if (ve && V.length) {
+      const xe = V.map(d => F.parseDay(d.date)), lo = Math.floor(d3.min(V, d => +d.vam) / 100) * 100, hi = Math.ceil(d3.max(V, d => +d.vam) / 100) * 100;
+      const vf = F.timeFrame(ve, { h: 270, xDomain: [new Date(Date.UTC(2026, 2, 1)), new Date(d3.max(xe).getTime() + 8 * 864e5)], yDomain: [lo, hi], yTicks: d3.range(lo, hi + 1, 100), yFmt: d3.format(',d'), xTicks: d3.utcMonth.range(new Date(Date.UTC(2026, 2, 1)), d3.max(xe), ve.clientWidth < 520 ? 3 : 1), xFmt: d3.utcFormat('%b'), padR: 20 });
+      const vc = d => d.segment.startsWith('Jietai') ? '#3b7fc4' : d.segment.startsWith('Tanwang') ? '#e07b1a' : '#8b8f98';
+      vf.svg.append('g').selectAll('circle').data(V.slice().sort((a, b) => (b.segment.startsWith('Lap') ? 1 : 0) - (a.segment.startsWith('Lap') ? 1 : 0))).join('circle').attr('cx', d => vf.x(F.parseDay(d.date))).attr('cy', d => vf.y(+d.vam)).attr('r', d => +d.minutes >= 30 ? 7 : +d.minutes >= 18 ? 6 : 4.5)
+        .attr('fill', vc).attr('fill-opacity', 0.85).attr('stroke', 'var(--color-panel)').attr('stroke-width', 1)
+        .on('mousemove', (ev, d) => F.showTip(ev, [d.segment + ' · ' + F.fmtDayY(F.parseDay(d.date)), 'VAM ' + fV(d.vam) + ' m/h · ' + f2(+d.vam_wkg) + ' W/kg by VAM', d.time + ' min, ' + d.up_m + ' m up', F.num(d.measured_w) !== null ? d.measured_w + ' W measured · ' + f2(+d.wkg) + ' W/kg' : ''].filter(Boolean)))
+        .on('mouseleave', F.hideTip);
+    }
+    const T = C.slice().sort((a, b) => b.date.localeCompare(a.date) || a.segment.localeCompare(b.segment));
+    F.table(document.getElementById('climbs-t'), T, [{ f: 'segment' }, { f: 'date', fmt: v => v < '2026' ? F.fmtDayY(F.parseDay(v)) : F.fmtDay(F.parseDay(v)) }, { f: 'time', cls: 'n' }, { f: 'vam', cls: 'n', fmt: fV }, { f: 'vam_wkg', cls: 'n', fmt: f2 }, { f: 'up_m', cls: 'n', fmt: f0 }, { f: 'measured_w', cls: 'n', fmt: f0 }, { f: 'wkg', cls: 'n', fmt: f2 }, { f: 'avg_hr', cls: 'n', fmt: f0 }, { f: 'note', cls: 'wrap' }], 'key');
   };
 
   const drawProj = () => {

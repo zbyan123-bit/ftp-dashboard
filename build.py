@@ -467,6 +467,43 @@ def live_decoupling(old):
                             w1=None, hr1=None, w2=None, hr2=None, ef1=None, ef2=None, decoupling=m['decoupling'] + 0.0, setting='Indoor'))
     return old + add
 
+# ---------- climbs and VAM
+def kg_on(d):
+    """Logged weight on that day (latest entry on or before it)."""
+    W = sorted((w for w in static.get('weight', []) if w.get('weight_kg')), key=lambda w: w['date'])
+    past = [w for w in W if w['date'] <= d]
+    return (past[-1] if past else W[0])['weight_kg']
+
+def climb_row(key, name, d, sec, up, km, w, hr, note='', est=False):
+    grade = up / km / 10
+    vam = up / sec * 3600
+    return dict(key=key, segment=name, date=d, time=f'{int(sec // 60)}:{int(sec % 60):02d}', seconds=sec, minutes=round(sec / 60, 2), up_m=round(up), km=round(km, 2),
+                grade=round(grade, 1), vam=round(vam), vam_wkg=round(vam / (200 + 10 * grade), 2), measured_w=None if est or not w else round(w), est_w=round(w) if est and w else None,
+                wkg=round(w / kg_on(d), 2) if w else None, avg_hr=round(hr) if hr else None, note=note)
+
+def live_climbs(old):
+    try:
+        C = load('climbs_live.json')
+    except FileNotFoundError:
+        return old
+    S = {s['name']: s for s in C['segments'].values()}
+    notes = {(r['segment'], r['date']): r.get('note', '') for r in old}
+    out, have = [], set()
+    for e in C['efforts']:
+        s = S[e['seg']]
+        out.append(climb_row(f'{e["seg"]} {e["date"]} {e["sec"]}', e['seg'], e['date'], e['sec'], s['high'] - s['low'], s['km'], e['w'] if e['date'] >= '2026-03-01' else None, e.get('hr'),
+                             notes.get((e['seg'], e['date']), '') or ('Stopped on the climb' if e['elapsed'] > e['sec'] + 60 else '')))
+        have.add((e['seg'], e['date']))
+    for r in old:  # 2025 reference rows and anything Strava did not return
+        if r['segment'] in S and (r['segment'], r['date']) not in have:
+            s = S[r['segment']]
+            out.append(climb_row(r['key'], r['segment'], r['date'], r['seconds'], s['high'] - s['low'], s['km'], r.get('measured_w') or r.get('est_w'), None, r.get('note', ''), est=not r.get('measured_w')))
+    for l in C['laps']:
+        out.append(climb_row('lap ' + l['key'], f'Lap, {l["km"]:.1f} km at {l["up"] / l["km"] / 10:.1f}%', l['date'], l['sec'], l['up'], l['km'], l.get('w'), l.get('hr')))
+    return sorted(out, key=lambda r: (r['date'], r['key']), reverse=True)
+
+data['climbs'] = live_climbs(static.get('climbs', []))
+
 if ACTS:
     data['efficiency'] = live_efficiency(static.get('efficiency', []))
     data['monthly'] = live_monthly(static.get('monthly', []))
@@ -682,7 +719,8 @@ for r in week:
         q, reps = ride_sum(r['date'])
         m_ = [['NP', f'{r["np"]} W' if r.get('np') else None], ['Avg power', f'{q["avg_w"]:.0f} W' if q['avg_w'] else None],
               ['Avg HR', f'{q["hr"]:.0f} bpm' if q['hr'] else None], ['Max HR', f'{q["mx"]:.0f} bpm' if q['mx'] else None],
-              ['TSS', str(r['tss']) if r.get('tss') else None], ['Distance', f'{q["km"]:.0f} km' if q['km'] else None]]
+              ['TSS', str(r['tss']) if r.get('tss') else None], ['Distance', f'{q["km"]:.0f} km' if q['km'] else None],
+              ['Best VAM', (lambda v: f'{max(v):,} m/h' if v else None)([c['vam'] for c in data['climbs'] if c['date'] == r['date'] and c.get('vam')])]]
         r['ride_sum'] = json.dumps(dict(m=[x for x in m_ if x[1]], reps=reps), separators=(',', ':'))
 
 def board_panel():
@@ -890,6 +928,6 @@ print(f'built index.html as of {asof}: CTL {last["ctl"]}, ATL {last["atl"]}, TSB
 # ---- exports for the Claude dashboard (same rows as this page)
 out = ROOT / 'out'; out.mkdir(exist_ok=True)
 for name in ('fitness_daily', 'whoop', 'week', 'sweet_spot', 'kpis', 'elite_kpis', 'monthly', 'efficiency', 'indoor', 'decoupling',
-             'durability', 'events', 'hr_zones_weekly', 'tests', 'goal_by_weight', 'weight', 'power_curve', 'retest', 'plan', 'notes', 'weekly', 'load_weekly'):
+             'durability', 'events', 'hr_zones_weekly', 'tests', 'goal_by_weight', 'weight', 'power_curve', 'retest', 'plan', 'climbs', 'notes', 'weekly', 'load_weekly'):
     (out / f'{name}.json').write_text(json.dumps(data[name], ensure_ascii=False), encoding='utf-8')
 (out / 'asof.txt').write_text(asof, encoding='utf-8')
