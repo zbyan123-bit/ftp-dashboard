@@ -301,6 +301,43 @@ def extras_sync(tok, changed):
         print(f'Extras: {len(rows)} activities stored')
 
 
+# ---------- best power from March 2026 (power meter start) to the first ride in ride_metrics.json, for personal records ----------
+def records_sync(tok, changed, limit=45):
+    path = DATA / 'pr_hist.json'
+    store = json.loads(path.read_text()) if path.exists() else {'done': False, 'rides': {}}
+    if store['done']:
+        return
+    at = strava_token(tok)
+    if not at:
+        return
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import metrics as M
+    H = {'Authorization': f'Bearer {at}'}
+    first = min(m['date'] for m in json.loads((DATA / 'ride_metrics.json').read_text()).values())
+    ts = lambda d: int(dt.datetime.fromisoformat(d).replace(tzinfo=LOCAL_TZ).timestamp())
+    acts = []
+    for page in (1, 2, 3):
+        b = http('GET', f'https://www.strava.com/api/v3/athlete/activities?after={ts("2026-03-01")}&before={ts(first)}&per_page=100&page={page}', headers=H) or []
+        acts += b
+        if len(b) < 100:
+            break
+    todo = [a for a in acts if a.get('sport_type', a.get('type')) in ('Ride', 'VirtualRide') and a.get('device_watts') and str(a['id']) not in store['rides']]
+    for a in todo[:limit]:
+        st = http('GET', f'https://www.strava.com/api/v3/activities/{a["id"]}/streams?keys=time,watts&key_by_type=true', headers=H) or {}
+        t, w = (st.get('time') or {}).get('data'), (st.get('watts') or {}).get('data')
+        row = dict(date=a['start_date_local'][:10], name=a.get('name', ''),
+                   indoor=a.get('sport_type', a.get('type')) == 'VirtualRide' or bool(a.get('trainer')), mmp={})
+        if t and w:
+            m = M.ride_metrics(t, w, None, 255)
+            if m:
+                row.update(mmp=m['mmp'], spikes=m['spikes_removed'])
+        store['rides'][str(a['id'])] = row
+    store['done'] = len(todo) <= limit
+    path.write_text(json.dumps(store, separators=(',', ':'), ensure_ascii=False))
+    changed.append(f'{len(todo[:limit])} old ride(s) for records')
+    print(f'Records: {len(todo[:limit])} old ride(s) read, {max(0, len(todo) - limit)} left')
+
+
 # ---------- climbs: laps that go uphill, and every effort on the two starred climbs (VAM section) ----------
 SEGMENTS = {13746597: 'Jietai Temple climb', 7104010: 'Tanwang Rd climb'}
 
@@ -346,7 +383,7 @@ def main():
     tok = load_tokens()
     changed = []
     errors = []
-    for name, fn in (('Strava', strava_sync), ('Metrics', strava_metrics), ('WHOOP', whoop_sync), ('Extras', extras_sync), ('Climbs', climbs_sync)):
+    for name, fn in (('Strava', strava_sync), ('Metrics', strava_metrics), ('WHOOP', whoop_sync), ('Extras', extras_sync), ('Climbs', climbs_sync), ('Records', records_sync)):
         try:
             fn(tok, changed)
         except Exception as e:  # keep going so one service failing doesn't block the other
