@@ -27,7 +27,8 @@
 .fd .card h3{font-size:14px!important;font-weight:700!important}
 .fd .grid{align-items:start;gap:12px!important}.fd .grid3{gap:12px!important}
 @media (min-width:700px){.fd .grid3:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
-.fd #trends .grid3{grid-template-columns:repeat(auto-fit,minmax(min(100%,25rem),1fr))}
+@media (min-width:700px){.fd .tr2{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.fd .tbl:has(#dc-t),.fd .tbl:has(>table[data-source=durability]){max-height:20rem}
 .fd .psvg{max-width:900px;margin-inline:auto}.fd .chart svg,.fd .psvg{overflow:visible}
 .fd #dc-t :is(th,td):nth-child(4),.fd #dc-t :is(th,td):nth-child(5){display:none}
 .fd :is(#ev-t,#ytd table,#climbs-t) td:nth-child(2){white-space:nowrap}

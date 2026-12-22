@@ -519,11 +519,11 @@ window.addEventListener('load',()=>setTimeout(()=>{
 
   <section id="trends" aria-labelledby="tr-h">
     <div class="sec-head"><span class="eyebrow">2 · Monthly trends</span><h2 id="tr-h">Riding more and getting more efficient</h2></div>
-    <div class="grid">
-      <div class="card"><h3 id="ch-hours-h">Hours per month</h3><p class="note">Moving time. No rides in February.</p><div class="chart short" id="ch-hours" data-source="monthly"></div></div>
-      <div class="card"><h3 id="ch-km-h">Distance per month</h3><p class="note">Kilometres ridden.</p><div class="chart short" id="ch-km" data-source="monthly"></div></div>
-      <div class="card"><h3 id="ch-elev-h">Elevation per month</h3><p class="note">Metres climbed.</p><div class="chart short" id="ch-elev" data-source="monthly"></div></div>
-      <div class="card"><h3 id="ch-pw-h">Average power and heart rate</h3><p class="note">Time-weighted ride averages. Power from March only; January watts were Strava estimates and are excluded.</p><div class="legend"><span><i class="ln" id="lg-pw"></i>Avg power (W)</span><span><i class="ln" id="lg-np"></i>Avg NP (W)</span><span><i class="ln" id="lg-hr"></i>Avg HR (bpm)</span></div><div class="chart short" id="ch-pwhr" data-source="monthly"></div></div>
+    <div class="grid tr2">
+      <div class="card"><h3 id="ch-hours-h">Hours per month</h3><p class="note">Moving time, all rides (indoor included). No rides in February. The current month is partial.</p><div class="chart short" id="ch-hours" data-source="monthly"></div></div>
+      <div class="card"><h3 id="ch-km-h">Distance per month</h3><p class="note">All rides, indoor included. The current month is partial.</p><div class="chart short" id="ch-km" data-source="monthly"></div></div>
+      <div class="card"><h3 id="ch-elev-h">Elevation per month</h3><p class="note">Outdoor rides only. The current month is partial.</p><div class="chart short" id="ch-elev" data-source="monthly"></div></div>
+      <div class="card"><h3 id="ch-pw-h">Average power and heart rate</h3><p class="note">Time-weighted averages of outdoor rides. Power from March only; January watts were Strava estimates and are excluded.</p><div class="legend"><span><i class="ln" id="lg-pw"></i>Avg power (W)</span><span><i class="ln" id="lg-np"></i>Avg NP (W)</span><span><i class="ln" id="lg-hr"></i>Avg HR (bpm)</span></div><div class="chart short" id="ch-pwhr" data-source="monthly"></div></div>
     </div>
     <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=trend-1">—</p>
     <div class="card">
@@ -535,7 +535,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
   </section>
 
   <section id="load" aria-labelledby="ld-h">
-    <div class="sec-head"><span class="eyebrow">3 · Training load and consistency</span><h2 id="ld-h">Two long breaks and three steep ramps, then steady weeks since mid-November</h2></div>
+    <div class="sec-head"><span class="eyebrow">3 · Training load and consistency</span><h2 id="ld-h">Steady weeks since mid-November, and fitness at its highest this year</h2></div>
     <div class="tiles">
       <div class="tile"><span class="lab">Fitness (CTL) today</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=ctl">—</span></span></div>
       <div class="tile"><span class="lab">Fatigue (ATL) today</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=atl">—</span></span></div>
@@ -684,15 +684,15 @@ window.addEventListener('load',()=>setTimeout(()=>{
   </section>
 
   <section id="hrzones" aria-labelledby="hz-h">
-    <div class="sec-head"><span class="eyebrow">Weekly intensity by heart rate · WHOOP</span><h2 id="hz-h">Too much grey zone in the build weeks</h2></div>
+    <div class="sec-head"><span class="eyebrow">Weekly intensity by heart rate · WHOOP</span><h2 id="hz-h">Grey zone fell from 22–37% to 10–13% in the last two full weeks</h2></div>
     <div class="tiles">
-      <div class="tile"><span class="lab">Low (under 70% max HR), week of 9 Nov</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=low_last">—</span><span class="unit">% · target about 80</span></span></div>
-      <div class="tile bad"><span class="lab">Grey zone (70–80%), week of 9 Nov</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=mod_last">—</span><span class="unit">% · target under 10</span></span></div>
-      <div class="tile"><span class="lab">Hard (80% and up), week of 9 Nov</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=high_last">—</span><span class="unit">% · target 10–20</span></span></div>
+      <div class="tile"><span class="lab">Low (under 70% max HR), week of 14 Dec</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=low_last">—</span><span class="unit">% · target about 80</span></span></div>
+      <div class="tile warn"><span class="lab">Grey zone (70–80%), week of 14 Dec</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=mod_last">—</span><span class="unit">% · target under 10</span></span></div>
+      <div class="tile"><span class="lab">Hard (80% and up), week of 14 Dec</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=high_last">—</span><span class="unit">% · target 10–20</span></span></div>
     </div>
     <div class="card">
       <h3 id="ch-whz-h">Share of riding time in each heart-rate band</h3>
-      <p class="note">WHOOP's own zone times for cycling and indoor workouts, as a share of time in zones 1 to 5 (zone 0, mostly stops, is left out). Bands use WHOOP's % of max heart rate. The week of 16 Nov is partial.</p>
+      <p class="note">WHOOP's own zone times for cycling and indoor workouts, as a share of time in zones 1 to 5 (zone 0, mostly stops, is left out). Bands use WHOOP's % of max heart rate. The latest week is partial.</p>
       <div class="legend"><span><i id="lg-hz1"></i>Low, under 70%</span><span><i id="lg-hz2"></i>Grey zone, 70–80%</span><span><i id="lg-hz3"></i>Hard, 80% and up</span><span><i class="dsh" id="lg-hz4"></i>80% low target</span></div>
       <div class="chart" id="ch-whz" data-source="hr_zones_weekly"></div>
       <div class="tbl"><table id="hz-t" data-source="hr_zones_weekly" data-row-key="week_start"><thead><tr>
@@ -774,7 +774,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
     <div class="sec-head"><span class="eyebrow">6 · Efficiency</span><h2 id="ef-h">More watts for the same heartbeat</h2></div>
     <div class="tiles">
       <div class="tile"><span class="lab">Efficiency factor, March</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=ef_mar">—</span><span class="unit">NP ÷ HR</span></span></div>
-      <div class="tile good"><span class="lab">Efficiency factor, October</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=ef_oct">—</span><span class="unit">NP ÷ HR</span></span></div>
+      <div class="tile good"><span class="lab" data-source="kpis" data-field="label" data-where="metric=ef_last">Efficiency factor, latest</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=ef_last">—</span><span class="unit">NP ÷ HR</span></span></div>
       <div class="tile"><span class="lab">Power at 150 bpm, March</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=w150_mar">—</span><span class="unit">W</span></span></div>
       <div class="tile good"><span class="lab">Power at 150 bpm, October</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=w150_oct">—</span><span class="unit">W</span></span></div>
     </div>
@@ -786,17 +786,17 @@ window.addEventListener('load',()=>setTimeout(()=>{
   </section>
 
   <section id="durability" aria-labelledby="du-h">
-    <div class="sec-head"><span class="eyebrow">Durability and aerobic decoupling</span><h2 id="du-h">You hold power late in rides, and steady indoor rides drift under 5% in 11 of 12 cases</h2></div>
+    <div class="sec-head"><span class="eyebrow">Durability and aerobic decoupling</span><h2 id="du-h">You hold power late in rides, and steady indoor rides barely drift</h2></div>
     <div class="tiles">
       <div class="tile good"><span class="lab">Most work before an all-out effort</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=dur_hard_kj">—</span><span class="unit">kJ, then 59 min at 255 W</span></span></div>
       <div class="tile"><span class="lab">Most work before an in-band sweet-spot effort</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=dur_kj">—</span><span class="unit">kJ</span></span></div>
-      <div class="tile good"><span class="lab">Latest decoupling (15 Dec, indoor)</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=dec_latest">—</span><span class="unit">% · under 5 is good</span></span></div>
+      <div class="tile good"><span class="lab" data-source="elite_kpis" data-field="value" data-where="metric=dec_lab">Latest decoupling, indoor</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=dec_latest">—</span><span class="unit">% · under 5 is good</span></span></div>
     </div>
     <div class="grid">
       <div class="card">
         <h3 id="ch-du-h">Effort power against work already done</h3>
         <p class="note">One dot per lap-recorded effort: work done before it (kJ) against its average power. Larger dots are longer efforts. Shaded band: the old sweet spot 224–240 W (FTP 255 W).</p>
-        <div class="legend"><span><i id="lg-du1"></i>Sweet spot (target)</span><span><i id="lg-du2"></i>All-out climb</span></div>
+        <div class="legend"><span><i id="lg-du1"></i>Sweet spot (target)</span><span><i id="lg-du2"></i>Climb, test or threshold</span></div>
         <div class="chart" id="ch-du" data-source="durability"></div>
       </div>
       <div class="card">
@@ -1790,7 +1790,7 @@ dash.calc('indoor_stats', {
       const fr = frame(document.getElementById('ch-du'), { h: 260, x: d3.scaleLinear().domain([0, 2000]), xTicks: [0, 500, 1000, 1500, 2000], xFmt: d => d === 0 ? '0 kJ' : d3.format(',')(d), yDomain: [200, 300], yTicks: [200, 225, 250, 275, 300], yFmt: d3.format('d'), padR: 24 });
       fr.svg.insert('rect', ':first-child').attr('x', fr.m.l).attr('width', fr.W - fr.m.r - fr.m.l).attr('y', fr.y(240)).attr('height', fr.y(224) - fr.y(240)).attr('fill', 'var(--cds-chart-reference)').attr('opacity', 0.15);
       fr.svg.append('rect').attr('x', fr.x(1500)).attr('width', fr.x(2000) - fr.x(1500)).attr('y', fr.m.t).attr('height', fr.h - fr.m.b - fr.m.t).attr('fill', 'none').attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
-      fr.svg.append('text').attr('x', (fr.x(1500) + fr.x(2000)) / 2).attr('y', fr.y(290)).attr('text-anchor', 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('not tested yet');
+      fr.svg.append('text').attr('x', (fr.x(1500) + fr.x(2000)) / 2).attr('y', fr.y(290)).attr('text-anchor', 'middle').attr('fill', 'var(--color-fg-muted)').style('font-size', 'var(--cds-font-size-caption)').text('one effort so far');
       const r = d3.scaleSqrt([0, 60], [0, 12]);
       fr.svg.append('g').selectAll('circle').data(D).join('circle').attr('cx', d => fr.x(+d.kj_before)).attr('cy', d => fr.y(+d.watts)).attr('r', d => Math.max(4, r(+d.minutes)))
         .attr('fill', d => d.kind.startsWith('Sweet') ? F.C[0] : F.C[2]).attr('opacity', 0.8)

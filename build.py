@@ -414,6 +414,77 @@ def live_elite(old, lw):
 
 data['elite_kpis'] = live_elite(static.get('elite_kpis', []), data['load_weekly'])
 
+# ---- Sections kept current from the sync (activity list, year totals, ride metrics)
+try:
+    ACTS = load('acts.json')
+except FileNotFoundError:
+    ACTS = []
+_metid = {int(k): v for k, v in _met_all.items()}
+
+def live_monthly(old):
+    """October on: rides, hours, km and load count all rides; elevation, power, heart rate and EF are outdoor only."""
+    out = [m for m in old if m['month'] < '2026-10']
+    oct_ = next((m for m in old if m['month'] == '2026-10'), None)
+    for mon in sorted({a['date'][:7] for a in ACTS if a['date'] >= '2026-10-01'}):
+        A = [a for a in ACTS if a['date'][:7] == mon]; O = [a for a in A if not a['indoor']]
+        def wav(k):
+            v = [(a['hours'], a[k]) for a in O if a.get(k)]
+            return round(sum(h * x for h, x in v) / sum(h for h, _ in v), 1) if v else None
+        nps = [(_metid.get(a['id']) or {}).get('np') or a['np'] for a in O if a.get('np')]
+        efs = [e['ef'] for e in data['efficiency'] if e['date'][:7] == mon]
+        row = dict(month=mon, rides=len(A), hours=round(sum(a['hours'] for a in A), 1), km=round(sum(a['km'] for a in A), 1),
+                   elev_m=sum(a['elev_m'] for a in O), avg_power_w=wav('avg_w'), avg_np_w=round(sum(nps) / len(nps), 1) if nps else None,
+                   avg_hr_bpm=wav('avg_hr'), load=round(sum(r['load'] for r in fd if r['date'][:7] == mon)),
+                   ef=round(sum(efs) / len(efs), 3) if efs else None, ef_rides=len(efs), power_at_150bpm=None)
+        if mon == '2026-10' and oct_:
+            row.update(ef=oct_['ef'], ef_rides=oct_['ef_rides'], power_at_150bpm=oct_['power_at_150bpm'], avg_np_w=oct_['avg_np_w'])
+        out.append(row)
+    return out
+
+def live_efficiency(old):
+    """Steady outdoor rides: 1.5 h or more with NP at or under 191 W, the same cut as the earlier rows."""
+    out = [e for e in old if e['date'] < '2026-11-21']
+    for a in ACTS:
+        m = _metid.get(a['id'])
+        if a['date'] >= '2026-11-21' and not a['indoor'] and m and a['hours'] >= 1.5 and m['np'] <= 191 and a.get('avg_hr'):
+            out.append(dict(date=a['date'], ef=round(m['np'] / a['avg_hr'], 3), np=m['np'], avg_hr=a['avg_hr'], hours=a['hours']))
+    return out
+
+def live_indoor(old):
+    last = max(r['date'] for r in old)
+    new = [a for a in ACTS if a['indoor'] and a['date'] > last]
+    return old + [dict(key=f'{a["date"]} {a["id"]}', date=a['date'], name=a['name'].replace(' - ', ' '), hours=a['hours'], avg_w=a['avg_w'],
+                       np=(_metid.get(a['id']) or {}).get('np') or a['np'], max_w=(_metid.get(a['id']) or {}).get('max_w'), avg_hr=a['avg_hr'],
+                       tss=round(a['hours'] * (((_metid.get(a['id']) or {}).get('np') or a['np']) / FTP) ** 2 * 100), note='') for a in new]
+
+def live_decoupling(old):
+    last = max(r['date'] for r in old)
+    add = []
+    for a in ACTS:
+        m = _metid.get(a['id'])
+        if a['indoor'] and a['date'] > last and m and m.get('decoupling') is not None and m['np'] <= 191:
+            add.append(dict(key=f'{a["date"]} {a["id"]}', date=a['date'], name=a['name'].replace(' - ', ' '), minutes=round(m['moving_s'] / 60),
+                            w1=None, hr1=None, w2=None, hr2=None, ef1=None, ef2=None, decoupling=m['decoupling'] + 0.0, setting='Indoor'))
+    return old + add
+
+if ACTS:
+    data['efficiency'] = live_efficiency(static.get('efficiency', []))
+    data['monthly'] = live_monthly(static.get('monthly', []))
+    data['indoor'] = live_indoor(static.get('indoor', []))
+    data['decoupling'] = live_decoupling(static.get('decoupling', []))
+    _dl = data['decoupling'][-1]
+    _k = {k['metric']: k for k in data['elite_kpis']}
+    _k['dec_latest']['value'] = f'{_dl["decoupling"]:.1f}'
+    data['elite_kpis'].append(dict(metric='dec_lab', value=f'Latest decoupling ({D(_dl["date"]).day} {D(_dl["date"]):%b}, indoor)'))
+    _em = [m for m in data['monthly'] if m.get('ef') and (m.get('ef_rides') or 0) >= 3][-1]
+    data['kpis'].append(dict(metric='ef_last', label=f'Efficiency factor, {D(_em["month"] + "-01"):%B}', value=_em['ef'], unit='NP/HR'))
+try:
+    _y = load('ytd.json')['ytd']
+    for k in data['kpis']:
+        if k['metric'] in _y: k['value'] = _y[k['metric']]
+except FileNotFoundError:
+    pass
+
 ad = D(asof)
 asof_s = f'{ad.day} {ad:%b}'
 asof_l = f'{ad.day} {ad:%B %Y}'
@@ -793,6 +864,7 @@ print(f'built index.html as of {asof}: CTL {last["ctl"]}, ATL {last["atl"]}, TSB
 
 # ---- exports for the Claude dashboard (same rows as this page)
 out = ROOT / 'out'; out.mkdir(exist_ok=True)
-for name in ('fitness_daily', 'whoop', 'week', 'sweet_spot'):
+for name in ('fitness_daily', 'whoop', 'week', 'sweet_spot', 'kpis', 'elite_kpis', 'monthly', 'efficiency', 'indoor', 'decoupling',
+             'durability', 'events', 'hr_zones_weekly', 'notes', 'weekly', 'load_weekly'):
     (out / f'{name}.json').write_text(json.dumps(data[name], ensure_ascii=False), encoding='utf-8')
 (out / 'asof.txt').write_text(asof, encoding='utf-8')
