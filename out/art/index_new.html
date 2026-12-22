@@ -68,6 +68,7 @@
 
 <div class="fd" id="top">
 <div class="today" id="today-box"></div>
+<div class="today go" id="go-box" data-source="whoop" data-field="recovery"></div>
 <div class="today wk" id="week-box"></div>
 <div class="today mcal" id="month-box" data-source="week" data-field="plan"></div>
   <header class="head">
@@ -75,7 +76,7 @@
     <h1 id="title">FTP goal dashboard</h1>
     <p class="lede dash-skeleton" data-source="notes" data-field="text" data-where="key=headline-1">—</p>
     <nav class="jump" aria-label="Sections">
-      <a href="#ytd">Year to date</a><a href="#trends">Monthly trends</a><a href="#load">Load</a><a href="#fitnote">Fitness events</a><a href="#stress">Ramp and stress</a><a href="#recovery">Recovery</a><a href="#intensity">Intensity</a><a href="#hrzones">Intensity by HR</a><a href="#weekplan">Plan vs actual</a><a href="#power">Power</a><a href="#pdcurve">Power curve</a><a href="#sweetspot">Sweet spot</a><a href="#efficiency">Efficiency</a><a href="#durability">Durability</a><a href="#indoor">Indoor</a><a href="#climbs">Climbs</a><a href="#goal">Gap to goal</a><a href="#wkg">Weight</a><a href="#retest">FTP check</a><a href="#tests">Test calendar</a><a href="#coach">Coaching plan</a><a href="#data">Data notes</a>
+      <a href="#ytd">Year to date</a><a href="#trends">Monthly trends</a><a href="#load">Load</a><a href="#fitnote">Fitness events</a><a href="#stress">Ramp and stress</a><a href="#recovery">Recovery</a><a href="#intensity">Intensity</a><a href="#hrzones">Intensity by HR</a><a href="#weekplan">Plan vs actual</a><a href="#quality">Quality minutes</a><a href="#power">Power</a><a href="#pdcurve">Power curve</a><a href="#sweetspot">Sweet spot</a><a href="#efficiency">Efficiency</a><a href="#durability">Durability</a><a href="#indoor">Indoor</a><a href="#climbs">Climbs</a><a href="#goal">Goal and weight</a><a href="#coach">Coaching plan</a><a href="#data">Data notes</a>
     </nav>
   </header>
 
@@ -86,6 +87,22 @@
     <div class="tile"><span class="lab">Your pace, Mar → Oct</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=hist_rate">—</span><span class="unit">W/month</span></span></div>
     <div class="tile"><span class="lab">Form today (TSB)</span><span class="val"><span class="num dash-skeleton" data-source="fit_stats" data-field="value" data-where="metric=tsb">—</span><span class="unit">fitness − fatigue, all rides</span></span></div>
   </div>
+
+  <section id="quality" aria-labelledby="ql-h">
+    <div class="sec-head"><span class="eyebrow">Quality minutes</span><h2 id="ql-h">Time in hard blocks each week</h2></div>
+    <div class="tiles">
+      <div class="tile"><span class="lab">This week</span><span class="val"><span class="num" id="q-now">—</span><span class="unit" id="q-now-u">min</span></span></div>
+      <div class="tile"><span class="lab">Last week</span><span class="val"><span class="num" id="q-last">—</span><span class="unit">min</span></span></div>
+      <div class="tile"><span class="lab">Average, last 4 full weeks</span><span class="val"><span class="num" id="q-avg">—</span><span class="unit">min a week</span></span></div>
+      <div class="tile"><span class="lab">Biggest week planned next</span><span class="val"><span class="num" id="q-peak">—</span><span class="unit">min</span></span></div>
+    </div>
+    <div class="card">
+      <h3 id="q-h">Minutes at sweet spot, threshold and VO2max</h3>
+      <p class="note">Blocks of 4 minutes or more at 82% of FTP and up, plus VO2max reps of about 2 minutes or more. Sweet spot is up to 95% of FTP, threshold 95 to 105%, VO2max above that, using the FTP you had on the day (255 W before 30 Nov, 275 W since). Sweet spot uses your Garmin laps where marked. Hard climbs and the FTP test count too. Dashed bars are planned sessions still to come.</p>
+      <div class="qk"><span><i style="background:#3b7fc4"></i>Sweet spot</span><span><i style="background:#e07b1a"></i>Threshold</span><span><i style="background:#b23a78"></i>VO2max</span><span><i style="border:1.5px dashed currentColor"></i>Planned</span></div>
+      <div id="q-chart" data-source="week" data-field="q"></div>
+    </div>
+  </section>
 
   <section id="takeaways-sec" aria-labelledby="tk-h">
     <div class="sec-head"><h2 id="tk-h">Key takeaways</h2></div>
@@ -469,83 +486,51 @@
   </section>
 
   <section id="goal" aria-labelledby="gl-h">
-    <div class="sec-head"><span class="eyebrow">8 · Gap to goal</span><h2 id="gl-h">4.3 W/kg by June 2027 is a stretch; 4.0 to 4.2 is realistic</h2></div>
+    <div class="sec-head"><span class="eyebrow">Goal, weight and tests</span><h2 id="gl-h">4.3 W/kg by June: 283–295 W is realistic, 301 W is a stretch</h2></div>
     <div class="tiles">
-      <div class="tile bad"><span class="lab">Gap to target</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=gap_est">—</span><span class="unit">W</span></span></div>
-      <div class="tile bad"><span class="lab">Needed from working FTP</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=need_est">—</span><span class="unit">W/month</span></span></div>
-      <div class="tile"><span class="lab">Best 20 min, Garmin</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=best20">—</span><span class="unit">W</span></span></div>
-      <div class="tile"><span class="lab">Your pace, Mar → Oct</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=hist_rate">—</span><span class="unit">W/month</span></span></div>
-      <div class="tile"><span class="lab">Best single month, Mar → Apr</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=best_rate">—</span><span class="unit">W/month</span></span></div>
+      <div class="tile bad"><span class="lab">Goal at your weight</span><span class="val"><span class="num" id="wt-goal">—</span><span class="unit" id="wt-gap">W</span></span></div>
+      <div class="tile bad"><span class="lab">Needed per month</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=need_est">—</span><span class="unit">W</span></span></div>
+      <div class="tile" id="wt-tile"><span class="lab">Weight</span><span class="val"><span class="num" id="wt-now">—</span><span class="unit" id="wt-ago">kg</span></span></div>
+      <div class="tile"><span class="lab">Best 20 min</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=best20">—</span><span class="unit">W</span></span></div>
+      <div class="tile"><span class="lab">20 min that would raise your FTP</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=p20_on_pace">—</span><span class="unit">W</span></span></div>
+      <div class="tile"><span class="lab">Next FTP test</span><span class="val"><span class="num" id="ts-days">—</span><span class="unit" id="ts-days-u">days</span></span></div>
     </div>
     <div class="card">
       <h3 id="ch-proj-h">Where June 2027 lands</h3>
-      <p class="note">Effort-based estimates to October (dots), then three paths to June 2027 starting from your 275 W FTP: the straight line you would need to reach 301 W, your 2026 pace, and the usual +8–12% from a well-run structured block (shaded).</p>
+      <p class="note">Effort-based estimates to October (dots), then three paths to June 2027 from your 275 W FTP: the straight line to 301 W, your Mar to Oct pace, and a realistic +3–7% (shaded).</p>
       <div class="legend"><span><i id="lg-pf"></i>Effort-based estimate</span><span><i class="dsh" id="lg-pr"></i>Needed for 4.3 W/kg</span><span><i class="dsh" id="lg-ph"></i>At your 2026 pace</span><span><i id="lg-pb"></i>Realistic with structure</span></div>
       <div class="chart tall" id="ch-proj" data-source="ftp kpis"></div>
     </div>
-    <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=goal-1">—</p>
-  </section>
-
-  <section id="wkg" aria-labelledby="wk-h">
-    <div class="sec-head"><span class="eyebrow">Weight and W/kg</span><h2 id="wk-h">The goal in watts moves with your weight</h2></div>
-    <div class="tiles">
-      <div class="tile"><span class="lab">Weight used for W/kg</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=weight_now">—</span><span class="unit">kg</span></span></div>
-      <div class="tile"><span class="lab">Goal at 70 kg</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=goal68">—</span><span class="unit">W</span></span></div>
-      <div class="tile warn"><span class="lab">Goal at 69 kg (after creatine?)</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=goal69">—</span><span class="unit">W</span></span></div>
-    </div>
-    <div class="grid">
+    <div class="grid tr2">
       <div class="card">
-        <h3 id="gw-t-h">4.3 W/kg in watts, by weight</h3>
-        <div class="tbl"><table id="gw-t" data-source="goal_by_weight" data-row-key="key"><thead><tr>
-          <th class="n" data-field="weight_kg">Weight kg</th><th class="n" data-field="goal_w">Goal W</th><th class="n" data-field="ftp_wkg_now">275 W is</th><th class="n" data-field="gap_w">Gap W</th>
-        </tr></thead><tbody></tbody></table></div>
-      </div>
-      <div class="card">
-        <h3 id="wt-t-h">Weight log</h3>
-        <p class="note">Only the weights you have told me. Send a morning weight (before eating) on test days and I will add it.</p>
+        <h3 id="wt-h">Your weight</h3>
+        <p class="note">Only weights you have told me. The goal in watts is 4.3 × your weight, so 1 kg changes it by about 4 W.</p>
+        <div class="chart short" id="ch-wt" data-source="weight"></div>
+        <p id="wt-ask" style="font-size:13px"></p>
         <div class="tbl"><table id="wt-t" data-source="weight" data-row-key="key"><thead><tr>
           <th data-field="date">Date</th><th class="n" data-field="weight_kg">kg</th><th data-field="source">Source</th><th data-field="note">Note</th>
         </tr></thead><tbody></tbody></table></div>
       </div>
-    </div>
-    <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=wkg-1">—</p>
-  </section>
-
-  <section id="retest" aria-labelledby="rt-h">
-    <div class="sec-head"><span class="eyebrow">FTP check</span><h2 id="rt-h">No January test: FTP stays 275 W until April</h2></div>
-    <div class="tiles" data-source="retest">
-      <div class="tile warn"><span class="lab">Next planned test in</span><span class="val"><span class="num" id="rt-days">—</span><span class="unit" id="rt-days-u">days</span></span></div>
-      <div class="tile"><span class="lab">Next planned test</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="display" data-where="metric=window_start">—</span></span></div>
-      <div class="tile"><span class="lab">School holiday starts</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="display" data-where="metric=window_end">—</span></span></div>
-      <div class="tile"><span class="lab">Working FTP now</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=ftp_now">—</span><span class="unit">W</span></span></div>
-      <div class="tile good"><span class="lab">FTP if you keep your pace</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=ftp_on_pace">—</span><span class="unit">W ·</span><span class="unit" data-source="retest" data-field="value" data-where="metric=wkg_on_pace">—</span><span class="unit">W/kg</span></span></div>
-      <div class="tile"><span class="lab">20-min power that confirms 275 W</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=p20_hold">—</span><span class="unit">W</span></span></div>
-      <div class="tile"><span class="lab">20-min power that confirms on-pace FTP</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=p20_on_pace">—</span><span class="unit">W</span></span></div>
+      <div class="card">
+        <h3 id="gw-t-h">What 4.3 W/kg takes at each weight</h3>
+        <div class="tbl"><table id="gw-t" data-source="goal_by_weight" data-row-key="key"><thead><tr>
+          <th class="n" data-field="weight_kg">Weight kg</th><th class="n" data-field="goal_w">Goal W</th><th class="n" data-field="ftp_wkg_now">275 W is</th><th class="n" data-field="gap_w">Gap W</th>
+        </tr></thead><tbody></tbody></table></div>
+      </div>
     </div>
     <div class="card">
-      <h3 id="rt-checks-h">If you decide to test later</h3>
-      <p class="note">Suggested set-up, not a rule. The numbers above are straight-line: 275 W plus the 4.6 W a month pace of Mar to Oct, with FTP taken as 95% of a 20-min effort.</p>
-      <ol class="dq" id="rt-checks" data-source="retest"></ol>
-    </div>
-    <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=retest-1">—</p>
-  </section>
-
-  <section id="tests" aria-labelledby="ts-h">
-    <div class="sec-head"><span class="eyebrow">Test calendar</span><h2 id="ts-h">Your next FTP tests</h2></div>
-    <div class="tiles">
-      <div class="tile warn"><span class="lab">Next test</span><span class="val"><span class="num" id="ts-days">—</span><span class="unit" id="ts-days-u">days</span></span></div>
-      <div class="tile"><span class="lab">Result, 30 Nov: best 20-min power</span><span class="val"><span class="num">290</span><span class="unit">W (predicted 275)</span></span></div>
-      <div class="tile"><span class="lab">FTP set, 30 Nov</span><span class="val"><span class="num">275</span><span class="unit">W (3.93 W/kg)</span></span></div>
-    </div>
-    <div class="card">
-      <h3 id="ch-ts-h">Tests from October to June</h3>
-      <p class="note">Filled dot: done. Hollow dot: planned. Each test is an indoor 20-minute effort unless noted; FTP is 95% of the 20-minute average.</p>
-      <div class="chart short" id="ch-ts" data-source="tests"></div>
+      <h3 id="ch-ts-h">FTP tests</h3>
+      <p class="note">Filled dot: done. Hollow dot: planned. Each test is a 20-minute effort; FTP is 95% of the 20-minute average.</p>
+      <div class="chart short" id="ch-ts" data-source="tests" style="min-height:120px"></div>
       <div class="tbl"><table id="ts-t" data-source="tests" data-row-key="key"><thead><tr>
         <th data-field="date">Date</th><th data-field="name">Test</th><th data-field="target">Target</th><th data-field="predicted">Prediction</th><th data-field="result">Result</th>
       </tr></thead><tbody></tbody></table></div>
     </div>
-    <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=tests-1">—</p>
+    <div class="card">
+      <h3 id="rt-checks-h">Test day checklist</h3>
+      <ol class="dq" id="rt-checks" data-source="retest"></ol>
+    </div>
+    <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=goal-1">—</p>
   </section>
 
   <section id="coach" aria-labelledby="co-h">
@@ -1106,7 +1091,7 @@ dash.calc('sleep_stats', {
       if (st === 'ok') { el.classList.remove('dash-skeleton'); el.textContent = r ? (f === 'display' ? r.display : (k === 'wkg_on_pace' ? f2(+r.value) : (k === 'pace_per_month' ? f1(+r.value) : f0(+r.value)))) : '—'; }
       else if (st !== 'loading') { el.classList.remove('dash-skeleton'); el.textContent = '—'; }
     });
-    const days = document.getElementById('rt-days'), du = document.getElementById('rt-days-u');
+    const days = document.createElement('span'), du = document.createElement('span'); // the test countdown lives in the Goal section
     const ol = document.getElementById('rt-checks'); ol.replaceChildren();
     if (st !== 'ok') { days.textContent = '—'; return; }
     const s = R.find(x => x.metric === 'window_start'), e = R.find(x => x.metric === 'window_end');
@@ -1608,6 +1593,95 @@ window.PlanBoard=(function(){
  return {mount,ride};
 })();
 </script>
+<style>
+.go{--g:#8b8f98;--gi:var(--ink,var(--color-fg));--gp:var(--panel,var(--color-panel));padding:0!important;overflow:hidden;gap:0!important;border-radius:8px!important}
+.go.ok{--g:#2f9a63}.go.warn{--g:#e07b1a}.go.bad{--g:#d23f34}.go.done{--g:#3b7fc4}
+.go .gs{background:var(--g);color:#fff;padding:9px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px}
+.go .gs b{font-size:17px;font-weight:700;color:#fff}.go .gs span{font-size:13px;font-weight:600;color:#fff}
+.go .gb{padding:10px 14px 12px;background:color-mix(in srgb,var(--g) 11%,var(--gp));color:var(--gi);font-size:14px;line-height:1.5}
+.go .gb div+div{margin-top:3px}
+.qv{display:flex;align-items:flex-end;gap:4px;height:190px;padding-top:18px}
+.qv .c{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.qv .t{text-align:center;font-size:12px;font-weight:700;line-height:16px;font-variant-numeric:tabular-nums}
+.qv .s{width:100%;max-width:46px;margin:0 auto;box-sizing:border-box}
+.qv .p{background:transparent!important;border:1.5px dashed var(--q)}.qv .s+.s{margin-top:1px}
+.qv .q1{--q:#3b7fc4;background:var(--q)}.qv .q2{--q:#e07b1a;background:var(--q)}.qv .q3{--q:#b23a78;background:var(--q)}
+.qx{display:flex;gap:4px;border-top:1px solid var(--k-line,#ccc);padding-top:5px;font-size:12px;color:var(--ink-2,var(--color-fg-muted))}
+.qx span{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;overflow:visible;display:flex;justify-content:center}.qx .n{font-weight:700;color:var(--ink,var(--color-fg))}
+.qk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink-2,var(--color-fg-muted))}
+.qk i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;box-sizing:border-box}
+@media (max-width:640px){.qx span:not(.k){font-size:0}.qv,.qx{gap:3px}.qv .t{font-size:11px}}
+</style>
+<script>
+window.Coach=(function(){
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const D=s=>new Date(s+'T00:00:00Z'),add=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
+ const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const now=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');};
+ const monOf=s=>add(s,-((D(s).getUTCDay()+6)%7));
+ const isQ=r=>r&&r.type!=='rest'&&/sweet spot|threshold|vo2|over-under|quality|ftp test|ftp retest/i.test(r.short||r.plan);
+ const ttl=r=>r.short||String(r.plan).split('. ')[0];
+ const med=a=>{a=a.slice().sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:null;};
+ /* The WHOOP rules: the plan decides the session, the score can only scale it down */
+ function decide(day,week,whoop){
+  const by=Object.fromEntries(week.map(r=>[r.date,r])),wb=Object.fromEntries(whoop.map(w=>[w.date,w]));
+  const r=by[day],w=wb[day],y=wb[add(day,-1)],n=by[add(day,1)];
+  const base=med(whoop.filter(x=>x.date<day).slice(-14).map(x=>+x.rhr)),rec=w?+w.recovery:null;
+  const score=w?'WHOOP '+rec+'% · resting HR '+w.rhr+(base!=null?' (usual '+base+')':''):'No WHOOP score for today yet';
+  const nx=n?'Tomorrow: '+(n.type==='rest'?'day off':ttl(n))+'.'+(isQ(n)&&w?(rec>=60?' It needs 60% or more tomorrow morning too.':' Today is under 60%, so tomorrow becomes Z2.'):''):'';
+  const o=(c,h,b)=>({c,h,score,b:b.concat(nx?[nx]:[])});
+  if(!r)return o('','No session planned',[]);
+  if(+r.actual_h>0)return o('done','Done for today',[ttl(r)+': '+r.actual+(r.tss?', '+r.tss+' TSS':'')+'.']);
+  if(r.type==='rest')return o('','Day off',['No riding today.']);
+  if(!w)return o('','Waiting for your WHOOP score',['Planned: '+ttl(r)+'. '+(isQ(r)?'Go only with 60% or more yesterday and today.':'66% or more: as planned. 50–65%: 2 h at most. Under 50%: rest or 1 h easy.')]);
+  const up=base!=null&&+w.rhr-base>=5,h=+r.planned_h_max||0;
+  if(rec<50||up)return o('bad','Rest, or 1 h easy at most',[(rec<50?'Recovery is under 50%.':'Resting HR is '+(+w.rhr-base)+' above your usual.')+' Skip '+ttl(r)+' today. If you ride, stay under 150 W.']);
+  if(isQ(r)){
+   if(rec>=60&&y&&+y.recovery>=60)return o('ok',rec>=66?'Go: ride the quality session':'Go, at the easier end',[ttl(r)+'. Yesterday was '+y.recovery+'%, so both mornings pass 60%.'+(rec<66?' Start at the bottom of the watt range.':'')]);
+   return o('warn','Swap to easy Z2',[(rec<60?'Today is '+rec+'%, under the 60% that a hard day needs.':y?'Yesterday was '+y.recovery+'%, under the 60% that a hard day needs.':'There is no score for yesterday, and a hard day needs two good mornings.')+' Ride '+(rec<66?Math.min(2,h):h)+' h at 155–170 W, NP 170 W or under, and move '+ttl(r)+'.']);
+  }
+  if(rec<66&&h>2)return o('warn','Cut to 2 h',[ttl(r)+' becomes 2 h at the easy end, because recovery is 50–65%.']);
+  const cap=(String(r.plan).match(/NP ≤(\d+)/)||[])[1];
+  return o('ok','Ride as planned',[ttl(r)+(cap?', NP '+cap+' W or under':'')+'.'+(rec<66?' Stay at the easier end.':'')]);
+ }
+ function go(el,week,whoop){if(!el||!week.length||!whoop.length)return;const g=decide(now(),week,whoop);el.className='today go '+g.c;
+  el.innerHTML='<div class="gs"><b>'+esc(g.h)+'</b><span>'+esc(g.score)+'</span></div><div class="gb">'+g.b.map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>';}
+ const arr=v=>{if(Array.isArray(v))return v;try{return JSON.parse(v)||[0,0,0];}catch(e){return [0,0,0];}};
+ function quality(week){
+  const el=document.getElementById('q-chart');if(!el||!week.length)return;
+  const W={};week.forEach(r=>{const m=monOf(r.date),w=W[m]=W[m]||{m,a:[0,0,0],p:[0,0,0]};if(+r.actual_h>0)arr(r.q).forEach((v,i)=>w.a[i]+=v);else if(r.status==='upcoming')arr(r.qp).forEach((v,i)=>w.p[i]+=v);});
+  const L=Object.values(W).sort((a,b)=>a.m.localeCompare(b.m)),sum=a=>a.reduce((x,y)=>x+y,0),cur=monOf(now()),max=Math.max(...L.map(w=>sum(w.a)+sum(w.p)),1);
+  const NM=['sweet spot','threshold','VO2max'],step=Math.ceil(L.length/6);
+  el.innerHTML='<div class="qv" role="img" aria-label="Minutes of hard blocks each week">'+L.map(w=>{const tot=Math.round(sum(w.a)+sum(w.p));
+    const tip='Week of '+D(w.m).getUTCDate()+' '+MO[D(w.m).getUTCMonth()]+': '+NM.map((n,i)=>[n,w.a[i],w.p[i]]).filter(x=>x[1]+x[2]>0).map(x=>x[0]+' '+(x[1]?Math.round(x[1])+' min':'')+(x[1]&&x[2]?' + ':'')+(x[2]?Math.round(x[2])+' min planned':'')).join(', ');
+    const seg=(v,i,p)=>v>0?'<div class="s q'+(i+1)+(p?' p':'')+'" style="height:'+(v/max*150).toFixed(1)+'px"></div>':'';
+    return '<div class="c" title="'+esc(tip)+'"><div class="t">'+(tot||'')+'</div>'+[2,1,0].map(i=>seg(w.p[i],i,true)).join('')+[2,1,0].map(i=>seg(w.a[i],i)).join('')+'</div>';}).join('')
+   +'</div><div class="qx">'+L.map((w,i)=>'<span class="'+(w.m===cur?'n k':(i%step===0?'k':''))+'">'+D(w.m).getUTCDate()+' '+MO[D(w.m).getUTCMonth()]+'</span>').join('')+'</div>';
+  const at=m=>W[m]||{a:[0,0,0],p:[0,0,0]},set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;},c=at(cur),l=at(add(cur,-7));
+  set('q-now',Math.round(sum(c.a)));set('q-now-u','min done'+(sum(c.p)?' · '+Math.round(sum(c.p))+' still planned':''));
+  set('q-last',Math.round(sum(l.a)));const f=[1,2,3,4].map(i=>sum(at(add(cur,-7*i)).a));set('q-avg',Math.round(sum(f)/4));
+  const nx=[0,1,2,3,4].map(i=>sum(at(add(cur,7*i)).p)+sum(at(add(cur,7*i)).a));set('q-peak',Math.round(Math.max(...nx)));
+ }
+ function weight(rows,kpis){
+  const R=rows.filter(r=>r.weight_kg!=null).sort((a,b)=>a.date.localeCompare(b.date));if(!R.length)return;
+  const l=R[R.length-1],n=Math.round((D(now())-D(l.date))/864e5),kg=+l.weight_kg,set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const ftp=+((kpis.find(k=>k.metric==='ftp_est')||{}).value)||null;
+  set('wt-now',kg.toFixed(1).replace('.0',''));set('wt-ago','kg · '+(n<=0?'today':n+' day'+(n===1?'':'s')+' ago'));set('wt-goal',Math.round(4.3*kg));if(ftp)set('wt-gap','W · '+Math.round(4.3*kg-ftp)+' W to go');
+  const t=document.getElementById('wt-tile');if(t)t.classList.toggle('warn',n>7);set('wt-ask',n>7?'Your last weight is '+n+' days old. Weigh yourself in the morning before eating and send me the number.':'');
+  const el=document.getElementById('ch-wt'),F=window.FD;if(!el||!F||!window.d3)return;
+  const x0=new Date(F.parseDay(R[0].date).getTime()-5*864e5),x1=new Date(Math.max(D(now()),F.parseDay(l.date))),v=R.map(r=>+r.weight_kg),lo=Math.floor(Math.min(...v))-1,hi=Math.ceil(Math.max(...v))+1;
+  const fr=F.timeFrame(el,{h:170,xDomain:[x0,x1],yDomain:[lo,hi],yTicks:d3.range(lo,hi+1),yFmt:d3.format('d'),xTicks:d3.utcMonth.range(x0,x1),xFmt:F.fmtDay,padR:20});
+  F.path(fr.svg,R.map(r=>({x:F.parseDay(r.date),y:+r.weight_kg})),fr.x,fr.y,'#3b7fc4',2);
+  fr.svg.append('g').selectAll('circle').data(R).join('circle').attr('cx',d=>fr.x(F.parseDay(d.date))).attr('cy',d=>fr.y(+d.weight_kg)).attr('r',4.5).attr('fill','#3b7fc4');
+  fr.svg.append('g').selectAll('text').data(R).join('text').attr('x',d=>fr.x(F.parseDay(d.date))).attr('y',d=>fr.y(+d.weight_kg)-9).attr('text-anchor','middle').attr('fill','var(--color-fg)').style('font-size','12px').style('font-weight',600).text(d=>d.weight_kg+' kg');
+ }
+ const g=id=>{const r=dash.data(id);return r&&r.status==='ok'&&Array.isArray(r.data)?r.data:[];};
+ const run=()=>{const w=g('week').slice().sort((a,b)=>a.date.localeCompare(b.date)),h=g('whoop').slice().sort((a,b)=>a.date.localeCompare(b.date));go(document.getElementById('go-box'),w,h);quality(w);weight(g('weight').slice(),g('kpis'));};
+ dash.onData(run);window.addEventListener('resize',()=>{clearTimeout(run.t);run.t=setTimeout(run,250);});
+ return {decide,run};
+})();
+</script>
+
 
 <script>
 window.__afterDraw=(fn,ms)=>{let done=0;const go=()=>{if(done)return;const s=dash.data('week');if(!s||s.status!=='ok')return;done=1;setTimeout(fn,ms);};dash.onData(go);};
@@ -1755,7 +1829,7 @@ window.__afterDraw(()=>{
  if(!matchMedia('(max-width:640px)').matches) return;
  const nav=document.querySelector('.fd .jump'); if(!nav) return;
  const names={'takeaways-sec':'Key takeaways'}; nav.querySelectorAll('a').forEach(a=>names[a.getAttribute('href').slice(1)]=a.textContent);
- const groups=[['This week',['weekplan','recovery']],['Load and fitness',['load','fitnote','stress','intensity','hrzones']],['Power and FTP',['power','pdcurve','sweetspot','efficiency','durability','indoor','climbs']],['Goal and plan',['goal','wkg','retest','tests','coach']],['Season so far',['takeaways-sec','ytd','trends']],['About the data',['data']]];
+ const groups=[['This week',['quality','weekplan','recovery']],['Load and fitness',['load','fitnote','stress','intensity','hrzones']],['Power and FTP',['power','pdcurve','sweetspot','efficiency','durability','indoor','climbs']],['Goal and plan',['goal','coach']],['Season so far',['takeaways-sec','ytd','trends']],['About the data',['data']]];
  const root=document.querySelector('.fd'); const kpi=document.getElementById('kpi-top'); let anchor=kpi||nav;
  nav.replaceChildren();
  groups.forEach(([g,ids],gi)=>{
@@ -2043,7 +2117,7 @@ window.__afterDraw(()=>{
 <script>
 (function(){
  const P={heart:'<path d="M3 12h4l2.5-6 4 13 2.5-7h5"/>',bars:'<path d="M5 20V12M12 20V4M19 20V9"/>',bolt:'<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>',flag:'<path d="M6 21V4h12l-3 4 3 4H6"/>',cal:'<path d="M4 6h16v14H4zM4 10.5h16M8.5 3v4M15.5 3v4"/>',note:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>'};
- const M={recovery:'heart',hrzones:'heart',efficiency:'heart',durability:'heart',form:'bars',ytd:'bars',trends:'bars',load:'bars',fitnote:'bars',stress:'bars',intensity:'bars',indoor:'bars',goal:'flag',wkg:'flag',climbs:'flag',weekplan:'cal',retest:'cal',tests:'cal',coach:'note',data:'note','takeaways-sec':'note'};
+ const M={recovery:'heart',hrzones:'heart',efficiency:'heart',durability:'heart',form:'bars',ytd:'bars',trends:'bars',load:'bars',fitnote:'bars',stress:'bars',intensity:'bars',indoor:'bars',goal:'flag',wkg:'flag',climbs:'flag',weekplan:'cal',quality:'bolt',retest:'cal',tests:'cal',coach:'note',data:'note','takeaways-sec':'note'};
  function go(){
   document.querySelectorAll('.fd section[id]').forEach(s=>{const h=s.querySelector(':scope>.sec-head');if(!h)return;
    if(!h.querySelector('.si')){const i=document.createElement('span');i.className='si';i.setAttribute('aria-hidden','true');i.innerHTML='<svg viewBox="0 0 24 24">'+P[M[s.id]||'bolt']+'</svg>';h.prepend(i);}

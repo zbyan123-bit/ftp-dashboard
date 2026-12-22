@@ -489,7 +489,6 @@ ad = D(asof)
 asof_s = f'{ad.day} {ad:%b}'
 asof_l = f'{ad.day} {ad:%B %Y}'
 html = (ROOT / 'template.html').read_text(encoding='utf-8')
-html = html.replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
 import sys as _sys
 _sys.path.insert(0, str(ROOT / 'scripts'))
 import pro as _pro
@@ -637,6 +636,30 @@ for r in week:
     r['whoop'] = _wh.get(r['date'])
     r['wk_note'] = _wn.get((D(r['date']) - dt.timedelta(D(r['date']).weekday())).isoformat(), '')
 
+def q_done(d):
+    """Minutes ridden in hard blocks that day: [sweet spot, threshold, VO2max], against the FTP in force on the day."""
+    f = 275 if d >= '2026-11-30' else 255
+    if d >= '2026-12-23': f = FTP
+    ss = sum(x['minutes'] for x in data['sweet_spot'] if x['date'] == d); th = vo = det = 0
+    for m in _met_all.values():
+        if m['date'] != d: continue
+        for i in m.get('intervals') or []:
+            pc, mi = i['w'] / f, i['dur'] / 60
+            if pc > 1.05 and i['dur'] >= 110: vo += mi
+            elif i['t'] == 'A' and pc >= .95: th += mi
+            elif i['t'] == 'A' and pc >= .82: det += mi
+    return [round(ss or det, 1), round(th, 1), round(vo, 1)]
+
+def q_plan(r):
+    """Planned minutes in hard blocks, read from the plan text."""
+    out = [0, 0, 0]
+    if cal_kind(r) not in ('hard', 'test'): return out
+    over = 'over-under' in (r.get('short') or r['plan']).lower()
+    for s, pc in plan_shape(r):
+        if pc < 82: continue
+        out[1 if over else (0 if pc < 95 else 1 if pc <= 105 else 2)] += s / 60
+    return [round(x, 1) for x in out]
+
 def ride_sum(d):
     """Numbers for a ridden day: whole-day totals, plus the hard efforts (Garmin laps when marked, else detected)."""
     rs = day_rides.get(d, []); ms = [m for _, m in sorted(_met_all.items()) if m['date'] == d]
@@ -654,6 +677,7 @@ def ride_sum(d):
 
 for r in week:
     r['ride_sum'] = ''
+    r['q'] = json.dumps(q_done(r['date']) if (r.get('actual_h') or 0) > 0 else [0, 0, 0]); r['qp'] = json.dumps(q_plan(r))
     if (r.get('actual_h') or 0) > 0:
         q, reps = ride_sum(r['date'])
         m_ = [['NP', f'{r["np"]} W' if r.get('np') else None], ['Avg power', f'{q["avg_w"]:.0f} W' if q['avg_w'] else None],
@@ -663,7 +687,7 @@ for r in week:
 
 def board_panel():
     rows = json.dumps(week, ensure_ascii=False).replace('</', '<\\/')
-    return ('<div class="today" id="board"><div id="board-month" hidden>' + week_panel() + '</div></div>'
+    return ('<div class="today go" id="go-box"></div><div class="today" id="board"><div id="board-month" hidden>' + week_panel() + '</div></div>'
             + (ROOT / 'board.html').read_text(encoding='utf-8')
             + f'<script>PlanBoard.mount(document.getElementById("board"),{rows},{{month:document.getElementById("board-month")}});</script>')
 
@@ -856,8 +880,9 @@ if pro_today:
 html = html.replace('__PRO__', pro_sec + zones_section() + weekzones_section() + intervals_section())
 html = html.replace('<section id="ytd"', form_section() + '<section id="ytd"', 1)
 html = html.replace('__TODAY__', hero_panel() + '<div class="top">' + _tp + board_panel() + '</div>')
-html = html.rstrip() + '\n' + (ROOT / 'skin.html').read_text(encoding='utf-8') if '</body>' not in html else html.replace('</body>', (ROOT / 'skin.html').read_text(encoding='utf-8') + '</body>', 1)
+html = html.rstrip() + '\n' + (ROOT / 'extras.html').read_text(encoding='utf-8') + (ROOT / 'skin.html').read_text(encoding='utf-8') if '</body>' not in html else html.replace('</body>', (ROOT / 'extras.html').read_text(encoding='utf-8') + (ROOT / 'skin.html').read_text(encoding='utf-8') + '</body>', 1)
 html = html.replace('__ASOF_LONG__', asof_l).replace('__ASOF__', asof_s)
+html = html.replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
 (ROOT / 'index.html').write_text(html, encoding='utf-8')
 last = fd[-1]
 print(f'built index.html as of {asof}: CTL {last["ctl"]}, ATL {last["atl"]}, TSB {last["tsb"]}')
@@ -865,6 +890,6 @@ print(f'built index.html as of {asof}: CTL {last["ctl"]}, ATL {last["atl"]}, TSB
 # ---- exports for the Claude dashboard (same rows as this page)
 out = ROOT / 'out'; out.mkdir(exist_ok=True)
 for name in ('fitness_daily', 'whoop', 'week', 'sweet_spot', 'kpis', 'elite_kpis', 'monthly', 'efficiency', 'indoor', 'decoupling',
-             'durability', 'events', 'hr_zones_weekly', 'notes', 'weekly', 'load_weekly'):
+             'durability', 'events', 'hr_zones_weekly', 'tests', 'goal_by_weight', 'notes', 'weekly', 'load_weekly'):
     (out / f'{name}.json').write_text(json.dumps(data[name], ensure_ascii=False), encoding='utf-8')
 (out / 'asof.txt').write_text(asof, encoding='utf-8')

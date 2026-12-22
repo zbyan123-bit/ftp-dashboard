@@ -1,0 +1,88 @@
+<style>
+.go{--g:#8b8f98;--gi:var(--ink,var(--color-fg));--gp:var(--panel,var(--color-panel));padding:0!important;overflow:hidden;gap:0!important;border-radius:8px!important}
+.go.ok{--g:#2f9a63}.go.warn{--g:#e07b1a}.go.bad{--g:#d23f34}.go.done{--g:#3b7fc4}
+.go .gs{background:var(--g);color:#fff;padding:9px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px}
+.go .gs b{font-size:17px;font-weight:700;color:#fff}.go .gs span{font-size:13px;font-weight:600;color:#fff}
+.go .gb{padding:10px 14px 12px;background:color-mix(in srgb,var(--g) 11%,var(--gp));color:var(--gi);font-size:14px;line-height:1.5}
+.go .gb div+div{margin-top:3px}
+.qv{display:flex;align-items:flex-end;gap:4px;height:190px;padding-top:18px}
+.qv .c{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.qv .t{text-align:center;font-size:12px;font-weight:700;line-height:16px;font-variant-numeric:tabular-nums}
+.qv .s{width:100%;max-width:46px;margin:0 auto;box-sizing:border-box}
+.qv .p{background:transparent!important;border:1.5px dashed var(--q)}.qv .s+.s{margin-top:1px}
+.qv .q1{--q:#3b7fc4;background:var(--q)}.qv .q2{--q:#e07b1a;background:var(--q)}.qv .q3{--q:#b23a78;background:var(--q)}
+.qx{display:flex;gap:4px;border-top:1px solid var(--k-line,#ccc);padding-top:5px;font-size:12px;color:var(--ink-2,var(--color-fg-muted))}
+.qx span{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;overflow:visible;display:flex;justify-content:center}.qx .n{font-weight:700;color:var(--ink,var(--color-fg))}
+.qk{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink-2,var(--color-fg-muted))}
+.qk i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px;box-sizing:border-box}
+@media (max-width:640px){.qx span:not(.k){font-size:0}.qv,.qx{gap:3px}.qv .t{font-size:11px}}
+</style>
+<script>
+window.Coach=(function(){
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const D=s=>new Date(s+'T00:00:00Z'),add=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
+ const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const now=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');};
+ const monOf=s=>add(s,-((D(s).getUTCDay()+6)%7));
+ const isQ=r=>r&&r.type!=='rest'&&/sweet spot|threshold|vo2|over-under|quality|ftp test|ftp retest/i.test(r.short||r.plan);
+ const ttl=r=>r.short||String(r.plan).split('. ')[0];
+ const med=a=>{a=a.slice().sort((x,y)=>x-y);return a.length?a[Math.floor(a.length/2)]:null;};
+ /* The WHOOP rules: the plan decides the session, the score can only scale it down */
+ function decide(day,week,whoop){
+  const by=Object.fromEntries(week.map(r=>[r.date,r])),wb=Object.fromEntries(whoop.map(w=>[w.date,w]));
+  const r=by[day],w=wb[day],y=wb[add(day,-1)],n=by[add(day,1)];
+  const base=med(whoop.filter(x=>x.date<day).slice(-14).map(x=>+x.rhr)),rec=w?+w.recovery:null;
+  const score=w?'WHOOP '+rec+'% · resting HR '+w.rhr+(base!=null?' (usual '+base+')':''):'No WHOOP score for today yet';
+  const nx=n?'Tomorrow: '+(n.type==='rest'?'day off':ttl(n))+'.'+(isQ(n)&&w?(rec>=60?' It needs 60% or more tomorrow morning too.':' Today is under 60%, so tomorrow becomes Z2.'):''):'';
+  const o=(c,h,b)=>({c,h,score,b:b.concat(nx?[nx]:[])});
+  if(!r)return o('','No session planned',[]);
+  if(+r.actual_h>0)return o('done','Done for today',[ttl(r)+': '+r.actual+(r.tss?', '+r.tss+' TSS':'')+'.']);
+  if(r.type==='rest')return o('','Day off',['No riding today.']);
+  if(!w)return o('','Waiting for your WHOOP score',['Planned: '+ttl(r)+'. '+(isQ(r)?'Go only with 60% or more yesterday and today.':'66% or more: as planned. 50–65%: 2 h at most. Under 50%: rest or 1 h easy.')]);
+  const up=base!=null&&+w.rhr-base>=5,h=+r.planned_h_max||0;
+  if(rec<50||up)return o('bad','Rest, or 1 h easy at most',[(rec<50?'Recovery is under 50%.':'Resting HR is '+(+w.rhr-base)+' above your usual.')+' Skip '+ttl(r)+' today. If you ride, stay under 150 W.']);
+  if(isQ(r)){
+   if(rec>=60&&y&&+y.recovery>=60)return o('ok',rec>=66?'Go: ride the quality session':'Go, at the easier end',[ttl(r)+'. Yesterday was '+y.recovery+'%, so both mornings pass 60%.'+(rec<66?' Start at the bottom of the watt range.':'')]);
+   return o('warn','Swap to easy Z2',[(rec<60?'Today is '+rec+'%, under the 60% that a hard day needs.':y?'Yesterday was '+y.recovery+'%, under the 60% that a hard day needs.':'There is no score for yesterday, and a hard day needs two good mornings.')+' Ride '+(rec<66?Math.min(2,h):h)+' h at 155–170 W, NP 170 W or under, and move '+ttl(r)+'.']);
+  }
+  if(rec<66&&h>2)return o('warn','Cut to 2 h',[ttl(r)+' becomes 2 h at the easy end, because recovery is 50–65%.']);
+  const cap=(String(r.plan).match(/NP ≤(\d+)/)||[])[1];
+  return o('ok','Ride as planned',[ttl(r)+(cap?', NP '+cap+' W or under':'')+'.'+(rec<66?' Stay at the easier end.':'')]);
+ }
+ function go(el,week,whoop){if(!el||!week.length||!whoop.length)return;const g=decide(now(),week,whoop);el.className='today go '+g.c;
+  el.innerHTML='<div class="gs"><b>'+esc(g.h)+'</b><span>'+esc(g.score)+'</span></div><div class="gb">'+g.b.map(x=>'<div>'+esc(x)+'</div>').join('')+'</div>';}
+ const arr=v=>{if(Array.isArray(v))return v;try{return JSON.parse(v)||[0,0,0];}catch(e){return [0,0,0];}};
+ function quality(week){
+  const el=document.getElementById('q-chart');if(!el||!week.length)return;
+  const W={};week.forEach(r=>{const m=monOf(r.date),w=W[m]=W[m]||{m,a:[0,0,0],p:[0,0,0]};if(+r.actual_h>0)arr(r.q).forEach((v,i)=>w.a[i]+=v);else if(r.status==='upcoming')arr(r.qp).forEach((v,i)=>w.p[i]+=v);});
+  const L=Object.values(W).sort((a,b)=>a.m.localeCompare(b.m)),sum=a=>a.reduce((x,y)=>x+y,0),cur=monOf(now()),max=Math.max(...L.map(w=>sum(w.a)+sum(w.p)),1);
+  const NM=['sweet spot','threshold','VO2max'],step=Math.ceil(L.length/6);
+  el.innerHTML='<div class="qv" role="img" aria-label="Minutes of hard blocks each week">'+L.map(w=>{const tot=Math.round(sum(w.a)+sum(w.p));
+    const tip='Week of '+D(w.m).getUTCDate()+' '+MO[D(w.m).getUTCMonth()]+': '+NM.map((n,i)=>[n,w.a[i],w.p[i]]).filter(x=>x[1]+x[2]>0).map(x=>x[0]+' '+(x[1]?Math.round(x[1])+' min':'')+(x[1]&&x[2]?' + ':'')+(x[2]?Math.round(x[2])+' min planned':'')).join(', ');
+    const seg=(v,i,p)=>v>0?'<div class="s q'+(i+1)+(p?' p':'')+'" style="height:'+(v/max*150).toFixed(1)+'px"></div>':'';
+    return '<div class="c" title="'+esc(tip)+'"><div class="t">'+(tot||'')+'</div>'+[2,1,0].map(i=>seg(w.p[i],i,true)).join('')+[2,1,0].map(i=>seg(w.a[i],i)).join('')+'</div>';}).join('')
+   +'</div><div class="qx">'+L.map((w,i)=>'<span class="'+(w.m===cur?'n k':(i%step===0?'k':''))+'">'+D(w.m).getUTCDate()+' '+MO[D(w.m).getUTCMonth()]+'</span>').join('')+'</div>';
+  const at=m=>W[m]||{a:[0,0,0],p:[0,0,0]},set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;},c=at(cur),l=at(add(cur,-7));
+  set('q-now',Math.round(sum(c.a)));set('q-now-u','min done'+(sum(c.p)?' · '+Math.round(sum(c.p))+' still planned':''));
+  set('q-last',Math.round(sum(l.a)));const f=[1,2,3,4].map(i=>sum(at(add(cur,-7*i)).a));set('q-avg',Math.round(sum(f)/4));
+  const nx=[0,1,2,3,4].map(i=>sum(at(add(cur,7*i)).p)+sum(at(add(cur,7*i)).a));set('q-peak',Math.round(Math.max(...nx)));
+ }
+ function weight(rows,kpis){
+  const R=rows.filter(r=>r.weight_kg!=null).sort((a,b)=>a.date.localeCompare(b.date));if(!R.length)return;
+  const l=R[R.length-1],n=Math.round((D(now())-D(l.date))/864e5),kg=+l.weight_kg,set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  const ftp=+((kpis.find(k=>k.metric==='ftp_est')||{}).value)||null;
+  set('wt-now',kg.toFixed(1).replace('.0',''));set('wt-ago','kg · '+(n<=0?'today':n+' day'+(n===1?'':'s')+' ago'));set('wt-goal',Math.round(4.3*kg));if(ftp)set('wt-gap','W · '+Math.round(4.3*kg-ftp)+' W to go');
+  const t=document.getElementById('wt-tile');if(t)t.classList.toggle('warn',n>7);set('wt-ask',n>7?'Your last weight is '+n+' days old. Weigh yourself in the morning before eating and send me the number.':'');
+  const el=document.getElementById('ch-wt'),F=window.FD;if(!el||!F||!window.d3)return;
+  const x0=new Date(F.parseDay(R[0].date).getTime()-5*864e5),x1=new Date(Math.max(D(now()),F.parseDay(l.date))),v=R.map(r=>+r.weight_kg),lo=Math.floor(Math.min(...v))-1,hi=Math.ceil(Math.max(...v))+1;
+  const fr=F.timeFrame(el,{h:170,xDomain:[x0,x1],yDomain:[lo,hi],yTicks:d3.range(lo,hi+1),yFmt:d3.format('d'),xTicks:d3.utcMonth.range(x0,x1),xFmt:F.fmtDay,padR:20});
+  F.path(fr.svg,R.map(r=>({x:F.parseDay(r.date),y:+r.weight_kg})),fr.x,fr.y,'#3b7fc4',2);
+  fr.svg.append('g').selectAll('circle').data(R).join('circle').attr('cx',d=>fr.x(F.parseDay(d.date))).attr('cy',d=>fr.y(+d.weight_kg)).attr('r',4.5).attr('fill','#3b7fc4');
+  fr.svg.append('g').selectAll('text').data(R).join('text').attr('x',d=>fr.x(F.parseDay(d.date))).attr('y',d=>fr.y(+d.weight_kg)-9).attr('text-anchor','middle').attr('fill','var(--color-fg)').style('font-size','12px').style('font-weight',600).text(d=>d.weight_kg+' kg');
+ }
+ const g=id=>{const r=dash.data(id);return r&&r.status==='ok'&&Array.isArray(r.data)?r.data:[];};
+ const run=()=>{const w=g('week').slice().sort((a,b)=>a.date.localeCompare(b.date)),h=g('whoop').slice().sort((a,b)=>a.date.localeCompare(b.date));go(document.getElementById('go-box'),w,h);quality(w);weight(g('weight').slice(),g('kpis'));};
+ dash.onData(run);window.addEventListener('resize',()=>{clearTimeout(run.t);run.t=setTimeout(run,250);});
+ return {decide,run};
+})();
+</script>

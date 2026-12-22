@@ -113,7 +113,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
  if(!matchMedia('(max-width:640px)').matches) return;
  const nav=document.querySelector('.fd .jump'); if(!nav) return;
  const names={'takeaways-sec':'Key takeaways'}; nav.querySelectorAll('a').forEach(a=>names[a.getAttribute('href').slice(1)]=a.textContent);
- const groups=[['This week',['weekplan','recovery']],['Load and fitness',['load','fitnote','form','stress','intensity','hrzones']],['Power and FTP',['zones','zonetime','weekzones','intervals','pro','power','pdcurve','sweetspot','efficiency','durability','indoor','climbs']],['Goal and plan',['goal','wkg','retest','tests','coach']],['Season so far',['takeaways-sec','ytd','trends']],['About the data',['data']]];
+ const groups=[['This week',['quality','weekplan','recovery']],['Load and fitness',['load','fitnote','form','stress','intensity','hrzones']],['Power and FTP',['zones','zonetime','weekzones','intervals','pro','power','pdcurve','sweetspot','efficiency','durability','indoor','climbs']],['Goal and plan',['goal','coach']],['Season so far',['takeaways-sec','ytd','trends']],['About the data',['data']]];
  const root=document.querySelector('.fd'); const kpi=document.getElementById('kpi-top'); let anchor=kpi||nav;
  nav.replaceChildren();
  groups.forEach(([g,ids],gi)=>{
@@ -484,7 +484,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
     <p class="lede dash-skeleton" data-source="notes" data-field="text" data-where="key=headline-1">—</p>
   </header>
     <nav class="jump" aria-label="Sections">
-      <a href="#form">Form chart</a><a href="#ytd">Year to date</a><a href="#trends">Monthly trends</a><a href="#load">Load</a><a href="#fitnote">Fitness events</a><a href="#stress">Ramp and stress</a><a href="#recovery">Recovery</a><a href="#intensity">Intensity</a><a href="#hrzones">Intensity by HR</a><a href="#weekplan">Plan vs actual</a><a href="#zones">Power zones</a><a href="#zonetime">Time in zones</a><a href="#weekzones">Weekly zones</a><a href="#intervals">Intervals</a><a href="#pro">Pro metrics</a><a href="#power">Power</a><a href="#pdcurve">Power curve</a><a href="#sweetspot">Sweet spot</a><a href="#efficiency">Efficiency</a><a href="#durability">Durability</a><a href="#indoor">Indoor</a><a href="#climbs">Climbs</a><a href="#goal">Gap to goal</a><a href="#wkg">Weight</a><a href="#retest">FTP check</a><a href="#tests">Test calendar</a><a href="#coach">Coaching plan</a><a href="#data">Data notes</a>
+      <a href="#form">Form chart</a><a href="#ytd">Year to date</a><a href="#trends">Monthly trends</a><a href="#load">Load</a><a href="#fitnote">Fitness events</a><a href="#stress">Ramp and stress</a><a href="#recovery">Recovery</a><a href="#intensity">Intensity</a><a href="#hrzones">Intensity by HR</a><a href="#weekplan">Plan vs actual</a><a href="#quality">Quality minutes</a><a href="#zones">Power zones</a><a href="#zonetime">Time in zones</a><a href="#weekzones">Weekly zones</a><a href="#intervals">Intervals</a><a href="#pro">Pro metrics</a><a href="#power">Power</a><a href="#pdcurve">Power curve</a><a href="#sweetspot">Sweet spot</a><a href="#efficiency">Efficiency</a><a href="#durability">Durability</a><a href="#indoor">Indoor</a><a href="#climbs">Climbs</a><a href="#goal">Goal and weight</a><a href="#coach">Coaching plan</a><a href="#data">Data notes</a>
     </nav>
 
   <div class="tiles" id="kpi-top">
@@ -494,6 +494,22 @@ window.addEventListener('load',()=>setTimeout(()=>{
     <div class="tile"><span class="lab">Your pace, Mar → Oct</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=hist_rate">—</span><span class="unit">W/month</span></span></div>
     <div class="tile"><span class="lab">Form today (TSB)</span><span class="val"><span class="num dash-skeleton" data-source="fit_stats" data-field="value" data-where="metric=tsb">—</span><span class="unit">fitness − fatigue, all rides</span></span></div>
   </div>
+
+  <section id="quality" aria-labelledby="ql-h">
+    <div class="sec-head"><span class="eyebrow">Quality minutes</span><h2 id="ql-h">Time in hard blocks each week</h2></div>
+    <div class="tiles">
+      <div class="tile"><span class="lab">This week</span><span class="val"><span class="num" id="q-now">—</span><span class="unit" id="q-now-u">min</span></span></div>
+      <div class="tile"><span class="lab">Last week</span><span class="val"><span class="num" id="q-last">—</span><span class="unit">min</span></span></div>
+      <div class="tile"><span class="lab">Average, last 4 full weeks</span><span class="val"><span class="num" id="q-avg">—</span><span class="unit">min a week</span></span></div>
+      <div class="tile"><span class="lab">Biggest week planned next</span><span class="val"><span class="num" id="q-peak">—</span><span class="unit">min</span></span></div>
+    </div>
+    <div class="card">
+      <h3 id="q-h">Minutes at sweet spot, threshold and VO2max</h3>
+      <p class="note">Blocks of 4 minutes or more at 82% of FTP and up, plus VO2max reps of about 2 minutes or more. Sweet spot is up to 95% of FTP, threshold 95 to 105%, VO2max above that, using the FTP you had on the day (255 W before 30 Nov, 275 W since). Sweet spot uses your Garmin laps where marked. Hard climbs and the FTP test count too. Dashed bars are planned sessions still to come.</p>
+      <div class="qk"><span><i style="background:#3b7fc4"></i>Sweet spot</span><span><i style="background:#e07b1a"></i>Threshold</span><span><i style="background:#b23a78"></i>VO2max</span><span><i style="border:1.5px dashed currentColor"></i>Planned</span></div>
+      <div id="q-chart" data-source="week" data-field="q"></div>
+    </div>
+  </section>
 
   <section id="takeaways-sec" aria-labelledby="tk-h">
     <div class="sec-head"><h2 id="tk-h">Key takeaways</h2></div>
@@ -852,81 +868,51 @@ window.addEventListener('load',()=>setTimeout(()=>{
   </section>
 
   <section id="goal" aria-labelledby="gl-h">
-    <div class="sec-head"><span class="eyebrow">8 · Gap to goal</span><h2 id="gl-h">4.3 W/kg by June 2027 is a stretch; 4.0 to 4.2 is realistic</h2></div>
+    <div class="sec-head"><span class="eyebrow">Goal, weight and tests</span><h2 id="gl-h">4.3 W/kg by June: 283–295 W is realistic, 301 W is a stretch</h2></div>
     <div class="tiles">
-      <div class="tile bad"><span class="lab">Gap to target</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=gap_est">—</span><span class="unit">W</span></span></div>
-      <div class="tile bad"><span class="lab">Needed from working FTP</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=need_est">—</span><span class="unit">W/month</span></span></div>
+      <div class="tile bad"><span class="lab">Goal at your weight</span><span class="val"><span class="num" id="wt-goal">—</span><span class="unit" id="wt-gap">W</span></span></div>
+      <div class="tile bad"><span class="lab">Needed per month</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=need_est">—</span><span class="unit">W</span></span></div>
+      <div class="tile" id="wt-tile"><span class="lab">Weight</span><span class="val"><span class="num" id="wt-now">—</span><span class="unit" id="wt-ago">kg</span></span></div>
       <div class="tile"><span class="lab">Best 20 min</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=best20">—</span><span class="unit">W</span></span></div>
-      <div class="tile"><span class="lab">Your pace, Mar → Oct</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=hist_rate">—</span><span class="unit">W/month</span></span></div>
-      <div class="tile"><span class="lab">Best single month, Mar → Apr</span><span class="val"><span class="num dash-skeleton" data-source="kpis" data-field="value" data-where="metric=best_rate">—</span><span class="unit">W/month</span></span></div>
+      <div class="tile"><span class="lab">20 min that would raise your FTP</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=p20_on_pace">—</span><span class="unit">W</span></span></div>
+      <div class="tile"><span class="lab">Next FTP test</span><span class="val"><span class="num" id="ts-days">—</span><span class="unit" id="ts-days-u">days</span></span></div>
     </div>
     <div class="card">
       <h3 id="ch-proj-h">Where June 2027 lands</h3>
-      <p class="note">Effort-based estimates to October (dots), then three paths to June 2027 starting from your 275 W FTP: the straight line you would need to reach 301 W, your Mar→Oct pace, and a realistic +3–7% (shaded).</p>
+      <p class="note">Effort-based estimates to October (dots), then three paths to June 2027 from your 275 W FTP: the straight line to 301 W, your Mar to Oct pace, and a realistic +3–7% (shaded).</p>
       <div class="legend"><span><i id="lg-pf"></i>Effort-based estimate</span><span><i class="dsh" id="lg-pr"></i>Needed for 4.3 W/kg</span><span><i class="dsh" id="lg-ph"></i>At your 2026 pace</span><span><i id="lg-pb"></i>Realistic with structure</span></div>
       <div class="chart tall" id="ch-proj" data-source="ftp kpis"></div>
     </div>
-    <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=goal-1">—</p>
-  </section>
-
-  <section id="wkg" aria-labelledby="wk-h">
-    <div class="sec-head"><span class="eyebrow">Weight and W/kg</span><h2 id="wk-h">The goal in watts moves with your weight</h2></div>
-    <div class="tiles">
-      <div class="tile"><span class="lab">Weight used for W/kg</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=weight_now">—</span><span class="unit">kg</span></span></div>
-      <div class="tile"><span class="lab">Goal at 70 kg</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=goal70">—</span><span class="unit">W</span></span></div>
-      <div class="tile warn"><span class="lab">Goal at 68 kg (if the water weight comes off)</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=goal68">—</span><span class="unit">W</span></span></div>
-    </div>
-    <div class="grid">
+    <div class="grid tr2">
       <div class="card">
-        <h3 id="gw-t-h">4.3 W/kg in watts, by weight</h3>
-        <div class="tbl"><table id="gw-t" data-source="goal_by_weight" data-row-key="key"><thead><tr>
-          <th class="n" data-field="weight_kg">Weight kg</th><th class="n" data-field="goal_w">Goal W</th><th class="n" data-field="ftp_wkg_now">275 W is</th><th class="n" data-field="gap_w">Gap W</th>
-        </tr></thead><tbody></tbody></table></div>
-      </div>
-      <div class="card">
-        <h3 id="wt-t-h">Weight log</h3>
-        <p class="note">Only the weights you have told me. Send a morning weight (before eating) on test days and I will add it.</p>
+        <h3 id="wt-h">Your weight</h3>
+        <p class="note">Only weights you have told me. The goal in watts is 4.3 × your weight, so 1 kg changes it by about 4 W.</p>
+        <div class="chart short" id="ch-wt" data-source="weight"></div>
+        <p id="wt-ask" style="font-size:13px"></p>
         <div class="tbl"><table id="wt-t" data-source="weight" data-row-key="key"><thead><tr>
           <th data-field="date">Date</th><th class="n" data-field="weight_kg">kg</th><th data-field="source">Source</th><th data-field="note">Note</th>
         </tr></thead><tbody></tbody></table></div>
       </div>
-    </div>
-    <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=wkg-1">—</p>
-  </section>
-
-  <section id="retest" aria-labelledby="rt-h">
-    <div class="sec-head"><span class="eyebrow">FTP check</span><h2 id="rt-h">No January test: FTP stays 275 W until April</h2></div>
-    <div class="tiles" data-source="retest">
-      <div class="tile warn"><span class="lab">Test window opens in</span><span class="val"><span class="num" id="rt-days">—</span><span class="unit" id="rt-days-u">days</span></span></div>
-      <div class="tile"><span class="lab">Next planned test</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="display" data-where="metric=window_start">—</span></span></div>
-      <div class="tile"><span class="lab">School holiday starts</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="display" data-where="metric=window_end">—</span></span></div>
-      <div class="tile"><span class="lab">Working FTP now</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=ftp_now">—</span><span class="unit">W</span></span></div>
-      <div class="tile good"><span class="lab">FTP if you keep your pace</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=ftp_on_pace">—</span><span class="unit">W ·</span><span class="unit" data-source="retest" data-field="value" data-where="metric=wkg_on_pace">—</span><span class="unit">W/kg</span></span></div>
-      <div class="tile"><span class="lab">20-min power that confirms 275 W</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=p20_hold">—</span><span class="unit">W</span></span></div>
-      <div class="tile"><span class="lab">20-min power that confirms on-pace FTP</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=p20_on_pace">—</span><span class="unit">W</span></span></div>
+      <div class="card">
+        <h3 id="gw-t-h">What 4.3 W/kg takes at each weight</h3>
+        <div class="tbl"><table id="gw-t" data-source="goal_by_weight" data-row-key="key"><thead><tr>
+          <th class="n" data-field="weight_kg">Weight kg</th><th class="n" data-field="goal_w">Goal W</th><th class="n" data-field="ftp_wkg_now">275 W is</th><th class="n" data-field="gap_w">Gap W</th>
+        </tr></thead><tbody></tbody></table></div>
+      </div>
     </div>
     <div class="card">
-      <h3 id="rt-checks-h">If you decide to test later</h3>
-      <p class="note">Suggested set-up, not a rule. The numbers above are straight-line: 275 W plus your Mar to Oct pace of 4.6 W a month, with FTP taken as 95% of a 20-min effort.</p>
-      <ol class="dq" id="rt-checks" data-source="retest"></ol>
-    </div>
-    <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=retest-1">—</p>
-  </section>
-
-  <section id="tests" aria-labelledby="ts-h">
-    <div class="sec-head"><span class="eyebrow">Test calendar</span><h2 id="ts-h">Your next FTP tests</h2></div>
-    <div class="tiles">
-      <div class="tile warn"><span class="lab">Next test</span><span class="val"><span class="num" id="ts-days">—</span><span class="unit" id="ts-days-u">days</span></span></div>
-                </div>
-    <div class="card">
-      <h3 id="ch-ts-h">Tests from October to June</h3>
-      <p class="note">Filled dot: done. Hollow dot: planned. Each test is a 20-minute effort (the 30 Nov test was outdoors on a climb); FTP is 95% of the 20-minute average.</p>
-      <div class="chart short" id="ch-ts" data-source="tests"></div>
+      <h3 id="ch-ts-h">FTP tests</h3>
+      <p class="note">Filled dot: done. Hollow dot: planned. Each test is a 20-minute effort; FTP is 95% of the 20-minute average.</p>
+      <div class="chart short" id="ch-ts" data-source="tests" style="min-height:120px"></div>
       <div class="tbl"><table id="ts-t" data-source="tests" data-row-key="key"><thead><tr>
         <th data-field="date">Date</th><th data-field="name">Test</th><th data-field="target">Target</th><th data-field="predicted">Prediction</th><th data-field="result">Result</th>
       </tr></thead><tbody></tbody></table></div>
     </div>
-    <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=tests-1">—</p>
+    <div class="card">
+      <h3 id="rt-checks-h">Test day checklist</h3>
+      <ol class="dq" id="rt-checks" data-source="retest"></ol>
+    </div>
+    <p class="verdict dash-skeleton" data-source="notes" data-field="text" data-where="key=goal-1">—</p>
   </section>
 
   <section id="coach" aria-labelledby="co-h">
@@ -1487,7 +1473,7 @@ dash.calc('sleep_stats', {
       if (st === 'ok') { el.classList.remove('dash-skeleton'); el.textContent = r ? (f === 'display' ? r.display : (k === 'wkg_on_pace' ? f2(+r.value) : (k === 'pace_per_month' ? f1(+r.value) : f0(+r.value)))) : '—'; }
       else if (st !== 'loading') { el.classList.remove('dash-skeleton'); el.textContent = '—'; }
     });
-    const days = document.getElementById('rt-days'), du = document.getElementById('rt-days-u');
+    const days = document.createElement('span'), du = document.createElement('span'); // the test countdown lives in the Goal section
     const ol = document.getElementById('rt-checks'); ol.replaceChildren();
     if (st !== 'ok') { days.textContent = '—'; return; }
     const s = R.find(x => x.metric === 'window_start'), e = R.find(x => x.metric === 'window_end');
