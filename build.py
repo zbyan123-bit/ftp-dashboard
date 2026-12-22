@@ -634,7 +634,12 @@ def plan_shape(r):
     ou = _re.search(r'(\d+) sets of (\d+) × \((\d+) min at (\d+) W \+ (\d+) min at (\d+) W\)', pl)
     m = _re.search(r'(\d+) ?× ?(\d+)(?:–\d+)? min', pl)
     out = []
-    if ou:
+    mi = _re.search(r'(\d+) sets of (\d+) × \((\d+) s at (\d+)–(\d+) W \+ (\d+) s at (\d+)–(\d+) W\)', pl)
+    if mi:
+        a, b, s1, lo, hi, s2, l2, h2 = map(int, mi.groups())
+        for i in range(a):
+            out += [[s1, P((lo + hi) / 2)], [s2, P((l2 + h2) / 2)]] * b + ([[180, P(120)]] if i < a - 1 else [])
+    elif ou:
         a, b, m1, w1, m2, w2 = map(int, ou.groups())
         for i in range(a):
             out += [[m1 * 60, P(w1)], [m2 * 60, P(w2)]] * b + ([[360, P(120)]] if i < a - 1 else [])
