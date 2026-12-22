@@ -296,8 +296,8 @@ body{background:var(--bg)!important;color:var(--ink);padding:0!important;font-fa
 @media (max-width:760px){.hero{padding:16px 0 70px}.hero-main{grid-template-columns:1fr;gap:16px}.hm-goal{justify-self:stretch;max-width:none}.hm-ftp .big{font-size:46px}.upd{font-size:12px}}
 
 /* Today + week cards, pulled up over the band */
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:-60px;position:relative;z-index:2;align-items:start}
-@media (max-width:900px){.top{grid-template-columns:1fr;gap:12px;margin-top:-52px}}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:-60px;position:relative;z-index:2;align-items:start}
+@media (max-width:900px){.top{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:-52px}}
 .today{margin:0!important;background:var(--panel);border:0!important;border-radius:16px;box-shadow:var(--shadow);padding:18px 18px 16px!important;gap:12px!important}
 .today .t-h b{font-size:16px;font-weight:700;letter-spacing:-.01em}
 .today .t-h span{font-size:12px;color:var(--ink-2)}
@@ -470,6 +470,8 @@ body{background:var(--bg)!important;color:var(--ink);padding:0!important;font-fa
  .fd section.mc:not(.closed)>.sec-head{border-bottom:1px solid var(--line)!important}
  .fd .grp{margin:18px 0 -6px!important;font-size:12px!important}
 }
+#board-month .today{box-shadow:none;padding:0!important}
+@media (min-width:900px){.top .today .t-g{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <script>
 /* Highlight the nav pill for the section in view */

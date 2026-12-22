@@ -504,6 +504,65 @@ def est_tss(r):
     if not m: return 0.0, 'no NP cap in plan, counted as 0'
     return r['planned_h_max'] * (int(m.group(1)) / FTP) ** 2 * 100, 'at the NP cap'
 
+# ---- Week board: workout shape, planned TSS, WHOOP and week label on every plan row
+def plan_shape(r):
+    """[seconds, % of FTP] blocks read from the plan text."""
+    tot = (r.get('planned_h_max') or 0) * 3600
+    pl = r['plan']
+    if r['type'] == 'rest' or not tot: return []
+    rng = _re.search(r'(\d{3})[–-](\d{3}) W', pl)
+    cap = _re.search(r'NP ≤(\d+)', pl)
+    base = (int(rng[1]) + int(rng[2])) / 2 if rng else (int(cap[1]) - 5 if cap else 160)
+    P = lambda w: round(w / FTP * 100)
+    wu = [[600, P(125)], [600, P(160)]]
+    ou = _re.search(r'(\d+) sets of (\d+) × \((\d+) min at (\d+) W \+ (\d+) min at (\d+) W\)', pl)
+    m = _re.search(r'(\d+) ?× ?(\d+)(?:–\d+)? min', pl)
+    out = []
+    if ou:
+        a, b, m1, w1, m2, w2 = map(int, ou.groups())
+        for i in range(a):
+            out += [[m1 * 60, P(w1)], [m2 * 60, P(w2)]] * b + ([[360, P(120)]] if i < a - 1 else [])
+    elif m and cal_kind(r) in ('hard', 'test'):
+        n, mins = int(m[1]), int(m[2])
+        w = _re.search(r'(\d{3})[–-](\d{3}) W', pl[m.end():])
+        hi = (int(w[1]) + int(w[2])) / 2 if w else FTP * .95
+        e = _re.search(r'(\d+) min easy', pl); e = int(e[1]) if e else 5
+        for i in range(n):
+            out += [[mins * 60, P(hi)]] + ([[e * 60, P(120)]] if i < n - 1 else [])
+    if out:
+        left = tot - 1200 - sum(x[0] for x in out)
+        return wu + out + ([[left, P(162)]] if left > 120 else [])
+    return [[tot * .1, P(base * .85)], [tot * .8, P(base)], [tot * .1, P(base * .8)]]
+
+def ridden_shape(d):
+    """Real power through the day's rides, averaged into short bins by the sync."""
+    ms = [m for _, m in sorted(_met_all.items()) if m['date'] == d]
+    if not ms or any(not m.get('prof') for m in ms): return []
+    out = []
+    for m in ms:
+        step = m['moving_s'] / len(m['prof'])
+        out += [[round(step), round(w / FTP * 100)] for w in m['prof']]
+    return out
+
+try:
+    _wn = load('week_notes.json')
+except FileNotFoundError:
+    _wn = {}
+_wh = {w['date']: w['recovery'] for w in whoop}
+for r in week:
+    rs_ = ridden_shape(r['date']) if (r.get('actual_h') or 0) > 0 else []
+    r['shape'] = json.dumps(rs_ or plan_shape(r), separators=(',', ':'))
+    r['shape_src'] = 'ridden' if rs_ else 'plan'
+    r['est_tss'] = round(est_tss(r)[0])
+    r['whoop'] = _wh.get(r['date'])
+    r['wk_note'] = _wn.get((D(r['date']) - dt.timedelta(D(r['date']).weekday())).isoformat(), '')
+
+def board_panel():
+    rows = json.dumps(week, ensure_ascii=False).replace('</', '<\\/')
+    return ('<div class="today" id="board"><div id="board-month" hidden>' + week_panel() + '</div></div>'
+            + (ROOT / 'board.html').read_text(encoding='utf-8')
+            + f'<script>PlanBoard.mount(document.getElementById("board"),{rows},{{month:document.getElementById("board-month")}});</script>')
+
 def form_section():
     _h0 = (D(fd[-1]['date']) - dt.timedelta(56)).isoformat()
     hist = [r for r in fd if r['date'] >= _h0]  # last 8 weeks, so the forecast is readable
@@ -689,7 +748,7 @@ if pro_today:
     _tp = _tp[:-len('</div>')] + pro_today + '</div>'
 html = html.replace('__PRO__', pro_sec + zones_section() + weekzones_section() + intervals_section())
 html = html.replace('<section id="ytd"', form_section() + '<section id="ytd"', 1)
-html = html.replace('__TODAY__', hero_panel() + '<div class="top">' + _tp + week_panel() + '</div>')
+html = html.replace('__TODAY__', hero_panel() + '<div class="top">' + _tp + board_panel() + '</div>')
 html = html.replace('__ASOF_LONG__', asof_l).replace('__ASOF__', asof_s)
 (ROOT / 'index.html').write_text(html, encoding='utf-8')
 last = fd[-1]

@@ -1,0 +1,103 @@
+<style>
+.bdw{--b-ink:var(--ink,var(--color-fg));--b-mut:var(--ink-2,var(--color-fg-muted));--b-line:var(--line,var(--color-border-line));--b-pan:var(--panel,var(--color-panel));
+ --b-ok:#2f9a63;--b-warn:#e07b1a;--b-bad:#d23f34;--b-easy:#3b7fc4;--b-hard:#7d55c7;--b-test:#3c4250;--b-rest:#8b8f98;display:block!important;color:var(--b-ink)}
+.bdw [hidden]{display:none!important}
+.bd-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
+.bd-top .bt{font-size:17px;font-weight:700;margin-right:auto}
+.bd-top button{font:inherit;font-size:13px;font-weight:600;height:36px;min-width:36px;padding:0 12px;border:1px solid var(--b-line);border-radius:8px;background:transparent;color:var(--b-ink);cursor:pointer}
+.bd-top button:disabled{opacity:.35;cursor:default}
+.bd-top button[aria-pressed=true]{background:var(--b-ink);color:var(--b-pan);border-color:var(--b-ink)}
+.bd-top .grp2{display:flex}.bd-top .grp2 button{border-radius:0}.bd-top .grp2 button:first-child{border-radius:8px 0 0 8px}.bd-top .grp2 button:last-child{border-radius:0 8px 8px 0;border-left:0}
+.bd-sum{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;line-height:1.45;color:var(--b-mut);margin-bottom:12px}
+.bd-sum b{color:var(--b-ink);font-variant-numeric:tabular-nums}
+.bd-sc{overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;border:1px solid var(--b-line);border-radius:8px}
+.bd{display:grid;grid-template-columns:repeat(7,minmax(148px,1fr))}
+.bd-c{border-left:1px solid var(--b-line);scroll-snap-align:start;min-width:0;display:flex;flex-direction:column}
+.bd-c:first-child{border-left:0}
+.bd-h{background:color-mix(in srgb,var(--b-ink) 11%,var(--b-pan));padding:7px 9px;font-size:12px;font-weight:700;line-height:1.35;min-height:36px}
+.bd-h .r{display:flex;justify-content:space-between;align-items:baseline;gap:4px}
+.bd-h .d{font-size:14px}.bd-h .w{font-weight:600;font-size:11.5px;white-space:nowrap;color:var(--b-mut)}
+.bd-h .w i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+.bd-c.now .bd-h{background:var(--b-ink);color:var(--b-pan)}.bd-c.now .bd-h .w{color:inherit}
+.bd-b{padding:6px;flex:1}
+.bd-k{--k:var(--b-easy);display:block;width:100%;text-align:left;font:inherit;color:inherit;padding:0;border:0;border-radius:4px;overflow:hidden;cursor:pointer;background:color-mix(in srgb,var(--k) 11%,var(--b-pan));box-shadow:0 1px 3px rgba(0,0,0,.22)}
+.bd-k:focus-visible{outline:2px solid var(--b-ink);outline-offset:2px}
+.bd-k.c-ok{--k:var(--b-ok)}.bd-k.c-warn{--k:var(--b-warn)}.bd-k.c-bad{--k:var(--b-bad)}.bd-k.c-hard{--k:var(--b-hard)}.bd-k.c-test{--k:var(--b-test)}
+.bd-k.c-rest{--k:var(--b-rest);background:var(--b-pan)}
+.bd-k .st{display:flex;align-items:center;background:var(--k);color:#fff;height:28px;padding:0 9px}
+.bd-k.c-rest .st{background:color-mix(in srgb,var(--k) 16%,var(--b-pan));color:var(--b-mut)}
+.bd-k .st svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bd-k .in{display:block;padding:8px 9px 9px}
+.bd-k .ti{display:block;font-size:14px;line-height:1.3;font-weight:500;overflow-wrap:anywhere}
+.bd-k .du{display:block;font-size:12.5px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+.bd-k .du em{font-style:normal;color:var(--k)}
+.bd-k .de{font-size:12.5px;line-height:1.45;margin-top:5px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}
+.bd-k[aria-expanded=true] .de{display:block}
+.bd-k .p{display:block;font-size:12.5px;line-height:1.5;font-variant-numeric:tabular-nums}
+.bd-k .p.f{margin-top:4px;padding-top:4px}
+.bd-k .fl{display:block;font-size:12px;line-height:1.35;margin-top:4px;font-weight:600;color:color-mix(in srgb,var(--b-warn) 75%,var(--b-ink))}
+.bd-k .sh{display:block;width:100%;height:36px}.bd-k .sh rect{fill:color-mix(in srgb,var(--b-ink) 38%,var(--b-pan))}
+.bd-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--b-mut);margin-top:10px;line-height:1.5}
+.bd-lg i{display:inline-block;width:14px;height:9px;border-radius:2px;margin-right:5px}
+.bd-lg .fn{flex-basis:100%}
+@media (max-width:640px){.bd{grid-template-columns:repeat(7,164px)}.bd-top .bt{flex-basis:100%}}
+</style>
+<script>
+window.PlanBoard=(function(){
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const D=s=>new Date(s+'T00:00:00Z'),iso=d=>d.toISOString().slice(0,10),add=(s,n)=>{const d=D(s);d.setUTCDate(d.getUTCDate()+n);return iso(d);};
+ const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DN=['MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY','SUNDAY'];
+ const monOf=s=>add(s,-((D(s).getUTCDay()+6)%7));
+ const hms=h=>{const m=Math.round(h*60);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+':00';};
+ const num=v=>v==null||v===''||isNaN(+v)?null:+v;
+ const kind=r=>{if(r.type==='rest')return 'rest';const s=String(r.short||r.plan).toLowerCase();return /ftp test|ftp retest/.test(s)?'test':/sweet spot|threshold|vo2|over-under|quality/.test(s)?'hard':'easy';};
+ const IC={bike:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="16.5" r="3.8"/><circle cx="18.5" cy="16.5" r="3.8"/><path d="M5.5 16.5l4-7h6l3 7M9.5 9.5l3 7h-7M12.5 16.5l3-7M8 7h3M15.5 9.5L14.5 6h3"/></svg>',
+  rest:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>',
+  test:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="7.5"/><path d="M12 14V9.5M10 2.5h4M12 2.5v4"/></svg>'};
+ const shape=r=>{let S=r.shape;if(typeof S==='string'){try{S=JSON.parse(S);}catch(e){S=null;}}if(!Array.isArray(S)||!S.length)return '';
+  const T=S.reduce((a,b)=>a+b[0],0);let x=0,o='';S.forEach(b=>{const w=b[0]/T*150,h=Math.max(3,Math.min(1.25,b[1]/100)/1.25*34);o+='<rect x="'+x.toFixed(2)+'" y="'+(36-h).toFixed(1)+'" width="'+(w+.15).toFixed(2)+'" height="'+h.toFixed(1)+'"/>';x+=w;});
+  return '<svg class="sh" viewBox="0 0 150 36" preserveAspectRatio="none" role="img" aria-label="'+(r.shape_src==='ridden'?'Power through the ride':'Planned workout shape')+'">'+o+'</svg>';};
+ const card=(r,open)=>{
+  const k=kind(r),past=r.status!=='upcoming',ah=num(r.actual_h)||0,ph=num(r.planned_h_max)||0;
+  const cls=past?(r.status==='on plan'?(k==='rest'?'rest':'ok'):r.status==='rest ridden'||r.status==='skipped'?'bad':'warn'):k;
+  let du='';
+  if(past&&ah>0){const q=ph?ah/ph:1;du='<span class="du">'+hms(ah)+' <em>'+(!ph||q>1.07?'▲':q<.8?'▼':'✓')+'</em></span>';}
+  else if(past&&k!=='rest')du='<span class="du">Not ridden <em>✕</em></span>';
+  let f='';
+  if(past&&ah>0)f+='<span class="p f">'+(num(r.tss)!=null?r.tss+' TSS':'')+(num(r.np)!=null?' · NP '+r.np+' W':'')+'</span>';
+  if(k!=='rest'){const pt=num(r.est_tss),cap=(String(r.plan).match(/NP ≤(\d+)/)||[])[1];
+   f+='<span class="p'+(past&&ah>0?'':' f')+'">'+(ph?'P: '+hms(ph):'')+'</span>'+(pt?'<span class="p">P: '+Math.round(pt)+' TSS</span>':'')+(cap?'<span class="p">P: NP ≤'+cap+' W</span>':'');}
+  const t=r.short||String(r.plan).split(' (')[0].split('. ')[0];
+  return '<button type="button" class="bd-k c-'+cls+'" data-k="'+r.date+'" aria-expanded="'+!!open+'"><span class="st">'+IC[k==='rest'?'rest':k==='test'?'test':'bike']+'</span><span class="in"><span class="ti">'+esc(k==='rest'&&/^off$/i.test(t)?'Day off':t)+'</span>'+du
+   +'<span class="de">'+esc(r.plan)+'</span>'+f+(r.flags?'<span class="fl">'+esc(r.flags)+'</span>':'')+'</span>'+(k==='rest'&&!ah?'':shape(r))+'</button>';};
+ function mount(el,rows,opt){
+  opt=opt||{};const K=rows.slice().sort((a,b)=>a.date.localeCompare(b.date));if(!K.length)return;
+  const by=Object.fromEntries(K.map(r=>[r.date,r])),t=new Date(),today=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  const lo=monOf(K[0].date),hi=monOf(K[K.length-1].date),home=[lo,[monOf(today),hi].sort()[0]].sort()[1];
+  const S=el.__pb=el.__pb||{mon:home,open:{},view:'w'};
+  const draw=(focus)=>{
+   const days=[...Array(7)].map((_,i)=>add(S.mon,i)),R=days.map(d=>by[d]).filter(Boolean);
+   let ah=0,at=0,ph=0,pt=0;R.forEach(r=>{ah+=num(r.actual_h)||0;at+=num(r.tss)||0;ph+=num(r.planned_h_max)||0;pt+=num(r.est_tss)||0;});
+   const a=D(days[0]),b=D(days[6]),note=(R.find(r=>r.wk_note)||{}).wk_note;
+   const title=a.getUTCDate()+' '+MO[a.getUTCMonth()]+' – '+b.getUTCDate()+' '+MO[b.getUTCMonth()]+' '+b.getUTCFullYear();
+   const hasM=!!opt.month;
+   let h='<div class="bd-top"><span class="bt">'+(S.view==='w'?title:'Month plan')+'</span>'
+    +(S.view==='w'?'<button type="button" data-n="-7" aria-label="Previous week"'+(S.mon<=lo?' disabled':'')+'>‹</button><button type="button" data-n="0">This week</button><button type="button" data-n="7" aria-label="Next week"'+(S.mon>=hi?' disabled':'')+'>›</button>':'')
+    +(hasM?'<span class="grp2"><button type="button" data-v="w" aria-pressed="'+(S.view==='w')+'">Week</button><button type="button" data-v="m" aria-pressed="'+(S.view==='m')+'">Month</button></span>':'')+'</div>';
+   if(S.view==='w'){
+    h+='<div class="bd-sum">'+(at||ah?'<span>Ridden <b>'+ah.toFixed(1)+' h · '+Math.round(at)+' TSS</b></span>':'')+'<span>Planned up to <b>'+ph.toFixed(1)+' h · '+Math.round(pt)+' TSS</b></span>'+(note?'<span>'+esc(note)+'</span>':'')+'</div>'
+    +'<div class="bd-sc" tabindex="0" role="region" aria-label="Training week, scrolls sideways"><div class="bd">'+days.map((d,i)=>{const r=by[d],w=r&&num(r.whoop);
+      return '<div class="bd-c'+(d===today?' now':'')+'" data-day="'+d+'"><div class="bd-h">'+DN[i]+'<div class="r"><span class="d">'+D(d).getUTCDate()+'</span>'+(w!=null?'<span class="w" title="WHOOP recovery that morning"><i style="background:'+(w>=66?'#2f9a63':w>=50?'#d99a14':'#d23f34')+'"></i>WHOOP '+w+'%</span>':'')+'</div></div><div class="bd-b">'+(r?card(r,S.open[d]):'')+'</div></div>';}).join('')+'</div></div>'
+    +'<div class="bd-lg"><span><i style="background:var(--b-ok)"></i>Done as planned</span><span><i style="background:var(--b-warn)"></i>Off plan</span><span><i style="background:var(--b-bad)"></i>Missed, or rest day ridden</span><span><i style="background:var(--b-easy)"></i>Coming: endurance</span><span><i style="background:var(--b-hard)"></i>Coming: quality</span><span><i style="background:var(--b-test)"></i>Coming: FTP test</span><span class="fn">P: planned (most hours, TSS estimated at the NP cap). ✓ near planned time, ▲ longer, ▼ shorter. Tap a card for the full session.</span></div>';}
+   let host=el.querySelector(':scope>.bd-w');if(!host){host=document.createElement('div');host.className='bd-w';el.prepend(host);}
+   host.innerHTML=h;el.classList.add('bdw');if(opt.month)opt.month.hidden=S.view!=='m';
+   host.querySelectorAll('[data-n]').forEach(x=>x.onclick=()=>{S.mon=+x.dataset.n?add(S.mon,+x.dataset.n):home;draw(true);});
+   host.querySelectorAll('[data-v]').forEach(x=>x.onclick=()=>{S.view=x.dataset.v;draw(true);});
+   host.querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{const o=S.open[x.dataset.k]=!S.open[x.dataset.k];x.setAttribute('aria-expanded',o);});
+   const sc=host.querySelector('.bd-sc'),n=host.querySelector('.bd-c.now');if(sc&&n&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=n.offsetLeft-sc.offsetLeft-(sc.firstChild.offsetLeft-sc.offsetLeft);
+  };
+  draw();
+ }
+ return {mount};
+})();
+</script>

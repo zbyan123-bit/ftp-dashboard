@@ -7,7 +7,7 @@ import numpy as np
 
 DURS = [1, 5, 10, 15, 30, 60, 120, 180, 300, 480, 600, 720, 900, 1200, 1800, 2400, 3600, 5400]
 GAP = 3  # seconds; longer recording gaps are treated as stopped
-VERSION = 4  # bump to make the sync job re-analyse every ride
+VERSION = 5  # bump to make the sync job re-analyse every ride
 
 
 def series(t, w, hr=None):
@@ -156,6 +156,7 @@ def ride_metrics(t, w, hr, ftp):
                avg_hr=round(float(np.nanmean(hrm)), 1) if hr is not None and np.isfinite(hrm).any() else None,
                spikes_removed=spikes, v=VERSION)
     out['intervals'] = intervals(mv, hrm, ftp)
+    out['prof'] = [int(round(float(x.mean()))) for x in np.array_split(mv, min(90, max(20, len(mv) // 60)))]  # shape for the week board
     steady = len(mv) >= 3600 and vi is not None and vi <= 1.15 and IF <= 0.85
     out['decoupling'] = decoupling(mv, hrm) if (steady and hr is not None) else None
     return out
