@@ -43,7 +43,7 @@ dialog.rd::backdrop{background:rgba(10,14,20,.55)}
 <script>
 (function(){
  const TABS=[['Home',['today-box','go-box','week-box','month-box','board','takeaways-sec','_today','_head']],['Fitness',['form','load','fitnote','stress','ytd','trends']],['Workouts',['quality','weekplan','sweetspot','intervals','indoor']],
-  ['Power',['pro','power','pdcurve','zones','zonetime','weekzones','intensity','efficiency','durability']],['Climbing',['climbs']],['Recovery',['recovery','hrzones']],['Goal',['kpi-top','goal','coach','data']]];
+  ['Power',['records','pro','power','pdcurve','zones','zonetime','weekzones','intensity','efficiency','durability']],['Climbing',['climbs']],['Recovery',['recovery','hrzones']],['Goal',['kpi-top','season','goal','coach','data']]];
  let cur='Home',bar=null;const seen={};
  const $=i=>document.getElementById(i);
  const els=t=>t[1].map(i=>i==='_today'?document.querySelector('.top>.today:not([id])'):i==='_head'?document.querySelector('.fd .head'):$(i)).filter(Boolean);
@@ -95,7 +95,7 @@ dialog.rd::backdrop{background:rgba(10,14,20,.55)}
    const b=B.length?'<div><h4>Best power in this ride</h4><table><thead><tr><th>Duration</th><th class="n">Watts</th><th class="n">% of FTP</th></tr></thead><tbody>'+B.map(q=>'<tr><td>'+q[0]+'</td><td class="n"><b>'+Math.round(x.m[q[1]])+'</b></td><td class="n">'+Math.round(x.m[q[1]]/f*100)+'%</td></tr>').join('')+'</tbody></table></div>':'';
    return (L.length>1?'<h4 style="font-size:15px;margin:0">'+esc(x.n)+'</h4>':'')+'<div class="st">'+st.map(y=>'<div><span>'+y[0]+'</span><b>'+esc(y[1])+'</b></div>').join('')+'</div>'+g+'<div class="two">'+z+b+'</div>';};
   const q=J(r.ride_sum),ef=q&&q.reps&&q.reps.length?'<div><h4>Hard efforts</h4><table><thead><tr><th>#</th><th class="n">Time</th><th class="n">Watts</th><th class="n">% of FTP</th><th class="n">Avg HR</th></tr></thead><tbody>'+q.reps.map((e,i)=>'<tr><td>'+(i+1)+'</td><td class="n">'+Math.floor(e[0]/60)+':'+String(Math.round(e[0]%60)).padStart(2,'0')+'</td><td class="n"><b>'+Math.round(e[1])+'</b></td><td class="n">'+Math.round(e[1]/L[0].f*100)+'%</td><td class="n">'+(e[2]?Math.round(e[2]):'–')+'</td></tr>').join('')+'</tbody></table></div>':'';
-  dlg.innerHTML='<div class="hd"><div><b>'+esc(r.short||L[0].n)+'</b><span>'+d+(r.whoop!=null?' · WHOOP '+r.whoop+'% that morning':'')+'</span></div><button type="button" data-x aria-label="Close">×</button></div><div class="bdy">'+L.map(one).join('')+ef+(r.flags?'<p class="pl"><b>Watch:</b> '+esc(r.flags)+'</p>':'')+'</div>';
+  dlg.innerHTML='<div class="hd"><div><b>'+esc(r.short||L[0].n)+'</b><span>'+d+(r.whoop!=null?' · WHOOP '+r.whoop+'% that morning':'')+'</span></div><button type="button" data-x aria-label="Close">×</button></div><div class="bdy">'+((J(r.pr)||[]).length?'<div>'+J(r.pr).map(p=>'<span class="prb">★ New '+(p[3]==='Indoor'?'indoor ':'')+p[0]+' best: '+p[1]+' W (was '+p[2]+' W)</span>').join('')+'</div>':'')+L.map(one).join('')+ef+(r.flags?'<p class="pl"><b>Watch:</b> '+esc(r.flags)+'</p>':'')+'</div>';
   dlg.showModal();dlg.scrollTop=0;
  }
  const rows=()=>{const x=window.dash&&dash.data('week');return x&&x.status==='ok'&&Array.isArray(x.data)?x.data:[];};

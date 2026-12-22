@@ -1,0 +1,66 @@
+<style>
+.sx{display:flex;align-items:flex-end;gap:3px;height:200px;padding-top:44px;position:relative}
+.sx .c{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.sx .b{width:100%;box-sizing:border-box;border-radius:2px 2px 0 0;border:1.5px solid var(--p);background:color-mix(in srgb,var(--p) 30%,var(--panel,var(--color-panel)));display:flex;flex-direction:column;justify-content:flex-end}
+.sx .b i{display:block;background:var(--p)}
+.sx .v{position:relative;z-index:2;align-self:center;padding:0 2px;background:var(--panel,var(--color-panel));text-align:center;font-size:11px;font-weight:600;line-height:15px;font-variant-numeric:tabular-nums}
+.sx .fl{position:absolute;top:-44px;bottom:0;left:50%;border-left:2px dashed var(--color-fg,var(--ink));z-index:1;pointer-events:none}
+.sx .fl span{position:absolute;top:0;right:5px;white-space:nowrap;font-size:12px;font-weight:700;background:var(--panel,var(--color-panel));padding:0 2px}
+.sm{display:flex;gap:3px;border-top:1px solid var(--k-line,#ccc);padding-top:5px;font-size:12px;color:var(--ink-2,var(--color-fg-muted))}
+.sm span{flex:1 1 0;min-width:0;white-space:nowrap;overflow:visible}
+.ph1{--p:#3b7fc4}.ph2{--p:#8b8f98}.ph3{--p:#2f9a63}.ph4{--p:#e07b1a}
+.pk{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--p);margin-right:6px}
+.fd #season-t tr.now td{background:color-mix(in srgb,#3b7fc4 13%,transparent);font-weight:600}.fd #season-t tr.tst td{border-bottom:2px solid #d23f34}
+.fd #season-t .tt{display:block;color:#d23f34;font-weight:700}.fd #season-t td:nth-child(1),.fd #season-t td:nth-child(2){white-space:nowrap}
+.fd #season-t td:nth-child(6){min-width:200px}.fd #season-t :is(th,td):nth-child(6){padding-left:18px}@media (max-width:640px){.fd #season-t :is(th,td){padding-left:5px;padding-right:5px}}
+.prb{display:inline-block;background:#8a5a00;color:#fff;font-size:12px;font-weight:700;line-height:1.35;border-radius:3px;padding:2px 6px;margin:4px 0 2px}
+.rd .prb{font-size:13px;margin:0 6px 6px 0;padding:4px 9px}
+.fd #rec-t td small{display:block;color:var(--ink-2,var(--color-fg-muted));font-size:12px;font-weight:400;white-space:nowrap}
+.fd #rec-t b{font-size:15px}
+@media (max-width:640px){.sx .v{display:none}.sx,.sm{gap:2px}}
+</style>
+<script>
+(function(){
+ const mk=h=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild;};
+ const tile=(l,id,c)=>'<div class="tile '+(c||'')+'"><span class="lab">'+l+'</span><span class="val"><span class="num" id="'+id+'">—</span> <span class="unit" id="'+id+'-u"></span></span></div>';
+ const season=mk('<section id="season" aria-labelledby="sn-h"><div class="sec-head"><span class="eyebrow">Season plan</span><h2 id="sn-h">Every week from now to the June test</h2></div><div class="tiles">'
+  +tile('This week','sn-now')+tile('Until the April test','sn-apr')+tile('Until the June goal test','sn-jun')+tile('Biggest week','sn-big')+tile('Fitness on test days','sn-fit')+'</div>'
+  +'<div class="card"><h3>Training load each week</h3><p class="note">Bar height is TSS for the week. The solid part is what you have ridden, the light part is planned. Weeks to 22 January add up your daily plan at its power caps. Later weeks are draft targets and will change after each test.</p><div class="qk"><span class="ph1"><i class="pk"></i>Winter build</span><span class="ph2"><i class="pk"></i>School holiday</span><span class="ph3"><i class="pk"></i>Rebuild</span><span class="ph4"><i class="pk"></i>Peak</span></div><div id="season-c"></div></div>'
+  +'<div class="card"><h3>Week by week</h3><p class="note">Fitness is the 42-day average of daily TSS at the end of the week if you ride the plan. It drops in the school holiday because the load is lower, and that is expected.</p><div class="tbl scroll"><table id="season-t"><thead><tr><th>Week of</th><th>Phase</th><th class="n">Hours</th><th class="n">TSS</th><th class="n">Fitness</th><th>Main sessions</th></tr></thead><tbody></tbody></table></div></div></section>');
+ const rec=mk('<section id="records" aria-labelledby="rc-h"><div class="sec-head"><span class="eyebrow">Personal records</span><h2 id="rc-h">Your best power since March 2026</h2></div><div class="tiles">'
+  +['5','60','300','1200','3600'].map((d,i)=>tile(['Best 5 s','Best 1 min','Best 5 min','Best 20 min','Best 60 min'][i],'rc-'+d,'good')).join('')+'</div>'
+  +'<div class="card"><h3>Best efforts, outdoor and indoor</h3><p class="note">Kept apart because two power sources do not read the same. W/kg uses your logged weight on that day, or your first logged weight for older rides. Power is averaged over the full time, stops included.</p><div class="tbl scroll"><table id="rec-t"><thead><tr><th>Duration</th><th class="n">Outdoor best</th><th class="n">2nd</th><th class="n">3rd</th><th class="n">Indoor best</th></tr></thead><tbody></tbody></table></div></div>'
+  +'<div class="card"><h3>Records as you set them</h3><p class="note">Each time a ride beat your old best. These rides also carry a gold badge on the calendar. The first five rides outdoors and indoors set the starting level and are not counted.</p><div class="tbl scroll"><table id="rec-l"><thead><tr><th>Date</th><th>Duration</th><th class="n">New best</th><th class="n">Old best</th><th class="n">Gain</th><th>Where</th></tr></thead><tbody></tbody></table></div></div></section>');
+ const G=document.getElementById('goal'),P=document.getElementById('intensity')||document.getElementById('power');
+ if(G)G.before(season);if(P)P.before(rec);
+ const nav=document.querySelector('.fd .jump');if(nav){nav.prepend(mk('<a href="#records">Records</a>'));nav.prepend(mk('<a href="#season">Season plan</a>'));}
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const D=s=>new Date(s+'T00:00:00Z'),MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],fd=s=>D(s).getUTCDate()+' '+MO[D(s).getUTCMonth()];
+ const now=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');};
+ const days=d=>Math.round((D(d)-D(now()))/864e5),set=(id,v,u)=>{const e=document.getElementById(id);if(e)e.textContent=v;const f=document.getElementById(id+'-u');if(f&&u!=null)f.textContent=u;};
+ const PH={'Winter build':1,'School holiday':2,'Rebuild':3,'Peak':4},hr=v=>(Math.round(v*10)/10).toString();
+ const g=id=>{const r=window.dash&&dash.data(id);return r&&r.status==='ok'&&Array.isArray(r.data)?r.data:[];};
+ function drawSeason(S){
+  if(!S.length)return;S=S.slice().sort((a,b)=>a.week.localeCompare(b.week));const mx=Math.max(...S.map(w=>Math.max(w.tss,w.done_tss||0))),t0=now();
+  const isNow=w=>t0>=w.week&&(D(t0)-D(w.week))/864e5<7,cur=S.find(isNow);
+  if(cur)set('sn-now',hr(cur.done_h||0),'of '+hr(cur.hours)+' h · '+Math.round(cur.done_tss||0)+' of '+cur.tss+' TSS');
+  const T=S.filter(w=>w.test),big=S.reduce((a,b)=>b.tss>a.tss?b:a);
+  ['sn-apr','sn-jun'].forEach((id,i)=>{const d=days(['2027-04-24','2027-06-12'][i]);if(d>=0)set(id,d,'days · '+Math.floor(d/7)+' weeks');else set(id,'Done','');});
+  set('sn-big',big.tss,'TSS · '+hr(big.hours)+' h · '+fd(big.week));if(T.length>1)set('sn-fit',Math.round(T[0].fitness)+' / '+Math.round(T[1].fitness),'Apr / Jun, projected');
+  let m='';
+  document.getElementById('season-c').innerHTML='<div class="sx" role="img" aria-label="Planned training load each week to June, with the April and June tests marked">'+S.map(w=>{const tot=Math.max(w.tss,w.done_tss||0),h=tot/mx*165,dn=(w.done_tss||0)/tot*100;
+   return '<div class="c ph'+PH[w.phase]+'" title="'+esc('Week of '+fd(w.week)+': '+w.phase+', '+hr(w.hours)+' h, '+w.tss+' TSS. '+w.focus)+'">'+(w.test?'<div class="fl"><span>'+(w.test.startsWith('Apr')?'April test':'June test')+'</span></div>':'')+'<div class="v">'+w.tss+'</div><div class="b" style="height:'+h.toFixed(1)+'px"><i style="height:'+dn.toFixed(0)+'%"></i></div></div>';}).join('')
+   +'</div><div class="sm">'+S.map(w=>{const k=MO[D(w.week).getUTCMonth()],o=k!==m?k:'';m=k;return '<span>'+(o==='Dec'?'Dec':o)+'</span>';}).join('')+'</div>';
+  document.querySelector('#season-t tbody').innerHTML=S.map(w=>'<tr class="'+(isNow(w)?'now ':'')+(w.test?'tst':'')+'"><td>'+fd(w.week)+'</td><td class="ph'+PH[w.phase]+'"><i class="pk"></i>'+w.phase+'</td><td class="n">'+(w.done_h?hr(w.done_h)+' / ':'')+hr(w.hours)+'</td><td class="n">'+(w.done_tss?Math.round(w.done_tss)+' / ':'')+w.tss+'</td><td class="n">'+Math.round(w.fitness)+'</td><td>'+esc(w.focus)+(w.test?'<span class="tt">'+esc(w.test+': '+w.goal)+'</span>':'')+'</td></tr>').join('');
+ }
+ function drawRec(R){
+  const B=R.filter(r=>r.kind==='best').sort((a,b)=>a.sec-b.sec);if(!B.length)return;
+  const c=(w,k,d,b)=>w==null?'–':(b?'<b>'+Math.round(w)+' W</b>':Math.round(w)+' W')+'<small>'+(b?(+k).toFixed(2)+' W/kg · ':'')+fd(d)+'</small>';
+  B.forEach(r=>set('rc-'+r.sec,Math.round(r.w1),'W · '+(+r.k1).toFixed(2)+' W/kg · '+fd(r.d1)));
+  document.querySelector('#rec-t tbody').innerHTML=B.map(r=>'<tr><td>'+r.dur+'</td><td class="n">'+c(r.w1,r.k1,r.d1,1)+'</td><td class="n">'+c(r.w2,0,r.d2)+'</td><td class="n">'+c(r.w3,0,r.d3)+'</td><td class="n">'+c(r.wi,r.ki,r.di,1)+'</td></tr>').join('');
+  document.querySelector('#rec-l tbody').innerHTML=R.filter(r=>r.kind==='set').sort((a,b)=>b.d1.localeCompare(a.d1)||a.sec-b.sec).map(r=>'<tr><td style="white-space:nowrap">'+fd(r.d1)+'</td><td>'+r.dur+'</td><td class="n"><strong>'+Math.round(r.w1)+' W</strong></td><td class="n">'+Math.round(r.w2)+' W</td><td class="n">+'+Math.round(r.w1-r.w2)+' W</td><td>'+r.env+'</td></tr>').join('');
+ }
+ const run=()=>{drawSeason(g('season'));drawRec(g('records'));};
+ if(window.dash){dash.onData(run);run();}
+})();
+</script>

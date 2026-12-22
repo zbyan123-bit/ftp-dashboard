@@ -736,6 +736,65 @@ for r in week:
     f_ = fdm.get(r['date'])
     r.update(ctl=f_['ctl'] if f_ else None, atl=f_['atl'] if f_ else None, tsb=f_['tsb'] if f_ else None)
 
+# ---- personal records: outdoor and indoor kept apart
+PR_DURS = [(5, '5 s'), (60, '1 min'), (300, '5 min'), (1200, '20 min'), (3600, '60 min')]
+try:
+    _old = [r for r in load('pr_hist.json')['rides'].values() if r.get('mmp')]
+except FileNotFoundError:
+    _old = []
+_all = sorted([dict(date=r['date'], indoor=r['indoor'], mmp=r['mmp']) for r in _old]
+              + [dict(date=m['date'], indoor=m['indoor'], mmp=m['mmp']) for m in _met_all.values() if m.get('mmp')], key=lambda r: r['date'])
+records, _pr = [], {}
+for sec, lab in PR_DURS:
+    top = {}
+    for ind in (False, True):
+        rs = [(r['mmp'].get(str(sec)), r['date']) for r in _all if r['indoor'] == ind]
+        best = None
+        for i, (w, d) in enumerate(rs):
+            if not w: continue
+            if best is not None and i >= 5 and round(w) > round(best):
+                env = 'Indoor' if ind else 'Outdoor'
+                records.append(dict(key=f'{d} {lab} {env}', kind='set', sec=sec, dur=lab, w1=w, w2=best, d1=d, env=env))
+                _pr.setdefault(d, []).append([lab, int(w + .5), int(best + .5), env])
+            best = max(best or 0, w)
+        top[ind] = sorted((x for x in rs if x[0]), reverse=True)
+    o, n = top[False], top[True]
+    g_ = lambda L, i, j: L[i][j] if len(L) > i else None
+    records.append(dict(key=f'best {lab}', kind='best', sec=sec, dur=lab, w1=g_(o, 0, 0), d1=g_(o, 0, 1), k1=round(o[0][0] / kg_on(o[0][1]), 2),
+                        w2=g_(o, 1, 0), d2=g_(o, 1, 1), w3=g_(o, 2, 0), d3=g_(o, 2, 1),
+                        wi=g_(n, 0, 0), di=g_(n, 0, 1), ki=round(n[0][0] / kg_on(n[0][1]), 2) if n else None))
+data['records'] = records
+for r in week:
+    r['pr'] = json.dumps(_pr.get(r['date'], []) if (r.get('actual_h') or 0) else [], separators=(',', ':'), ensure_ascii=False)
+
+# ---- season plan: weeks in week.json are added up from the daily plan, later ones are the targets in season.json
+def season_rows():
+    import datetime as _d
+    dd = _d.date.fromisoformat
+    by = {r['date']: r for r in week}
+    f = {x['date']: x for x in fd}
+    ctl, day, out = fd[-1]['ctl'], dd(fd[-1]['date']), []
+    for s in load('season.json'):
+        m0 = dd(s['m']); ds = [(m0 + _d.timedelta(i)).isoformat() for i in range(7)]
+        P = [by[d] for d in ds if d in by]
+        if 'h' not in s or len(P) == 7:
+            h = sum(r.get('planned_h_max') or 0 for r in P) + (s.get('xh', 0) if len(P) < 7 else 0)
+            t = sum(r['est_tss'] for r in P) + (s.get('xt', 0) if len(P) < 7 else 0)
+        else:
+            h, t = s['h'], s['t']
+        known = {r['date']: r['est_tss'] for r in P}
+        rest = [d for d in ds if d not in known]
+        fill = max(0, t - sum(known.values())) / len(rest) if rest else 0
+        for d in ds:
+            if dd(d) > day:
+                ctl += (known.get(d, fill) - ctl) / 42
+        end = f.get(ds[6])
+        out.append(dict(week=s['m'], phase=s['ph'], focus=s['f'], hours=round(h, 1), tss=round(t),
+                        done_h=round(sum(r.get('actual_h') or 0 for r in P), 1), done_tss=round(sum(f[d]['load'] for d in ds if d in f)),
+                        fitness=round(end['ctl'] if end else ctl, 1), test=s.get('test', ''), goal=s.get('goal', '')))
+    return out
+data['season'] = season_rows()
+
 def board_panel():
     rows = json.dumps(week, ensure_ascii=False).replace('</', '<\\/')
     return ('<div class="today go" id="go-box"></div><div class="today" id="board"><div id="board-month" hidden>' + week_panel() + '</div></div>'
@@ -931,7 +990,7 @@ if pro_today:
 html = html.replace('__PRO__', pro_sec + zones_section() + weekzones_section() + intervals_section())
 html = html.replace('<section id="ytd"', form_section() + '<section id="ytd"', 1)
 html = html.replace('__TODAY__', hero_panel() + '<div class="top">' + _tp + board_panel() + '</div>')
-html = html.rstrip() + '\n' + (ROOT / 'extras.html').read_text(encoding='utf-8') + (ROOT / 'skin.html').read_text(encoding='utf-8') + (ROOT / 'app.html').read_text(encoding='utf-8') if '</body>' not in html else html.replace('</body>', (ROOT / 'extras.html').read_text(encoding='utf-8') + (ROOT / 'skin.html').read_text(encoding='utf-8') + (ROOT / 'app.html').read_text(encoding='utf-8') + '</body>', 1)
+html = html.rstrip() + '\n' + (ROOT / 'extras.html').read_text(encoding='utf-8') + (ROOT / 'season.html').read_text(encoding='utf-8') + (ROOT / 'skin.html').read_text(encoding='utf-8') + (ROOT / 'app.html').read_text(encoding='utf-8') if '</body>' not in html else html.replace('</body>', (ROOT / 'extras.html').read_text(encoding='utf-8') + (ROOT / 'season.html').read_text(encoding='utf-8') + (ROOT / 'skin.html').read_text(encoding='utf-8') + (ROOT / 'app.html').read_text(encoding='utf-8') + '</body>', 1)
 html = html.replace('__ASOF_LONG__', asof_l).replace('__ASOF__', asof_s)
 html = html.replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
 (ROOT / 'index.html').write_text(html, encoding='utf-8')
@@ -941,6 +1000,6 @@ print(f'built index.html as of {asof}: CTL {last["ctl"]}, ATL {last["atl"]}, TSB
 # ---- exports for the Claude dashboard (same rows as this page)
 out = ROOT / 'out'; out.mkdir(exist_ok=True)
 for name in ('fitness_daily', 'whoop', 'week', 'sweet_spot', 'kpis', 'elite_kpis', 'monthly', 'efficiency', 'indoor', 'decoupling',
-             'durability', 'events', 'hr_zones_weekly', 'tests', 'goal_by_weight', 'weight', 'power_curve', 'retest', 'plan', 'climbs', 'notes', 'weekly', 'load_weekly'):
+             'durability', 'events', 'hr_zones_weekly', 'tests', 'goal_by_weight', 'weight', 'power_curve', 'retest', 'plan', 'climbs', 'notes', 'weekly', 'load_weekly', 'season', 'records'):
     (out / f'{name}.json').write_text(json.dumps(data[name], ensure_ascii=False), encoding='utf-8')
 (out / 'asof.txt').write_text(asof, encoding='utf-8')

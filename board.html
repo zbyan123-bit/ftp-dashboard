@@ -80,7 +80,7 @@ window.PlanBoard=(function(){
   const c0=+(String(r.plan).match(/NP ≤(\d+)/)||[])[1],ov=past&&ah>0&&c0&&num(r.np)!=null?num(r.np)-c0:0,fl=[r.flags,ov>5?'NP '+ov+' W over the cap':''].filter(Boolean).join(', ');
   const t=r.short||String(r.plan).split(' (')[0].split('. ')[0];
   const rs=past&&ah>0?ride(r):'';
-  if(rs)return '<div class="bd-k c-'+cls+'"'+(r.detail&&r.detail!=='[]'?' data-ride="'+r.date+'" role="button" tabindex="0" aria-label="Open ride details"':'')+'><span class="st">'+IC[k==='test'?'test':'bike']+'</span><span class="in"><span class="ti">'+esc(k==='rest'?'Ride on a rest day':t)+'</span>'+du+rs+(fl?'<span class="fl">'+esc(fl)+'</span>':'')+'</span>'+shape(r)+'</div>';
+  if(rs)return '<div class="bd-k c-'+cls+'"'+(r.detail&&r.detail!=='[]'?' data-ride="'+r.date+'" role="button" tabindex="0" aria-label="Open ride details"':'')+'><span class="st">'+IC[k==='test'?'test':'bike']+'</span><span class="in"><span class="ti">'+esc(k==='rest'?'Ride on a rest day':t)+'</span>'+du+((js(r.pr)||[]).length?'<span class="prb">★ New '+js(r.pr).map(p=>(p[3]==='Indoor'?'indoor ':'')+p[0]).join(', ')+' best</span>':'')+rs+(fl?'<span class="fl">'+esc(fl)+'</span>':'')+'</span>'+shape(r)+'</div>';
   return '<button type="button" class="bd-k c-'+cls+'" data-k="'+r.date+'" aria-expanded="'+!!open+'"><span class="st">'+IC[k==='rest'?'rest':k==='test'?'test':'bike']+'</span><span class="in"><span class="ti">'+esc(k==='rest'&&/^off$/i.test(t)?'Day off':t)+'</span>'+du
    +'<span class="de">'+esc(r.plan)+'</span>'+f+(fl?'<span class="fl">'+esc(fl)+'</span>':'')+'</span>'+(k==='rest'&&!ah?'':shape(r))+'</button>';};
  const summ=(R,ah,at,ph,pt)=>{

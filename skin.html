@@ -96,7 +96,7 @@
 <script>
 (function(){
  const P={heart:'<path d="M3 12h4l2.5-6 4 13 2.5-7h5"/>',bars:'<path d="M5 20V12M12 20V4M19 20V9"/>',bolt:'<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>',flag:'<path d="M6 21V4h12l-3 4 3 4H6"/>',cal:'<path d="M4 6h16v14H4zM4 10.5h16M8.5 3v4M15.5 3v4"/>',note:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>'};
- const M={recovery:'heart',hrzones:'heart',efficiency:'heart',durability:'heart',form:'bars',ytd:'bars',trends:'bars',load:'bars',fitnote:'bars',stress:'bars',intensity:'bars',indoor:'bars',goal:'flag',wkg:'flag',climbs:'flag',weekplan:'cal',quality:'bolt',retest:'cal',tests:'cal',coach:'note',data:'note','takeaways-sec':'note'};
+ const M={recovery:'heart',hrzones:'heart',efficiency:'heart',durability:'heart',form:'bars',ytd:'bars',trends:'bars',load:'bars',fitnote:'bars',stress:'bars',intensity:'bars',indoor:'bars',goal:'flag',wkg:'flag',climbs:'flag',season:'cal',records:'bolt',weekplan:'cal',quality:'bolt',retest:'cal',tests:'cal',coach:'note',data:'note','takeaways-sec':'note'};
  function go(){
   document.querySelectorAll('.fd section[id]').forEach(s=>{const h=s.querySelector(':scope>.sec-head');if(!h)return;
    if(!h.querySelector('.si')){const i=document.createElement('span');i.className='si';i.setAttribute('aria-hidden','true');i.innerHTML='<svg viewBox="0 0 24 24">'+P[M[s.id]||'bolt']+'</svg>';h.prepend(i);}

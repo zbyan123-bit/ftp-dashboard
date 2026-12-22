@@ -113,7 +113,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
  if(!matchMedia('(max-width:640px)').matches) return;
  const nav=document.querySelector('.fd .jump'); if(!nav) return;
  const names={'takeaways-sec':'Key takeaways'}; nav.querySelectorAll('a').forEach(a=>names[a.getAttribute('href').slice(1)]=a.textContent);
- const groups=[['This week',['quality','weekplan','recovery']],['Load and fitness',['load','fitnote','form','stress','intensity','hrzones']],['Power and FTP',['zones','zonetime','weekzones','intervals','pro','power','pdcurve','sweetspot','efficiency','durability','indoor','climbs']],['Goal and plan',['goal','coach']],['Season so far',['takeaways-sec','ytd','trends']],['About the data',['data']]];
+ const groups=[['This week',['quality','weekplan','recovery']],['Load and fitness',['load','fitnote','form','stress','intensity','hrzones']],['Power and FTP',['records','zones','zonetime','weekzones','intervals','pro','power','pdcurve','sweetspot','efficiency','durability','indoor','climbs']],['Goal and plan',['season','goal','coach']],['Season so far',['takeaways-sec','ytd','trends']],['About the data',['data']]];
  const root=document.querySelector('.fd'); const kpi=document.getElementById('kpi-top'); let anchor=kpi||nav;
  nav.replaceChildren();
  groups.forEach(([g,ids],gi)=>{
