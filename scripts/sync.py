@@ -160,7 +160,7 @@ def whoop_token(tok):
 
 def whoop_list(path, H, start):
     out, nxt = [], None
-    for _ in range(5):
+    for _ in range(8):
         q = {'limit': 25, 'start': start}
         if nxt:
             q['nextToken'] = nxt
@@ -267,6 +267,59 @@ def strava_metrics(tok, changed, limit=30):
         changed.append(f'{done} ride metric(s)')
     print(f'Metrics: {done} ride(s) analysed, {max(0, len(todo) - limit)} left for the next run')
 
+# ---------- all activities, year totals and WHOOP heart-rate zones (monthly and weekly sections) ----------
+def extras_sync(tok, changed):
+    at = strava_token(tok)
+    if at:
+        H = {'Authorization': f'Bearer {at}'}
+        path = DATA / 'acts.json'
+        store = {str(a['id']): a for a in json.loads(path.read_text())} if path.exists() else {}
+        before = json.dumps(sorted(store.values(), key=lambda a: (a['date'], a['id'])))
+        since = int(time.time()) - (92 if not store else 12) * 86400
+        acts = http('GET', f'https://www.strava.com/api/v3/athlete/activities?after={since}&per_page=200', headers=H) or []
+        aid = None
+        for a in acts:
+            aid = (a.get('athlete') or {}).get('id') or aid
+            if a.get('sport_type', a.get('type')) not in ('Ride', 'VirtualRide'):
+                continue
+            store[str(a['id'])] = dict(
+                id=a['id'], date=a['start_date_local'][:10], name=a.get('name', ''),
+                indoor=a.get('sport_type', a.get('type')) == 'VirtualRide' or bool(a.get('trainer')),
+                hours=round(a['moving_time'] / 3600, 3), km=round(a.get('distance', 0) / 1000, 2),
+                elev_m=round(a.get('total_elevation_gain') or 0), avg_w=a.get('average_watts'),
+                np=a.get('weighted_average_watts'), avg_hr=a.get('average_heartrate'), max_hr=a.get('max_heartrate'))
+        rows = sorted(store.values(), key=lambda a: (a['date'], a['id']))
+        if json.dumps(rows) != before:
+            path.write_text(json.dumps(rows, indent=0, ensure_ascii=False))
+            changed.append('activity list')
+            if aid:
+                st = http('GET', f'https://www.strava.com/api/v3/athletes/{aid}/stats', headers=H) or {}
+                y, r4 = st.get('ytd_ride_totals') or {}, st.get('recent_ride_totals') or {}
+                pick = lambda x: dict(rides=x.get('count'), km=round(x.get('distance', 0) / 1000, 1),
+                                      elev=round(x.get('elevation_gain', 0)), hours=round(x.get('moving_time', 0) / 3600, 1))
+                (DATA / 'ytd.json').write_text(json.dumps(dict(year=int(rows[-1]['date'][:4]), date=rows[-1]['date'], ytd=pick(y), last4=pick(r4))))
+        print(f'Extras: {len(rows)} activities stored')
+    wt = whoop_token(tok)
+    if wt:
+        H = {'Authorization': f'Bearer {wt}'}
+        path = DATA / 'whoop_workouts.json'
+        store = {w['id']: w for w in json.loads(path.read_text())} if path.exists() else {}
+        n0 = len(store)
+        start = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=70 if not store else 9)).strftime('%Y-%m-%dT00:00:00.000Z')
+        for w in whoop_list('activity/workout', H, start):
+            z = (w.get('score') or {}).get('zone_durations') or (w.get('score') or {}).get('zone_duration') or {}
+            if w.get('score_state') != 'SCORED' or not z:
+                continue
+            d = (dt.datetime.fromisoformat(w['start'].replace('Z', '+00:00')) + dt.timedelta(hours=8)).date().isoformat()
+            m = lambda k: round((z.get(f'zone_{k}_milli') or 0) / 60000, 1)
+            store[w['id']] = dict(id=w['id'], date=d, sport=w.get('sport_name') or w.get('sport_id'),
+                                  z=[m(k) for k in ('zero', 'one', 'two', 'three', 'four', 'five')])
+        if len(store) != n0:
+            path.write_text(json.dumps(sorted(store.values(), key=lambda w: w['date']), indent=0))
+            changed.append(f'{len(store) - n0} WHOOP workout(s)')
+        print(f'WHOOP workouts: {len(store)} stored')
+
+
 def main():
     if not os.environ.get('TOKEN_KEY', '').strip():
         print('Not set up yet: add the TOKEN_KEY secret')
@@ -274,7 +327,7 @@ def main():
     tok = load_tokens()
     changed = []
     errors = []
-    for name, fn in (('Strava', strava_sync), ('Metrics', strava_metrics), ('WHOOP', whoop_sync)):
+    for name, fn in (('Strava', strava_sync), ('Metrics', strava_metrics), ('WHOOP', whoop_sync), ('Extras', extras_sync)):
         try:
             fn(tok, changed)
         except Exception as e:  # keep going so one service failing doesn't block the other
