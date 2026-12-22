@@ -156,6 +156,15 @@ def cal_kind(r):
 
 KIND_NAME = {'rest': 'Rest', 'easy': 'Endurance', 'hard': 'Quality', 'test': 'FTP test'}
 
+def ride_html(r):
+    if not r.get('ride_sum'): return ''
+    q = json.loads(r['ride_sum'])
+    kv = lambda a, b: f'<span class="kv"><span>{a}</span><b>{b}</b></span>'
+    h = '<div class="pbk"><span class="ks">' + kv('Time', hm(r['actual_h'])) + ''.join(kv(*x) for x in q['m']) + '</span>'
+    if q['reps']:
+        h += '<span class="ks rp"><span class="kv rh"><span>Efforts</span><span>W · bpm</span></span>' + ''.join(kv(f'{int(s // 60)}:{int(s % 60):02d}', f'{w:.0f}' + (f' · {hr:.0f}' if hr else '')) for s, w, hr in q['reps']) + '</span>'
+    return h + '</div>' + (f'<p class="wa">{_h.escape(r["flags"])}</p>' if r.get('flags') else '')
+
 def week_panel():
     """Month calendar of the plan (Mon-Sun grid). Tap a day for its details. Arrows switch month."""
     try:
@@ -209,7 +218,7 @@ def week_panel():
         chip = (f'<span class="wc {({"on plan": "ok", "off plan": "warn", "rest ridden": "bad", "skipped": "warn"}).get(r["status"], "ok")}">{esc(r["status"])}</span>' if past
                 else f'<span class="kc k-{k}">{KIND_NAME[k]}</span>')
         done = (f'<p class="wa">Ridden: {esc(r["actual"])}{" · " + str(r["tss"]) + " TSS" if r.get("tss") else ""}{" · " + esc(r["flags"]) if r.get("flags") else ""}</p>' if past else '')
-        return f'<div class="cdet" data-d="{d}"{hid}><b>{head}</b> {chip}<div class="ct">{esc(title)}</div><p>{esc(r["plan"])}</p>{done}</div>'
+        return f'<div class="cdet" data-d="{d}"{hid}><b>{head}</b> {chip}<div class="ct">{esc(title)}</div>{ride_html(r) or f"<p>{esc(r['plan'])}</p>{done}"}</div>'
 
     bodies, titles = [], []
     for mi, m in enumerate(months):
@@ -556,6 +565,30 @@ for r in week:
     r['est_tss'] = round(est_tss(r)[0])
     r['whoop'] = _wh.get(r['date'])
     r['wk_note'] = _wn.get((D(r['date']) - dt.timedelta(D(r['date']).weekday())).isoformat(), '')
+
+def ride_sum(d):
+    """Numbers for a ridden day: whole-day totals, plus the hard efforts (Garmin laps when marked, else detected)."""
+    rs = day_rides.get(d, []); ms = [m for _, m in sorted(_met_all.items()) if m['date'] == d]
+    src = [dict(h=x['moving_h'], w=x.get('avg_w'), hr=x.get('avg_hr'), mx=x.get('max_hr'), km=x.get('km')) for x in rs] or \
+          [dict(h=m['moving_s'] / 3600, w=m.get('avg_w'), hr=m.get('avg_hr'), mx=None, km=None) for m in ms]
+    def avg(k):
+        v = [(x['h'], x[k]) for x in src if x.get(k)]
+        return sum(a * b for a, b in v) / sum(a for a, _ in v) if v else None
+    mx = max((x['mx'] for x in src if x.get('mx')), default=None); km = sum(x['km'] or 0 for x in src)
+    out = dict(avg_w=avg('w'), hr=avg('hr'), mx=mx, km=km)
+    reps = [[x['minutes'] * 60, x['avg_w'], x.get('avg_hr')] for x in data['sweet_spot'] if x['date'] == d]
+    if not reps:
+        reps = [[i['dur'], i['w'], i.get('hr')] for m in ms for i in sorted(m.get('intervals') or [], key=lambda i: i['start'])]
+    return out, reps[:8]
+
+for r in week:
+    r['ride_sum'] = ''
+    if (r.get('actual_h') or 0) > 0:
+        q, reps = ride_sum(r['date'])
+        m_ = [['NP', f'{r["np"]} W' if r.get('np') else None], ['Avg power', f'{q["avg_w"]:.0f} W' if q['avg_w'] else None],
+              ['Avg HR', f'{q["hr"]:.0f} bpm' if q['hr'] else None], ['Max HR', f'{q["mx"]:.0f} bpm' if q['mx'] else None],
+              ['TSS', str(r['tss']) if r.get('tss') else None], ['Distance', f'{q["km"]:.0f} km' if q['km'] else None]]
+        r['ride_sum'] = json.dumps(dict(m=[x for x in m_ if x[1]], reps=reps), separators=(',', ':'))
 
 def board_panel():
     rows = json.dumps(week, ensure_ascii=False).replace('</', '<\\/')

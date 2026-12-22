@@ -1527,6 +1527,12 @@ dash.calc('indoor_stats', {
 .bd-k[aria-expanded=true] .de{display:block}
 .bd-k .p{display:block;font-size:12.5px;line-height:1.5;font-variant-numeric:tabular-nums}
 .bd-k .p.f{margin-top:4px;padding-top:4px}
+.bd-k:not(button){cursor:default}
+.bdw .ks,.pbk .ks{display:block;margin-top:7px;font-size:12.5px;line-height:1.6;font-variant-numeric:tabular-nums}
+.bdw .kv,.pbk .kv{display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+.bdw .kv b,.pbk .kv b{font-weight:600}.pbk .ks{max-width:260px}
+.bdw .rp,.pbk .rp{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-top:5px}
+.bdw .rh,.pbk .rh{font-weight:600}.pbk .kv b{font-size:inherit!important}.pbk+.wa{padding-left:0!important}
 .bd-k .fl{display:block;font-size:12px;line-height:1.35;margin-top:4px;font-weight:600;color:color-mix(in srgb,var(--b-warn) 75%,var(--b-ink))}
 .bd-k .sh{display:block;width:100%;height:36px}.bd-k .sh rect{fill:color-mix(in srgb,var(--b-ink) 38%,var(--b-pan))}
 .bd-lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--b-mut);margin-top:10px;line-height:1.5}
@@ -1549,6 +1555,10 @@ window.PlanBoard=(function(){
  const shape=r=>{let S=r.shape;if(typeof S==='string'){try{S=JSON.parse(S);}catch(e){S=null;}}if(!Array.isArray(S)||!S.length)return '';
   const T=S.reduce((a,b)=>a+b[0],0);let x=0,o='';S.forEach(b=>{const w=b[0]/T*150,h=Math.max(3,Math.min(1.25,b[1]/100)/1.25*34);o+='<rect x="'+x.toFixed(2)+'" y="'+(36-h).toFixed(1)+'" width="'+(w+.15).toFixed(2)+'" height="'+h.toFixed(1)+'"/>';x+=w;});
   return '<svg class="sh" viewBox="0 0 150 36" preserveAspectRatio="none" role="img" aria-label="'+(r.shape_src==='ridden'?'Power through the ride':'Planned workout shape')+'">'+o+'</svg>';};
+ const js=v=>{if(typeof v!=='string')return v;try{return JSON.parse(v);}catch(e){return null;}};
+ const ride=r=>{const q=js(r.ride_sum);if(!q||!q.m||!q.m.length)return '';
+  return '<span class="ks">'+q.m.map(x=>'<span class="kv"><span>'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></span>').join('')+'</span>'
+   +(q.reps&&q.reps.length?'<span class="ks rp"><span class="kv rh"><span>Efforts</span><span>W · bpm</span></span>'+q.reps.map(x=>'<span class="kv"><span>'+Math.floor(x[0]/60)+':'+String(Math.round(x[0]%60)).padStart(2,'0')+'</span><b>'+Math.round(x[1])+(x[2]?' · '+Math.round(x[2]):'')+'</b></span>').join('')+'</span>':'');};
  const card=(r,open)=>{
   const k=kind(r),past=r.status!=='upcoming',ah=num(r.actual_h)||0,ph=num(r.planned_h_max)||0;
   const cls=past?(r.status==='on plan'?(k==='rest'?'rest':'ok'):r.status==='rest ridden'||r.status==='skipped'?'bad':'warn'):k;
@@ -1561,6 +1571,8 @@ window.PlanBoard=(function(){
    f+='<span class="p'+(past&&ah>0?'':' f')+'">'+(ph?'P: '+hms(ph):'')+'</span>'+(pt?'<span class="p">P: '+Math.round(pt)+' TSS</span>':'')+(cap?'<span class="p">P: NP ≤'+cap+' W</span>':'');}
   const c0=+(String(r.plan).match(/NP ≤(\d+)/)||[])[1],ov=past&&ah>0&&c0&&num(r.np)!=null?num(r.np)-c0:0,fl=[r.flags,ov>5?'NP '+ov+' W over the cap':''].filter(Boolean).join(', ');
   const t=r.short||String(r.plan).split(' (')[0].split('. ')[0];
+  const rs=past&&ah>0?ride(r):'';
+  if(rs)return '<div class="bd-k c-'+cls+'"><span class="st">'+IC[k==='test'?'test':'bike']+'</span><span class="in"><span class="ti">'+esc(k==='rest'?'Ride on a rest day':t)+'</span>'+du+rs+(fl?'<span class="fl">'+esc(fl)+'</span>':'')+'</span>'+shape(r)+'</div>';
   return '<button type="button" class="bd-k c-'+cls+'" data-k="'+r.date+'" aria-expanded="'+!!open+'"><span class="st">'+IC[k==='rest'?'rest':k==='test'?'test':'bike']+'</span><span class="in"><span class="ti">'+esc(k==='rest'&&/^off$/i.test(t)?'Day off':t)+'</span>'+du
    +'<span class="de">'+esc(r.plan)+'</span>'+f+(fl?'<span class="fl">'+esc(fl)+'</span>':'')+'</span>'+(k==='rest'&&!ah?'':shape(r))+'</button>';};
  function mount(el,rows,opt){
@@ -1581,7 +1593,7 @@ window.PlanBoard=(function(){
     h+='<div class="bd-sum">'+(at||ah?'<span>Ridden <b>'+ah.toFixed(1)+' h · '+Math.round(at)+' TSS</b></span>':'')+'<span>Planned up to <b>'+ph.toFixed(1)+' h · '+Math.round(pt)+' TSS</b></span>'+(note?'<span>'+esc(note)+'</span>':'')+'</div>'
     +'<div class="bd-sc" tabindex="0" role="region" aria-label="Training week, scrolls sideways"><div class="bd">'+days.map((d,i)=>{const r=by[d],w=r&&num(r.whoop);
       return '<div class="bd-c'+(d===today?' now':'')+'" data-day="'+d+'"><div class="bd-h">'+DN[i]+'<div class="r"><span class="d">'+D(d).getUTCDate()+'</span>'+(w!=null?'<span class="w" title="WHOOP recovery that morning"><i style="background:'+(w>=66?'#2f9a63':w>=50?'#d99a14':'#d23f34')+'"></i>WHOOP '+w+'%</span>':'')+'</div></div><div class="bd-b">'+(r?card(r,S.open[d]):'')+'</div></div>';}).join('')+'</div></div>'
-    +'<div class="bd-lg"><span><i style="background:var(--b-ok)"></i>Done, within the planned time</span><span><i style="background:var(--b-warn)"></i>Off plan</span><span><i style="background:var(--b-bad)"></i>Missed, or rest day ridden</span><span><i style="background:var(--b-easy)"></i>Coming: endurance</span><span><i style="background:var(--b-hard)"></i>Coming: quality</span><span><i style="background:var(--b-test)"></i>Coming: FTP test</span><span class="fn">P: planned (most hours, TSS estimated at the NP cap). ✓ near planned time, ▲ longer, ▼ shorter. Tap a card for the full session.</span></div>';}
+    +'<div class="bd-lg"><span><i style="background:var(--b-ok)"></i>Done, within the planned time</span><span><i style="background:var(--b-warn)"></i>Off plan</span><span><i style="background:var(--b-bad)"></i>Missed, or rest day ridden</span><span><i style="background:var(--b-easy)"></i>Coming: endurance</span><span><i style="background:var(--b-hard)"></i>Coming: quality</span><span><i style="background:var(--b-test)"></i>Coming: FTP test</span><span class="fn">✓ near planned time, ▲ longer, ▼ shorter. P: planned (most hours, TSS estimated at the NP cap). Tap a coming session to read all of it.</span></div>';}
    let host=el.querySelector(':scope>.bd-w');if(!host){host=document.createElement('div');host.className='bd-w';el.prepend(host);}
    host.innerHTML=h;el.classList.add('bdw');if(opt.month)opt.month.hidden=S.view!=='m';
    host.querySelectorAll('[data-n]').forEach(x=>x.onclick=()=>{S.mon=+x.dataset.n?add(S.mon,+x.dataset.n):home;draw(true);});
@@ -1591,7 +1603,7 @@ window.PlanBoard=(function(){
   };
   draw();
  }
- return {mount};
+ return {mount,ride};
 })();
 </script>
 
@@ -1801,7 +1813,7 @@ window.__afterDraw(()=>{
    h+='<button type="button" class="m-c k-'+k+(s===sel?' sel':'')+'" data-d="'+s+'"><span class="n">'+d+'</span><span class="t">'+esc(r.short||String(r.plan).split('. ')[0])+'</span></button>';}
   h+='</div>';
   const r=sel&&by[sel];
-  if(r){const d=new Date(sel+'T00:00:00Z');h+='<div class="m-det"><b>'+DN[(d.getUTCDay()+6)%7]+' '+d.getUTCDate()+' '+MN[d.getUTCMonth()]+'</b><br>'+esc(r.plan)+(r.status!=='upcoming'&&r.actual?'<br><b>Ridden:</b> '+esc(r.actual)+(r.tss?' · '+r.tss+' TSS':'')+(r.flags?' · '+esc(r.flags):''):'')+'</div>';}
+  if(r){const d=new Date(sel+'T00:00:00Z');h+='<div class="m-det"><b>'+DN[(d.getUTCDay()+6)%7]+' '+d.getUTCDate()+' '+MN[d.getUTCMonth()]+'</b><br>'+(r.status!=='upcoming'&&+r.actual_h>0&&window.PlanBoard&&PlanBoard.ride(r)?'<div class="pbk">'+esc(r.short||'')+'<br>'+esc(r.actual)+PlanBoard.ride(r)+'</div>'+esc(r.flags||''):esc(r.plan)+(r.status!=='upcoming'&&r.actual?'<br><b>Ridden:</b> '+esc(r.actual)+(r.tss?' · '+r.tss+' TSS':'')+(r.flags?' · '+esc(r.flags):''):''))+'</div>';}
   h+='<div class="m-wk">Planned riding still to come this month: up to '+planned.toFixed(1)+' h (the maximum in each plan row). Wednesdays are off through 10 Jan.</div>';
   h+='<div class="m-leg"><span><i style="border-color:var(--cds-chart-status-critical)"></i>sweet spot / threshold / VO2max</span><span><i style="border-color:var(--color-warn)"></i>FTP test</span><span><i style="border-color:var(--cds-chart-reference)"></i>Z2 or easy</span><span><i style="border-color:var(--color-border-line)"></i>rest or off</span></div>';
   box.innerHTML='<div class="t-h"><b>Month plan</b><span>tap a day for the session</span></div>'+h;
