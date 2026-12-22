@@ -723,6 +723,19 @@ for r in week:
               ['Best VAM', (lambda v: f'{max(v):,} m/h' if v else None)([c['vam'] for c in data['climbs'] if c['date'] == r['date'] and c.get('vam')])]]
         r['ride_sum'] = json.dumps(dict(m=[x for x in m_ if x[1]], reps=reps), separators=(',', ':'))
 
+_act = {a['id']: a for a in ACTS}
+for r in week:
+    L = []
+    for k, m in sorted(_met_all.items(), key=lambda kv: int(kv[0])):
+        if m['date'] != r['date'] or not (r.get('actual_h') or 0): continue
+        a = _act.get(int(k), {})
+        L.append(dict(n=m.get('name', ''), s=m['moving_s'], np=m['np'], aw=m['avg_w'], hr=m.get('avg_hr'), mx=a.get('max_hr'), tss=round(m['tss']), vi=m.get('VI'), kj=m.get('kj'), cb=m.get('carbs_g'),
+                      km=a.get('km'), up=None if m.get('indoor') else a.get('elev_m'), dc=m.get('decoupling'), f=m.get('ftp', FTP), z=m.get('zones'), p=m.get('prof'),
+                      m={d: m['mmp'][d] for d in ('5', '60', '300', '600', '1200', '3600') if d in m['mmp']}, **{'if': m['IF']}))
+    r['detail'] = json.dumps(L, separators=(',', ':'), ensure_ascii=False)
+    f_ = fdm.get(r['date'])
+    r.update(ctl=f_['ctl'] if f_ else None, atl=f_['atl'] if f_ else None, tsb=f_['tsb'] if f_ else None)
+
 def board_panel():
     rows = json.dumps(week, ensure_ascii=False).replace('</', '<\\/')
     return ('<div class="today go" id="go-box"></div><div class="today" id="board"><div id="board-month" hidden>' + week_panel() + '</div></div>'
@@ -918,7 +931,7 @@ if pro_today:
 html = html.replace('__PRO__', pro_sec + zones_section() + weekzones_section() + intervals_section())
 html = html.replace('<section id="ytd"', form_section() + '<section id="ytd"', 1)
 html = html.replace('__TODAY__', hero_panel() + '<div class="top">' + _tp + board_panel() + '</div>')
-html = html.rstrip() + '\n' + (ROOT / 'extras.html').read_text(encoding='utf-8') + (ROOT / 'skin.html').read_text(encoding='utf-8') if '</body>' not in html else html.replace('</body>', (ROOT / 'extras.html').read_text(encoding='utf-8') + (ROOT / 'skin.html').read_text(encoding='utf-8') + '</body>', 1)
+html = html.rstrip() + '\n' + (ROOT / 'extras.html').read_text(encoding='utf-8') + (ROOT / 'skin.html').read_text(encoding='utf-8') + (ROOT / 'app.html').read_text(encoding='utf-8') if '</body>' not in html else html.replace('</body>', (ROOT / 'extras.html').read_text(encoding='utf-8') + (ROOT / 'skin.html').read_text(encoding='utf-8') + (ROOT / 'app.html').read_text(encoding='utf-8') + '</body>', 1)
 html = html.replace('__ASOF_LONG__', asof_l).replace('__ASOF__', asof_s)
 html = html.replace('__DATA__', json.dumps(data, ensure_ascii=False).replace('</', '<\\/'))
 (ROOT / 'index.html').write_text(html, encoding='utf-8')

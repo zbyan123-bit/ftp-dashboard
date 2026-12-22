@@ -1,0 +1,106 @@
+<style id="app">
+.ab{--a-ink:#1b222c;position:sticky;top:0;z-index:60;box-shadow:0 0 0 100vmax var(--a-ink);clip-path:inset(0 -100vmax);background:var(--a-ink);color:#fff;font-family:var(--font-anthropic-sans,inherit)}
+.ab .in{width:min(1180px,calc(100% - 24px));margin:0 auto;display:flex;align-items:stretch;gap:22px;min-height:50px}
+.ab .nm{display:flex;align-items:center;font-weight:700;font-size:15px;white-space:nowrap}
+.ab .ts{display:flex;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}.ab .ts::-webkit-scrollbar{display:none}
+.ab button{flex:0 0 auto;font:inherit;font-size:14px;font-weight:600;color:#c3cad4;background:transparent;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;padding:0 13px;cursor:pointer}
+.ab button:hover{color:#fff}.ab button[aria-selected=true]{color:#fff;border-bottom-color:#ef6420}
+.ab button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media (max-width:640px){.ab .in{width:100%;gap:0}.ab .nm{display:none}.ab button{min-height:48px;padding:0 14px}}
+.off{position:absolute!important;top:0!important;left:0!important;right:0!important;height:0!important;min-height:0!important;overflow:hidden!important;visibility:hidden!important;pointer-events:none!important;padding-top:0!important;padding-bottom:0!important;border:0!important;margin-top:0!important;margin-bottom:0!important}
+#dash-root{position:relative}
+.fd .jump{position:static!important;box-shadow:none!important;background:transparent!important;flex-wrap:wrap!important;padding:0!important;margin:0!important}
+.fd .jump a.no,.fd .grp{display:none!important}
+.pg{font-family:var(--font-anthropic-sans,inherit)!important;font-size:22px!important;font-weight:700!important;line-height:1.25;margin:0;color:var(--k-ink)}
+body.tab-in .hero{display:none}body.tab-in .fd{padding-top:18px!important}
+.hero .brand{display:none}.hero-top{justify-content:flex-end!important}
+@media (max-width:640px){.fd .jump{display:none!important}.pg{font-size:20px}}
+/* weekly summary column */
+.bd.sum{grid-template-columns:repeat(7,minmax(126px,1fr)) minmax(150px,1.1fr)}
+@media (max-width:640px){.bd.sum{grid-template-columns:repeat(7,164px) 190px}}
+.bd-s{border-left:1px solid var(--b-line);background:color-mix(in srgb,var(--b-ink) 4%,var(--b-pan))}
+.bd-s .bx{padding:10px;font-size:12.5px;line-height:1.5;font-variant-numeric:tabular-nums}
+.bd-s .r2{display:flex;justify-content:space-between;gap:6px}.bd-s .r2 b{font-size:14px}
+.bd-s .r3{margin-top:11px}.bd-s .r3 .lb{color:var(--b-mut)}.bd-s .r3 b{font-size:14px}
+.bd-s .pb{height:6px;border-radius:3px;background:color-mix(in srgb,var(--b-ink) 14%,var(--b-pan));margin-top:4px;overflow:hidden}.bd-s .pb i{display:block;height:100%;background:var(--b-ok)}
+.bd-k[data-ride]{cursor:pointer}.bd-k[data-ride]:hover{box-shadow:0 2px 8px rgba(0,0,0,.3)}
+/* ride detail */
+dialog.rd{--b-ink:var(--k-ink);border:0;padding:0;border-radius:8px;width:min(860px,calc(100vw - 24px));max-height:min(88vh,900px);background:var(--k-pan);color:var(--k-ink);box-shadow:0 20px 60px rgba(0,0,0,.4);font-family:var(--font-anthropic-sans,inherit);overflow:auto}
+dialog.rd::backdrop{background:rgba(10,14,20,.55)}
+.rd .hd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;background:#1b222c;color:#fff;padding:11px 14px}
+.rd .hd div{flex:1;min-width:0}.rd .hd b{display:block;font-size:16px;line-height:1.3}.rd .hd span{font-size:12.5px;color:#c3cad4}
+.rd .hd button{font:inherit;font-size:20px;line-height:1;width:40px;height:40px;border:0;border-radius:6px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer}
+.rd .bdy{padding:14px;display:grid;gap:16px}
+.rd h4{margin:0 0 8px;font-size:14px;font-weight:700}
+.rd .st{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));border:1px solid var(--k-line);border-radius:4px;overflow:hidden}
+.rd .st div{padding:8px 10px;box-shadow:1px 1px 0 var(--k-line)}.rd .st span{display:block;font-size:12px;color:var(--k-mut)}.rd .st b{font-size:17px;font-variant-numeric:tabular-nums}
+.rd .pw{display:block;width:100%;height:170px}.rd .ax{display:flex;justify-content:space-between;font-size:12px;color:var(--k-mut);margin-top:4px}
+.rd .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.rd .z{display:grid;grid-template-columns:78px 1fr 96px;align-items:center;gap:8px;font-size:12.5px;line-height:1.9;font-variant-numeric:tabular-nums}.rd .z i{display:block;height:11px;border-radius:2px;min-width:2px}.rd .z span:last-child{text-align:right;white-space:nowrap}
+.rd table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.rd th{background:var(--k-bar);text-align:left;font-size:12px;padding:6px 9px}.rd td{padding:6px 9px;border-bottom:1px solid var(--k-line)}.rd .n{text-align:right}
+.rd .pl{font-size:13px;line-height:1.5;margin:0}
+</style>
+<script>
+(function(){
+ const TABS=[['Home',['today-box','go-box','week-box','month-box','board','takeaways-sec','_today','_head']],['Fitness',['form','load','fitnote','stress','ytd','trends']],['Workouts',['quality','weekplan','sweetspot','intervals','indoor']],
+  ['Power',['pro','power','pdcurve','zones','zonetime','weekzones','intensity','efficiency','durability']],['Climbing',['climbs']],['Recovery',['recovery','hrzones']],['Goal',['kpi-top','goal','coach','data']]];
+ let cur='Home',bar=null;const seen={};
+ const $=i=>document.getElementById(i);
+ const els=t=>t[1].map(i=>i==='_today'?document.querySelector('.top>.today:not([id])'):i==='_head'?document.querySelector('.fd .head'):$(i)).filter(Boolean);
+ const has=id=>(TABS.find(t=>t[1].includes(id))||[])[0];
+ function show(name,keep){
+  cur=name;TABS.forEach(t=>els(t).forEach(e=>e.classList.toggle('off',t[0]!==name)));
+  document.body.classList.toggle('tab-in',name!=='Home');const top=document.querySelector('.top');if(top)top.classList.toggle('off',name!=='Home');
+  bar.querySelectorAll('button').forEach(b=>{const on=b.textContent===name;b.setAttribute('aria-selected',on);if(on)b.scrollIntoView({block:'nearest',inline:'center'});});
+  const pg=$('pg');pg.textContent=name;pg.classList.toggle('off',name==='Home');
+  const nav=document.querySelector('.fd .jump');if(nav){let n=0;nav.querySelectorAll('a').forEach(a=>{const h=(a.getAttribute('href')||'').slice(1),y=has(h)===name;a.classList.toggle('no',!y);n+=y;});nav.classList.toggle('off',name==='Home'||n<2);}
+  if(!keep)window.scrollTo(0,0);
+  if(matchMedia('(max-width:640px)').matches&&name!=='Home'&&!seen[name]){const S=[...document.querySelectorAll('.fd section.mc')].filter(x=>!x.classList.contains('off')&&x.getClientRects().length);if(S.length){seen[name]=1;if(S.every(x=>x.classList.contains('closed'))){const h=S[0].querySelector('.sec-head');h&&h.click();}}}
+  try{sessionStorage.setItem('ftp-tab',name);}catch(e){}
+ }
+ function init(){
+  const fd=document.querySelector('.fd');if(!fd||bar)return;
+  bar=document.createElement('nav');bar.className='ab';bar.setAttribute('aria-label','Pages');
+  bar.innerHTML='<div class="in"><div class="nm">FTP Dashboard</div><div class="ts" role="tablist">'+TABS.map(t=>'<button type="button" role="tab">'+t[0]+'</button>').join('')+'</div></div>';
+  const hero=document.querySelector('.hero');(hero||fd).before(bar);
+  const h=document.createElement('h1');h.id='pg';h.className='pg off';fd.prepend(h);
+  const nav=fd.querySelector('.jump');if(nav)h.after(nav);
+  bar.querySelectorAll('button').forEach(b=>b.onclick=()=>show(b.textContent));
+  document.addEventListener('click',e=>{const f=e.target.closest('#t-form'),a=e.target.closest('a[href^="#"]');const id=f?($('form')?'form':'fitnote'):a?a.getAttribute('href').slice(1):null,t=id&&has(id);if(t&&t!==cur)show(t,true);},true);
+  let s='Home';try{s=sessionStorage.getItem('ftp-tab')||'Home';}catch(e){}
+  show(TABS.some(t=>t[0]===s)?s:'Home');
+ }
+ init();
+ /* phones build their own section menu shortly after load: keep the tabs in charge */
+ window.addEventListener('load',()=>[500,1200].forEach(t=>setTimeout(()=>show(cur,true),t)));
+ window.AppTabs={show,has};
+
+ /* ---- ride detail ---- */
+ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const hm=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h?h+':'+String(m).padStart(2,'0')+' h':m+':'+String(s%60).padStart(2,'0');};
+ const ZC=['#8fa3b5','#2f9a63','#d99a14','#e07b1a','#d23f34','#a3304f','#6b2a6b'],ZN=['Z1 Easy','Z2 Endur.','Z3 Tempo','Z4 Thresh.','Z5 VO2max','Z6 Anaer.','Z7 Sprint'],ZE=[.55,.75,.9,1.05,1.2,1.5,99];
+ const J=v=>{if(typeof v!=='string')return v;try{return JSON.parse(v);}catch(e){return null;}};
+ let dlg=null;
+ function ride(r){
+  const L=J(r.detail)||[];if(!L.length)return;
+  if(!dlg){dlg=document.createElement('dialog');dlg.className='rd';document.body.appendChild(dlg);dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-x]'))dlg.close();});}
+  const d=new Date(r.date+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  const one=x=>{const st=[['Time',hm(x.s)],['NP',x.np+' W'],['Avg power',Math.round(x.aw)+' W'],['Avg HR',x.hr?Math.round(x.hr)+' bpm':null],['Max HR',x.mx?Math.round(x.mx)+' bpm':null],['TSS',x.tss],['Intensity',Math.round(x.if*100)+'%'],['Variability',x.vi!=null?(+x.vi).toFixed(2):null],['Work',x.kj?(+x.kj).toLocaleString('en')+' kJ':null],['Carbs burned',x.cb?'~'+x.cb+' g':null],['Distance',x.km?Math.round(x.km)+' km':null],['Climbed',x.up?x.up.toLocaleString('en')+' m':null],['HR drift',x.dc!=null?x.dc+'%':null]].filter(y=>y[1]!=null);
+   const P=x.p||[],f=x.f,mx=Math.max(f*1.3,...P)*1.04,w=100/(P.length||1);
+   const g=P.length?'<div><h4>Power</h4><svg class="pw" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Power through the ride, coloured by zone">'+P.map((v,i)=>{const k=ZE.findIndex(e=>v/f<e);return '<rect x="'+(i*w).toFixed(2)+'" y="'+(100-v/mx*100).toFixed(1)+'" width="'+(w*.96).toFixed(2)+'" height="'+(v/mx*100).toFixed(1)+'" fill="'+ZC[k]+'"/>';}).join('')
+     +'<line x1="0" x2="100" y1="'+(100-f/mx*100)+'" y2="'+(100-f/mx*100)+'" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/></svg><div class="ax"><span>0:00</span><span>Dashed line: FTP '+f+' W</span><span>'+hm(x.s)+'</span></div></div>':'';
+   const Z=x.z||[],T=Z.reduce((a,b)=>a+b,0)||1,M=Math.max(...Z,1);
+   const z=Z.length?'<div><h4>Time in power zones</h4>'+Z.map((s,i)=>'<div class="z"><span>'+ZN[i]+'</span><span><i style="width:'+(s/M*100).toFixed(1)+'%;background:'+ZC[i]+'"></i></span><span>'+Math.round(s/60)+' min · '+Math.round(s/T*100)+'%</span></div>').join('')+'</div>':'';
+   const B=[['5 s','5'],['1 min','60'],['5 min','300'],['10 min','600'],['20 min','1200'],['60 min','3600']].filter(b=>x.m&&x.m[b[1]]);
+   const b=B.length?'<div><h4>Best power in this ride</h4><table><thead><tr><th>Duration</th><th class="n">Watts</th><th class="n">% of FTP</th></tr></thead><tbody>'+B.map(q=>'<tr><td>'+q[0]+'</td><td class="n"><b>'+Math.round(x.m[q[1]])+'</b></td><td class="n">'+Math.round(x.m[q[1]]/f*100)+'%</td></tr>').join('')+'</tbody></table></div>':'';
+   return (L.length>1?'<h4 style="font-size:15px;margin:0">'+esc(x.n)+'</h4>':'')+'<div class="st">'+st.map(y=>'<div><span>'+y[0]+'</span><b>'+esc(y[1])+'</b></div>').join('')+'</div>'+g+'<div class="two">'+z+b+'</div>';};
+  const q=J(r.ride_sum),ef=q&&q.reps&&q.reps.length?'<div><h4>Hard efforts</h4><table><thead><tr><th>#</th><th class="n">Time</th><th class="n">Watts</th><th class="n">% of FTP</th><th class="n">Avg HR</th></tr></thead><tbody>'+q.reps.map((e,i)=>'<tr><td>'+(i+1)+'</td><td class="n">'+Math.floor(e[0]/60)+':'+String(Math.round(e[0]%60)).padStart(2,'0')+'</td><td class="n"><b>'+Math.round(e[1])+'</b></td><td class="n">'+Math.round(e[1]/L[0].f*100)+'%</td><td class="n">'+(e[2]?Math.round(e[2]):'–')+'</td></tr>').join('')+'</tbody></table></div>':'';
+  dlg.innerHTML='<div class="hd"><div><b>'+esc(r.short||L[0].n)+'</b><span>'+d+(r.whoop!=null?' · WHOOP '+r.whoop+'% that morning':'')+'</span></div><button type="button" data-x aria-label="Close">×</button></div><div class="bdy">'+L.map(one).join('')+ef+(r.flags?'<p class="pl"><b>Watch:</b> '+esc(r.flags)+'</p>':'')+'</div>';
+  dlg.showModal();dlg.scrollTop=0;
+ }
+ const rows=()=>{const x=window.dash&&dash.data('week');return x&&x.status==='ok'&&Array.isArray(x.data)?x.data:[];};
+ const open=t=>{const c=t.closest('[data-ride]');if(!c)return false;const r=rows().find(x=>x.date===c.dataset.ride);if(r)ride(r);return !!r;};
+ document.addEventListener('click',e=>open(e.target));
+ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-ride]')){e.preventDefault();open(e.target);}});
+})();
+</script>
