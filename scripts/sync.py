@@ -267,7 +267,7 @@ def strava_metrics(tok, changed, limit=30):
         changed.append(f'{done} ride metric(s)')
     print(f'Metrics: {done} ride(s) analysed, {max(0, len(todo) - limit)} left for the next run')
 
-# ---------- all activities, year totals and WHOOP heart-rate zones (monthly and weekly sections) ----------
+# ---------- all activities and year totals (monthly section) ----------
 def extras_sync(tok, changed):
     at = strava_token(tok)
     if at:
@@ -299,25 +299,6 @@ def extras_sync(tok, changed):
                                       elev=round(x.get('elevation_gain', 0)), hours=round(x.get('moving_time', 0) / 3600, 1))
                 (DATA / 'ytd.json').write_text(json.dumps(dict(year=int(rows[-1]['date'][:4]), date=rows[-1]['date'], ytd=pick(y), last4=pick(r4))))
         print(f'Extras: {len(rows)} activities stored')
-    wt = whoop_token(tok)
-    if wt:
-        H = {'Authorization': f'Bearer {wt}'}
-        path = DATA / 'whoop_workouts.json'
-        store = {w['id']: w for w in json.loads(path.read_text())} if path.exists() else {}
-        n0 = len(store)
-        start = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=70 if not store else 9)).strftime('%Y-%m-%dT00:00:00.000Z')
-        for w in whoop_list('activity/workout', H, start):
-            z = (w.get('score') or {}).get('zone_durations') or (w.get('score') or {}).get('zone_duration') or {}
-            if w.get('score_state') != 'SCORED' or not z:
-                continue
-            d = (dt.datetime.fromisoformat(w['start'].replace('Z', '+00:00')) + dt.timedelta(hours=8)).date().isoformat()
-            m = lambda k: round((z.get(f'zone_{k}_milli') or 0) / 60000, 1)
-            store[w['id']] = dict(id=w['id'], date=d, sport=w.get('sport_name') or w.get('sport_id'),
-                                  z=[m(k) for k in ('zero', 'one', 'two', 'three', 'four', 'five')])
-        if len(store) != n0:
-            path.write_text(json.dumps(sorted(store.values(), key=lambda w: w['date']), indent=0))
-            changed.append(f'{len(store) - n0} WHOOP workout(s)')
-        print(f'WHOOP workouts: {len(store)} stored')
 
 
 def main():
