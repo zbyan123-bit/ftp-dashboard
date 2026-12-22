@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workout_file>
+  <author>FTP Dashboard</author>
+  <name>VO2max 5x5 at 305 W + easy Z2</name>
+  <description>Built for FTP 275 W. Set FTP to 275 in MyWhoosh.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.4000" PowerHigh="0.6364"><textevent timeoffset="5" message="Warm-up. Build slowly."/></Warmup>
+    <SteadyState Duration="180" Power="0.6909"></SteadyState>
+    <SteadyState Duration="60" Power="0.5091"></SteadyState>
+    <SteadyState Duration="60" Power="1.0000"></SteadyState>
+    <SteadyState Duration="120" Power="0.5091"></SteadyState>
+    <SteadyState Duration="60" Power="1.0545"></SteadyState>
+    <SteadyState Duration="120" Power="0.5091"></SteadyState>
+    <SteadyState Duration="300" Power="1.1091"><textevent timeoffset="5" message="Rep 1 of 5: 305 W. Smooth, 90+ rpm."/></SteadyState>
+    <SteadyState Duration="300" Power="0.4727"></SteadyState>
+    <SteadyState Duration="300" Power="1.1091"><textevent timeoffset="5" message="Rep 2 of 5: 305 W. Smooth, 90+ rpm."/></SteadyState>
+    <SteadyState Duration="300" Power="0.4727"></SteadyState>
+    <SteadyState Duration="300" Power="1.1091"><textevent timeoffset="5" message="Rep 3 of 5: 305 W. Smooth, 90+ rpm."/></SteadyState>
+    <SteadyState Duration="300" Power="0.4727"></SteadyState>
+    <SteadyState Duration="300" Power="1.1091"><textevent timeoffset="5" message="Rep 4 of 5: 305 W. Smooth, 90+ rpm."/></SteadyState>
+    <SteadyState Duration="300" Power="0.4727"></SteadyState>
+    <SteadyState Duration="300" Power="1.1091"><textevent timeoffset="5" message="Rep 5 of 5: 305 W. Smooth, 90+ rpm."/></SteadyState>
+    <SteadyState Duration="600" Power="0.4727"><textevent timeoffset="5" message="Hard part done. 10 min very easy."/></SteadyState>
+    <SteadyState Duration="600" Power="0.5455"></SteadyState>
+    <SteadyState Duration="300" Power="0.5091"></SteadyState>
+    <SteadyState Duration="600" Power="0.5455"></SteadyState>
+    <SteadyState Duration="300" Power="0.5091"></SteadyState>
+    <SteadyState Duration="600" Power="0.5455"></SteadyState>
+    <SteadyState Duration="300" Power="0.5091"></SteadyState>
+    <SteadyState Duration="600" Power="0.5455"></SteadyState>
+    <SteadyState Duration="300" Power="0.5091"></SteadyState>
+    <SteadyState Duration="600" Power="0.5455"></SteadyState>
+    <SteadyState Duration="300" Power="0.5091"></SteadyState>
+    <SteadyState Duration="300" Power="0.5455"></SteadyState>
+    <Cooldown Duration="600" PowerLow="0.5091" PowerHigh="0.4000"><textevent timeoffset="5" message="Cool down. Well done."/></Cooldown>
+  </workout>
+</workout_file>
