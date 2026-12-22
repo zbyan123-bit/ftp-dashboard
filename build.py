@@ -746,6 +746,9 @@ def intervals_section():
     for rid, v in sorted(_rm.items(), key=lambda kv: kv[1].get('date', ''), reverse=True):
         iv = v.get('intervals')
         if not iv: continue
+        laps = [x for x in data['sweet_spot'] if x['date'] == v.get('date') and x['date'] >= '2026-12-21']  # blocks marked with the Garmin lap button
+        if laps:
+            iv = [dict(t='A', start=0, dur=round(x['minutes'] * 60), w=round(x['avg_w']), pct=round(x['avg_w'] / FTP * 100), hr=round(x['avg_hr'])) for x in laps] + [x for x in iv if x['t'] == 'B']
         A = [x for x in iv if x['t'] == 'A']; B = [x for x in iv if x['t'] == 'B']
         parts = []
         if A:
@@ -770,8 +773,8 @@ def intervals_section():
         body = '<p class="zsum">No intervals found yet. The sync is re-analysing past rides and they will appear after the next one or two runs (every 30 minutes).</p>'
     return ('<section id="intervals" aria-labelledby="iv-h"><div class="sec-head"><span class="eyebrow">Interval detection</span>'
             '<h2 id="iv-h">Hard efforts found inside your recent rides</h2></div>'
-            f'<div class="card"><h3>Auto-detected intervals, latest rides</h3>{body}'
-            '<p class="zsum fine">Detected from 1-second power, not marked by you. Orange = sustained effort: 30-s power at 82% of FTP or more for 4 min or longer (sweet spot and above). '
+            f'<div class="card"><h3>Efforts in your latest rides</h3>{body}'
+            '<p class="zsum fine">Sweet spot blocks you mark with the Garmin lap button are used as they are (from 21 Dec). The rest is detected from 1-second power. Orange = sustained effort: 30-s power at 82% of FTP or more for 4 min or longer (sweet spot and above). '
             'Blue = short hard effort: 106% of FTP or more for 1 min or longer. Short coasts under 20 s do not split an interval. Times are moving time. '
             'Rides with no such effort (steady Z2) are not listed.</p></div></section>')
 
@@ -782,6 +785,7 @@ if pro_today:
 html = html.replace('__PRO__', pro_sec + zones_section() + weekzones_section() + intervals_section())
 html = html.replace('<section id="ytd"', form_section() + '<section id="ytd"', 1)
 html = html.replace('__TODAY__', hero_panel() + '<div class="top">' + _tp + board_panel() + '</div>')
+html = html.rstrip() + '\n' + (ROOT / 'skin.html').read_text(encoding='utf-8') if '</body>' not in html else html.replace('</body>', (ROOT / 'skin.html').read_text(encoding='utf-8') + '</body>', 1)
 html = html.replace('__ASOF_LONG__', asof_l).replace('__ASOF__', asof_s)
 (ROOT / 'index.html').write_text(html, encoding='utf-8')
 last = fd[-1]

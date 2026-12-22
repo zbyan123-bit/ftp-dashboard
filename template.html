@@ -148,14 +148,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
 @media (prefers-color-scheme: dark){.fd .more{color:#6aa8ff}}
 </style>
 <script>
-window.addEventListener('load',()=>setTimeout(()=>{
- document.querySelectorAll('.fd .card').forEach(c=>{const ps=c.querySelectorAll(':scope>p.note');const h=c.querySelector(':scope>h3');if(!ps.length||!h)return;
-   const b=document.createElement('button');b.className='ib';b.type='button';b.textContent='i';b.title='About this chart';b.onclick=e=>{e.stopPropagation();c.classList.toggle('info');};h.appendChild(b);});
- const clampIt=(el)=>{if(!el||el.dataset.cl)return;el.dataset.cl=1;if(el.textContent.trim().length<140)return;el.classList.add('clamp');
-   const m=document.createElement('button');m.className='more';m.type='button';m.textContent='More';m.onclick=e=>{e.stopPropagation();const o=el.classList.toggle('clamp');m.textContent=o?'More':'Less';};el.after(m);};
- document.querySelectorAll('.fd .verdict').forEach(clampIt);
- document.querySelectorAll('.fd .takeaways li p').forEach(clampIt);
-},450));
+
 </script>
 <style>
 .psvg{display:block;max-width:100%;height:auto;font-family:var(--font-anthropic-sans)}
@@ -566,7 +559,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
   </section>
 
   <section id="fitnote" aria-labelledby="fn-h">
-    <div class="sec-head"><span class="eyebrow">Fitness, fatigue and form · with events</span><h2 id="fn-h">Build weeks of 530–610 TSS kept form between −15 and +6; it is +4 after a rest day</h2></div>
+    <div class="sec-head"><span class="eyebrow">Fitness, fatigue and form · with events</span><h2 id="fn-h">How each event moved your fitness, fatigue and form</h2></div>
     <div class="tiles">
       <div class="tile"><span class="lab">Fitness (CTL), all rides, __ASOF__</span><span class="val"><span class="num dash-skeleton" data-source="fit_stats" data-field="value" data-where="metric=ctl">—</span></span></div>
       <div class="tile"><span class="lab">Fatigue (ATL), all rides, __ASOF__</span><span class="val"><span class="num dash-skeleton" data-source="fit_stats" data-field="value" data-where="metric=atl">—</span></span></div>
@@ -592,7 +585,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
   </section>
 
 <section id="stress" aria-labelledby="st-h">
-    <div class="sec-head"><span class="eyebrow">Ramp rate and training stress · all rides</span><h2 id="st-h">Load has held at 400–610 TSS a week since the 9 Nov spike, with small ramps</h2></div>
+    <div class="sec-head"><span class="eyebrow">Ramp rate and training stress · all rides</span><h2 id="st-h">Weekly load and how fast fitness is rising</h2></div>
     <div class="tiles">
       <div class="tile"><span class="lab">Last full week load (<span data-source="elite_kpis" data-field="value" data-where="metric=ramp_last_lab">—</span>)</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=tss_last">—</span><span class="unit">TSS</span></span></div>
       <div class="tile"><span class="lab">Fitness ramp that week</span><span class="val"><span class="num dash-skeleton" data-source="elite_kpis" data-field="value" data-where="metric=ramp_last">—</span><span class="unit">CTL points</span></span></div>
@@ -651,13 +644,13 @@ window.addEventListener('load',()=>setTimeout(()=>{
   </section>
 
   <section id="weekplan" aria-labelledby="wp-h">
-    <div class="sec-head"><span class="eyebrow">Plan against actual · 19 Oct to 22 Nov</span><h2 id="wp-h">Rest days mostly kept, but easy days keep getting longer and harder</h2></div>
+    <div class="sec-head"><span class="eyebrow">Plan against actual · since 19 Oct</span><h2 id="wp-h">Rest days mostly kept, but easy days keep getting longer and harder</h2></div>
     <div class="tiles">
       <div class="tile good"><span class="lab">Rest days kept</span><span class="val"><span class="num dash-skeleton" data-source="week_stats" data-field="value" data-where="metric=rest_kept">—</span></span></div>
       <div class="tile warn"><span class="lab">Rides longer than planned</span><span class="val"><span class="num dash-skeleton" data-source="week_stats" data-field="value" data-where="metric=over_len">—</span></span></div>
       <div class="tile warn"><span class="lab">Rides with a 500 W+ kick</span><span class="val"><span class="num dash-skeleton" data-source="week_stats" data-field="value" data-where="metric=kicks">—</span></span></div>
-      <div class="tile"><span class="lab">TSS, week 19 to 25 Oct</span><span class="val"><span class="num dash-skeleton" data-source="week_stats" data-field="value" data-where="metric=tss_w1">—</span></span></div>
-      <div class="tile"><span class="lab">TSS, week 26 Oct to 1 Nov</span><span class="val"><span class="num dash-skeleton" data-source="week_stats" data-field="value" data-where="metric=tss_w2">—</span></span></div>
+      <div class="tile"><span class="lab">TSS last week</span><span class="val"><span class="num dash-skeleton" data-source="week_stats" data-field="value" data-where="metric=tss_w1">—</span></span></div>
+      <div class="tile"><span class="lab">TSS this week so far</span><span class="val"><span class="num dash-skeleton" data-source="week_stats" data-field="value" data-where="metric=tss_w2">—</span></span></div>
     </div>
     <div class="card">
       <h3 id="ch-wk-h">Hours ridden each day against the planned maximum</h3>
@@ -755,17 +748,17 @@ window.addEventListener('load',()=>setTimeout(()=>{
   </section>
 
   <section id="sweetspot" aria-labelledby="ss-h">
-    <div class="sec-head"><span class="eyebrow">Sweet-spot progression · since 22 Oct</span><h2 id="ss-h">Sweet spot moved up to 250–252 W on 10 Dec, and all three blocks landed in the band</h2></div>
+    <div class="sec-head"><span class="eyebrow">Sweet-spot progression · since 22 Oct</span><h2 id="ss-h">Same heart rate, more watts: 252 W for 33 minutes on 21 Dec</h2></div>
     <div class="tiles">
       <div class="tile good"><span class="lab">Efforts in the band at the time</span><span class="val"><span class="num dash-skeleton" data-source="ss_stats" data-field="value" data-where="metric=in_band">—</span></span></div>
       <div class="tile"><span class="lab">22 Oct, average heart rate at 228–233 W</span><span class="val"><span class="num dash-skeleton" data-source="ss_stats" data-field="value" data-where="metric=hr_22">—</span><span class="unit">bpm</span></span></div>
       <div class="tile good"><span class="lab">28 Oct, average heart rate at 224–227 W</span><span class="val"><span class="num dash-skeleton" data-source="ss_stats" data-field="value" data-where="metric=hr_28">—</span><span class="unit">bpm</span></span></div>
-      <div class="tile"><span class="lab">Next target</span><span class="val"><span class="num">3×20</span><span class="unit">min</span></span></div>
+      <div class="tile"><span class="lab">Next target</span><span class="val"><span class="num">2×30</span><span class="unit">min</span></span></div>
     </div>
     <div class="card">
       <h3 id="ch-ss-h">Heart rate against power, each effort</h3>
       <p class="note">One dot per interval, from Strava laps. The shaded band is 224–240 W (sweet spot at the old FTP of 255 W; from 3 Dec it is 242–259 W at FTP 275 W). Lower and further right means more power for less heart rate.</p>
-      <div class="legend"><span><i id="lg-s1"></i>22 Oct</span><span><i id="lg-s2"></i>28 Oct</span><span><i id="lg-s3"></i>30 Oct (unplanned)</span><span><i id="lg-s4"></i>31 Oct (indoor)</span><span><i id="lg-s5"></i>4 Nov</span><span><i id="lg-s6"></i>12 Nov</span><span><i id="lg-s7"></i>24 Nov (indoor, ringed)</span><span><i id="lg-s8"></i>3 Dec (ringed)</span><span><i id="lg-s9"></i>10 Dec (indoor, ringed)</span></div>
+      <div class="legend"><span><i id="lg-s1"></i>22 Oct</span><span><i id="lg-s2"></i>28 Oct</span><span><i id="lg-s3"></i>30 Oct (unplanned)</span><span><i id="lg-s4"></i>31 Oct (indoor)</span><span><i id="lg-s5"></i>4 Nov</span><span><i id="lg-s6"></i>12 Nov</span><span><i id="lg-s7"></i>24 Nov (indoor, ringed)</span><span><i id="lg-s8"></i>3 Dec (ringed)</span><span><i id="lg-s9"></i>10 Dec (indoor, ringed)</span><span><i id="lg-s10"></i>21 Dec (ringed)</span></div>
       <div class="chart" id="ch-ss" data-source="sweet_spot"></div>
     </div>
     <div class="card">
@@ -906,7 +899,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
     <div class="tiles" data-source="retest">
       <div class="tile warn"><span class="lab">Test window opens in</span><span class="val"><span class="num" id="rt-days">—</span><span class="unit" id="rt-days-u">days</span></span></div>
       <div class="tile"><span class="lab">Next planned test</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="display" data-where="metric=window_start">—</span></span></div>
-      <div class="tile"><span class="lab">Bike break starts</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="display" data-where="metric=window_end">—</span></span></div>
+      <div class="tile"><span class="lab">School holiday starts</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="display" data-where="metric=window_end">—</span></span></div>
       <div class="tile"><span class="lab">Working FTP now</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=ftp_now">—</span><span class="unit">W</span></span></div>
       <div class="tile good"><span class="lab">FTP if you keep your pace</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=ftp_on_pace">—</span><span class="unit">W ·</span><span class="unit" data-source="retest" data-field="value" data-where="metric=wkg_on_pace">—</span><span class="unit">W/kg</span></span></div>
       <div class="tile"><span class="lab">20-min power that confirms 275 W</span><span class="val"><span class="num dash-skeleton" data-source="retest" data-field="value" data-where="metric=p20_hold">—</span><span class="unit">W</span></span></div>
@@ -921,7 +914,7 @@ window.addEventListener('load',()=>setTimeout(()=>{
   </section>
 
   <section id="tests" aria-labelledby="ts-h">
-    <div class="sec-head"><span class="eyebrow">Test calendar</span><h2 id="ts-h">Three tests between now and June</h2></div>
+    <div class="sec-head"><span class="eyebrow">Test calendar</span><h2 id="ts-h">Your next FTP tests</h2></div>
     <div class="tiles">
       <div class="tile warn"><span class="lab">Next test</span><span class="val"><span class="num" id="ts-days">—</span><span class="unit" id="ts-days-u">days</span></span></div>
                 </div>
@@ -1355,7 +1348,7 @@ dash.calc('highlights', {
     const start = new Date(Date.UTC(2026, 10, 30)), end = new Date(Date.UTC(2027, 5, 1));
     const now = kv('ftp_est');
     const xs = [new Date(Date.UTC(2026, 2, 1)), end];
-    const fr = F.timeFrame(el, { h: 290, xDomain: xs, yDomain: [200, 310], yTicks: [200, 220, 240, 260, 280, 300], yFmt: d3.format('d'), xTicks: d3.utcMonths(xs[0], new Date(Date.UTC(2027, 5, 2)), 2), xFmt: d3.utcFormat('%b %y'), padR: 96 });
+    const fr = F.timeFrame(el, { h: 290, xDomain: xs, yDomain: [200, 310], yTicks: [200, 220, 240, 260, 280, 300], yFmt: d3.format('d'), xTicks: d3.utcMonths(xs[0], new Date(Date.UTC(2027, 5, 2)), el.clientWidth < 520 ? 5 : 2), xFmt: d3.utcFormat('%b %y'), padR: 96 });
     const band = fr.svg.append('path').attr('fill', F.C[1]).attr('opacity', 0.18)
       .attr('d', `M${fr.x(start)},${fr.y(now)} L${fr.x(end)},${fr.y(kv('proj_high'))} L${fr.x(end)},${fr.y(kv('proj_low'))} Z`);
     F.path(fr.svg, [{ x: start, y: now }, { x: end, y: kv('target') }], fr.x, fr.y, 'var(--cds-chart-status-critical)', 2, '6 4');
@@ -1457,7 +1450,7 @@ dash.calc('sleep_stats', {
     const ids = ['ch-rec', 'ch-ldp', 'ch-bed'];
     if (st !== 'ok') { ids.forEach(i => F.fail(document.getElementById(i), st)); return; }
     const W = F.rows('whoop').slice().sort((a, b) => a.date.localeCompare(b.date));
-    const show = new Set(W.filter((_, i) => i % 3 === 0).map(d => d.date));
+    const show = new Set(W.filter((_, i) => (W.length - 1 - i) % Math.max(1, Math.ceil(W.length * 60 / (document.getElementById('ch-rec').clientWidth || 320))) === 0).map(d => d.date));
     const lab = d => show.has(d) ? F.fmtDay(F.parseDay(d)) : '';
     const band = v => v >= 67 ? 'var(--color-ok)' : (v >= 34 ? 'var(--color-warn)' : 'var(--color-bad)');
     const r = F.bars(document.getElementById('ch-rec'), W, {
@@ -1519,7 +1512,7 @@ dash.calc('sleep_stats', {
 dash.calc('week_stats', {
   inputs: ['week'],
   title: 'Plan against actual summary',
-  description: 'Counts of rest days kept, rides longer than planned and rides with a 500 W+ kick over the days already ridden, plus TSS for the two weeks.',
+  description: 'Counts of rest days kept, rides longer than planned and rides with a 500 W+ kick over the days already ridden, plus TSS for last week and this week so far.',
   fn: (week) => {
     const past = week.filter(r => r.status !== 'upcoming');
     const rests = past.filter(r => r.type === 'rest');
@@ -1528,7 +1521,9 @@ dash.calc('week_stats', {
     const over = rides.filter(r => Number(r.actual_h) > Number(r.planned_h_max) + 0.1).length;
     const kicks = rides.filter(r => r.max_w !== null && Number(r.max_w) >= 500).length;
     const sum = a => a.reduce((s, r) => s + (Number(r.tss) || 0), 0);
-    const w1 = past.filter(r => r.date < '2026-10-26'), w2 = past.filter(r => r.date >= '2026-10-26' && r.date <= '2026-11-01');
+    const lastD = past.map(r => r.date).sort().pop(), mo = new Date(lastD + 'T00:00:00Z'); mo.setUTCDate(mo.getUTCDate() - (mo.getUTCDay() + 6) % 7);
+    const m1 = mo.toISOString().slice(0, 10), pm = new Date(mo); pm.setUTCDate(pm.getUTCDate() - 7); const m0 = pm.toISOString().slice(0, 10);
+    const w1 = past.filter(r => r.date >= m0 && r.date < m1), w2 = past.filter(r => r.date >= m1);
     return [
       { metric: 'rest_kept', value: kept + ' of ' + rests.length },
       { metric: 'over_len', value: over + ' of ' + rides.length },
@@ -1575,7 +1570,7 @@ dash.calc('ss_stats', {
     if (st !== 'ok') { F.fail(el, st); document.querySelector('#wk-t tbody').replaceChildren(); return; }
     const W = F.rows('week').slice().sort((a, b) => a.date.localeCompare(b.date));
     const ymax = d3.max(W, d => Number(d.planned_h_max) || 0);
-    const step = Math.max(1, Math.ceil(W.length * 38 / (el.clientWidth || 320)));
+    const step = Math.max(1, Math.ceil(W.length * 62 / (el.clientWidth || 320)));
     const show = new Set(W.filter((_, i) => (W.length - 1 - i) % step === 0).map(d => d.date));
     const r = F.bars(el, W, {
       key: 'date', val: 'actual_h', fmt: d3.format('d'), h: 200, yMax: ymax, colorFn: d => stCol(d.status),
@@ -1588,7 +1583,7 @@ dash.calc('ss_stats', {
       .attr('y1', d => r.y(Number(d.planned_h_max))).attr('y2', d => r.y(Number(d.planned_h_max)))
       .attr('stroke', 'var(--color-fg)').attr('stroke-width', 2).attr('stroke-dasharray', '4 3');
     const Wt = W.filter(d => d.status === 'upcoming').concat(W.filter(d => d.status !== 'upcoming').reverse());
-    F.table(document.getElementById('wk-t'), Wt, [
+    F.table(document.getElementById('wk-t'), Wt.map(d => Object.assign({}, d, { plan: d.short || String(d.plan).split('. ')[0] })), [
       { f: 'date', fmt: v => F.fmtDay(F.parseDay(v)) }, { f: 'plan', cls: 'wrap' }, { f: 'actual' }, { f: 'max_w', cls: 'n', fmt: f0 }, { f: 'tss', cls: 'n', fmt: f0 },
       { f: 'status', chip: v => v === 'on plan' ? 'm' : (v === 'upcoming' ? 'l' : 'e') }, { f: 'flags', cls: 'wrap' }], 'date');
   };
@@ -1611,7 +1606,7 @@ dash.calc('ss_stats', {
       { f: 'date', fmt: v => F.fmtDay(F.parseDay(v)) }, { f: 'session', cls: 'wrap' }, { f: 'effort', cls: 'n' }, { f: 'minutes', cls: 'n', fmt: f1 }, { f: 'avg_w', cls: 'n', fmt: f1 }, { f: 'avg_hr', cls: 'n', fmt: f1 }, { f: 'max_hr', cls: 'n', fmt: f0 }, { f: 'terrain' }], 'key');
   };
   dash.onData(() => {
-    F.legendColors([['lg-w1', 'var(--color-ok)'], ['lg-w2', 'var(--color-warn)'], ['lg-w3', 'var(--color-bad)'], ['lg-w4', 'var(--color-fg)', 'dash'], ['lg-s1', F.C[2]], ['lg-s2', F.C[0]], ['lg-s3', F.C[1]], ['lg-s4', 'var(--cds-chart-reference)'], ['lg-s7', F.C[2]], ['lg-s8', F.C[0]], ['lg-s9', F.C[1]]]);
+    F.legendColors([['lg-w1', 'var(--color-ok)'], ['lg-w2', 'var(--color-warn)'], ['lg-w3', 'var(--color-bad)'], ['lg-w4', 'var(--color-fg)', 'dash'], ['lg-s1', F.C[2]], ['lg-s2', F.C[0]], ['lg-s3', F.C[1]], ['lg-s4', 'var(--cds-chart-reference)'], ['lg-s7', F.C[2]], ['lg-s8', F.C[0]], ['lg-s9', F.C[1]], ['lg-s10', F.C[3]]]);
     fillCalc('week_stats'); fillCalc('ss_stats'); drawWeek(); drawSweet();
   });
 })();
@@ -1758,7 +1753,7 @@ dash.calc('indoor_stats', {
     const Wk = F.rows('load_weekly').slice().sort((a, b) => a.week_start.localeCompare(b.week_start));
     const col = d => d.partial ? 'var(--cds-chart-reference)' : (+d.ramp > 7 ? 'var(--cds-chart-status-critical)' : (+d.ramp > 5 ? 'var(--color-warn)' : F.C[0]));
     F.bars(document.getElementById('ch-st'), Wk, {
-      key: 'week_start', val: 'tss', fmt: d3.format('d'), h: 220, colorFn: col, labelEvery: 2, tickFmt: d => F.fmtDay(F.parseDay(d)),
+      key: 'week_start', val: 'tss', fmt: d3.format('d'), h: 220, colorFn: col, labelEvery: Math.max(1, Math.ceil(Wk.length * 52 / (document.getElementById('ch-st').clientWidth || 320))), tickFmt: d => F.fmtDay(F.parseDay(d)),
       tipFn: d => ['Week of ' + F.fmtDayY(F.parseDay(d.week_start)) + (d.partial ? ' (partial)' : ''), f0(+d.tss) + ' TSS · ramp ' + d3.format('+.1f')(+d.ramp), 'Fitness ' + f0(+d.ctl_end) + ' · fatigue ' + f0(+d.atl_end) + ' · form ' + f0(+d.tsb_end), 'Monotony ' + (d.monotony === null ? '–' : f2(+d.monotony))]
     });
     F.table(document.getElementById('st-t'), Wk.slice().reverse(), [{ f: 'week_start', fmt: v => F.fmtDay(F.parseDay(v)) }, { f: 'tss', cls: 'n', fmt: f0 }, { f: 'ramp', cls: 'n', fmt: d3.format('+.1f') }, { f: 'ctl_end', cls: 'n', fmt: f0 }, { f: 'atl_end', cls: 'n', fmt: f0 }, { f: 'tsb_end', cls: 'n', fmt: f0 }, { f: 'monotony', cls: 'n', fmt: f2 }, { f: 'strain', cls: 'n', fmt: f0 }, { f: 'flag', cls: 'wrap' }], 'week_start');
@@ -1823,7 +1818,7 @@ dash.calc('indoor_stats', {
     const st = F.status('whoop'); if (st !== 'ok') { fail(['ch-rd'], st); return; }
     const W = F.rows('whoop').slice().sort((a, b) => a.date.localeCompare(b.date));
     const xs = W.map(d => F.parseDay(d.date));
-    const months = d3.utcWeeks(d3.utcDay.offset(xs[0], -1), d3.utcDay.offset(xs[xs.length - 1], 1)).filter((_, i) => i % 1 === 0);
+    const months = d3.utcWeeks(d3.utcDay.offset(xs[0], -1), d3.utcDay.offset(xs[xs.length - 1], 1)).filter((_, i, a) => (a.length - 1 - i) % Math.max(1, Math.ceil(a.length * 60 / (document.getElementById('ch-rd').clientWidth || 320))) === 0);
     const fr = F.timeFrame(document.getElementById('ch-rd'), { h: 230, xDomain: [xs[0], xs[xs.length - 1]], yDomain: [40, 120], yTicks: [40, 60, 80, 100, 120], yFmt: d3.format('d'), xTicks: months, xFmt: F.fmtDay, padR: 40 });
     const yr = d3.scaleLinear([40, 70], fr.y.range());
     const ra = fr.svg.append('g').attr('transform', `translate(${fr.W - 40},0)`).call(d3.axisRight(yr).tickValues([40, 50, 60, 70]).tickSize(0).tickPadding(6)); sty(ra); ra.select('.domain').remove();

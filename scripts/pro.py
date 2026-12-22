@@ -250,7 +250,7 @@ def build(rides_m, whoop, static_curve, ftp, kg, asof, week_rows):
     rating = 'Superior' if ftp_wkg >= 5.05 else 'Excellent' if ftp_wkg >= 3.93 else 'Good' if ftp_wkg >= 2.79 else 'Fair' if ftp_wkg >= 2.23 else 'Untrained'
     prof = [dict(label='5 s', w=bestw(5), wkg=bestw(5) / kg), dict(label='1 min', w=bestw(60), wkg=bestw(60) / kg),
             dict(label='5 min', w=bestw(300), wkg=bestw(300) / kg),
-            dict(label='FTP', w=ftp, wkg=ftp_wkg, note=f'{rating} (Garmin scale)' + (f' · Excellent from {round(3.93*kg)} W' if ftp_wkg < 3.93 else '') + ' · goal 4.3')]
+            dict(label='FTP', w=ftp, wkg=ftp_wkg, note='goal 4.3')]
     prof = [p for p in prof if p['w']]
 
     # ---- assemble
