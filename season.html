@@ -33,7 +33,7 @@
   +['5','60','300','1200','3600'].map((d,i)=>tile(['Best 5 s','Best 1 min','Best 5 min','Best 20 min','Best 60 min'][i],'rc-'+d,'good')).join('')+'</div>'
   +'<div class="card"><h3>Best efforts, outdoor and indoor</h3><p class="note">Kept apart because two power sources do not read the same. W/kg uses your logged weight on that day, or your first logged weight for older rides. Power is averaged over the full time, stops included.</p><div class="tbl scroll"><table id="rec-t"><thead><tr><th>Duration</th><th class="n">Outdoor best</th><th class="n">2nd</th><th class="n">3rd</th><th class="n">Indoor best</th></tr></thead><tbody></tbody></table></div></div>'
   +'<div class="card"><h3>Records as you set them</h3><p class="note">Each time a ride beat your old best. These rides also carry a gold badge on the calendar. The first five rides outdoors and indoors set the starting level and are not counted.</p><div class="tbl scroll"><table id="rec-l"><thead><tr><th>Date</th><th>Duration</th><th class="n">New best</th><th class="n">Old best</th><th class="n">Gain</th><th>Where</th></tr></thead><tbody></tbody></table></div></div></section>');
- const G=document.getElementById('goal'),P=document.getElementById('intensity')||document.getElementById('power');
+ const G=document.getElementById('goal'),P=document.getElementById('pro')||document.getElementById('pdcurve');
  if(G)G.before(season);if(P)P.before(rec);
  const nav=document.querySelector('.fd .jump');if(nav){nav.prepend(mk('<a href="#records">Records</a>'));nav.prepend(mk('<a href="#season">Season plan</a>'));}
  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

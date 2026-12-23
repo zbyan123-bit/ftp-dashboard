@@ -1,0 +1,66 @@
+<style>
+#ridenotes{--n-ink:var(--ink,var(--color-fg));--n-mut:var(--ink-2,var(--color-fg-muted));--n-line:var(--line,var(--color-border-line));--n-pan:var(--panel,var(--color-panel));padding:0!important;gap:0!important;overflow:hidden;color:var(--n-ink);display:block}
+#ridenotes .rn-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;padding:9px 14px;background:color-mix(in srgb,var(--n-ink) 10%,var(--n-pan));font-size:13px}
+#ridenotes .rn-h b{font-size:15px}
+#ridenotes .rn-b{padding:12px 14px;display:grid;gap:12px}
+#ridenotes label,#ridenotes .rn-l{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+#ridenotes select,#ridenotes input,#ridenotes textarea{box-sizing:border-box;width:100%;font:inherit;font-size:16px;color:var(--n-ink);background:var(--n-pan);border:1px solid color-mix(in srgb,var(--n-ink) 40%,var(--n-pan));border-radius:6px;padding:8px 10px}
+#ridenotes textarea{min-height:64px;resize:vertical}
+#ridenotes .rn-r{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+#ridenotes .rn-r button{font:inherit;font-size:16px;font-weight:700;height:44px;padding:0;border:1px solid color-mix(in srgb,var(--n-ink) 40%,var(--n-pan));border-radius:6px;background:var(--n-pan);color:var(--n-ink);cursor:pointer}
+#ridenotes .rn-r button[aria-pressed=true]{background:#1b222c;color:#fff;border-color:#1b222c;box-shadow:0 0 0 2px #ef6420}
+#ridenotes .rn-k{display:flex;justify-content:space-between;font-size:12px;color:var(--n-mut);margin-top:4px}
+#ridenotes .rn-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
+#ridenotes .rn-s{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+#ridenotes .rn-s button{font:inherit;font-size:15px;font-weight:700;height:44px;padding:0 20px;border:0;border-radius:6px;background:#1b222c;color:#fff;cursor:pointer}
+#ridenotes .rn-s button:disabled{opacity:.5;cursor:default}
+#ridenotes .rn-t{overflow-x:auto;border-top:1px solid var(--n-line);padding:4px 14px 12px}
+#ridenotes table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+#ridenotes th{text-align:left;font-size:12px;padding:8px 10px 6px 0;color:var(--n-mut)}#ridenotes td{padding:7px 10px 7px 0;border-top:1px solid var(--n-line);vertical-align:top}
+#ridenotes td:nth-child(1){white-space:nowrap}#ridenotes td:nth-child(5){min-width:170px;overflow-wrap:anywhere}#ridenotes .rn-w{color:#b3261e;font-weight:700;display:block}
+@media (max-width:640px){#ridenotes .rn-2{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-color-scheme:dark){#ridenotes .rn-w{color:#ff8a80}}
+</style>
+<script>
+(function(){
+ const host=document.getElementById('go-box');if(!host||!window.dash)return;
+ const box=document.createElement('div');box.id='ridenotes';box.className='today';
+ box.innerHTML='<div class="rn-h"><b>Ride notes</b><span>Only you can see these. I read them at your next check.</span></div><div class="rn-b">'
+  +'<div><label for="rn-ride">Ride</label><select id="rn-ride"></select></div>'
+  +'<div><div class="rn-l" id="rn-rl">How hard did it feel?</div><div class="rn-r" role="group" aria-labelledby="rn-rl">'+Array.from({length:10},(_,i)=>'<button type="button" aria-pressed="false">'+(i+1)+'</button>').join('')+'</div><div class="rn-k"><span>1 very easy</span><span>5 steady</span><span>10 all out</span></div></div>'
+  +'<div class="rn-2"><div><label for="rn-carb">Carbs eaten, grams</label><input id="rn-carb" type="number" inputmode="numeric" min="0" max="900" placeholder="Optional"></div><div><label for="rn-text">Comment</label><textarea id="rn-text" maxlength="600" placeholder="Legs, sleep, heat, anything unusual"></textarea></div></div>'
+  +'<div class="rn-s"><button type="button" id="rn-save" disabled>Save note</button><span id="rn-msg" role="status"></span></div></div>'
+  +'<div class="rn-t" id="rn-list" hidden><table data-source="ride_notes week"><thead><tr><th>Ride</th><th>Felt</th><th>TSS</th><th>Carbs</th><th>Comment</th></tr></thead><tbody></tbody></table></div>';
+ host.after(box);
+ const $=i=>document.getElementById(i),B=[...box.querySelectorAll('.rn-r button')],sel=$('rn-ride');let rpe=null,key='',dirty=false,shown='';
+ const rows=id=>{const r=dash.data(id);return r&&r.status==='ok'&&Array.isArray(r.data)?r.data:[];};
+ const fd=s=>new Date(s+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+ const rides=()=>rows('week').filter(r=>+r.actual_h>0).sort((a,b)=>b.date.localeCompare(a.date)),notes=()=>rows('ride_notes');
+ const paint=()=>{B.forEach((b,i)=>b.setAttribute('aria-pressed',String(rpe===i+1)));$('rn-save').disabled=!rpe||!sel.value;};
+ const fill=()=>{const n=notes().find(x=>x.id===sel.value);rpe=n?+n.rpe||null:null;$('rn-carb').value=n&&n.carbs_g!=null?n.carbs_g:'';$('rn-text').value=n&&n.comment||'';dirty=false;shown=sel.value+(n?n.saved_at:'');paint();};
+ B.forEach((b,i)=>b.addEventListener('click',()=>{rpe=i+1;dirty=true;$('rn-msg').textContent='';paint();}));
+ ['rn-carb','rn-text'].forEach(i=>$(i).addEventListener('input',()=>{dirty=true;$('rn-msg').textContent='';}));
+ sel.addEventListener('change',()=>{$('rn-msg').textContent='';fill();});
+ $('rn-save').addEventListener('click',async()=>{
+  const c=$('rn-carb').value.trim(),v=c===''?null:Number(c),m=$('rn-msg');
+  if(v!==null&&!(v>=0&&v<=900)){m.textContent='Carbs should be between 0 and 900 g.';return;}
+  $('rn-save').disabled=true;m.textContent='Saving…';
+  try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+   await db.doc('data/users/'+(await user.id())+'/rides/notes/'+sel.value).set({rpe,carbs_g:v,comment:$('rn-text').value.trim(),saved_at:new Date().toISOString()});dirty=false;m.textContent='Saved.';
+  }catch(e){m.textContent='That wasn’t saved. Try again.';}
+  paint();});
+ function run(){
+  const R=rides().slice(0,21),k=R.map(r=>r.date).join();
+  if(k&&k!==key){const old=sel.value,first=!key;key=k;sel.replaceChildren(...R.map(r=>{const o=document.createElement('option');o.value=r.date;o.textContent=fd(r.date)+' · '+(r.short||'Ride').replace(/\.$/,'')+(r.tss?' · '+r.tss+' TSS':'');return o;}));
+   if(!first&&dirty&&R.some(r=>r.date===old))sel.value=old;}
+  const n=notes().find(x=>x.id===sel.value),now=sel.value+(n?n.saved_at:'');if(!dirty&&now!==shown)fill();
+  const by=Object.fromEntries(rides().map(r=>[r.date,r])),N=notes().slice().sort((a,b)=>b.id.localeCompare(a.id)).slice(0,14);
+  $('rn-list').hidden=!N.length;
+  box.querySelector('tbody').replaceChildren(...N.map(x=>{const r=by[x.id]||{},tr=document.createElement('tr'),td=t=>{const e=document.createElement('td');e.textContent=t;tr.append(e);return e;};
+   td(/^\d{4}-\d\d-\d\d$/.test(x.id)?fd(x.id):x.id);const f=td((x.rpe||'–')+' / 10'),easy=!/sweet spot|threshold|vo2|over-under|test/i.test(r.short||r.plan||'');
+   if(easy&&+x.rpe>=7){const w=document.createElement('span');w.className='rn-w';w.textContent='Hard for an easy day';f.append(w);}
+   td(r.tss||'–');td(x.carbs_g!=null?x.carbs_g+' g'+(+r.actual_h?' ('+Math.round(x.carbs_g/r.actual_h)+' g/h)':''):'–');td(x.comment||'–');return tr;}));
+ }
+ dash.onData(run);
+})();
+</script>

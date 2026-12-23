@@ -4,6 +4,7 @@
 .ab .nm{display:flex;align-items:center;font-weight:700;font-size:15px;white-space:nowrap}
 .ab .ts{display:flex;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}.ab .ts::-webkit-scrollbar{display:none}
 .ab button{flex:0 0 auto;font:inherit;font-size:14px;font-weight:600;color:#c3cad4;background:transparent;border:0;border-bottom:3px solid transparent;border-top:3px solid transparent;padding:0 13px;cursor:pointer}
+.ab .lk{align-self:center;flex:0 0 auto;color:#fff!important;font-size:13px;font-weight:600;text-decoration:none;border:1px solid rgba(255,255,255,.45);border-radius:6px;padding:7px 10px;margin:0 8px 0 0}.ab .lk:hover{background:rgba(255,255,255,.14)}
 .ab button:hover{color:#fff}.ab button[aria-selected=true]{color:#fff;border-bottom-color:#ef6420}
 .ab button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 @media (max-width:640px){.ab .in{width:100%;gap:0}.ab .nm{display:none}.ab button{min-height:48px;padding:0 14px}}
@@ -42,7 +43,7 @@ dialog.rd::backdrop{background:rgba(10,14,20,.55)}
 </style>
 <script>
 (function(){
- const TABS=[['Home',['today-box','go-box','week-box','month-box','board','takeaways-sec','_today','_head']],['Fitness',['form','load','fitnote','stress','ytd','trends']],['Workouts',['quality','weekplan','sweetspot','intervals','indoor']],
+ const TABS=[['Home',['today-box','go-box','ridenotes','week-box','month-box','board','takeaways-sec','_today','_head']],['Fitness',['form','load','fitnote','stress','ytd','trends']],['Workouts',['quality','weekplan','sweetspot','intervals','indoor']],
   ['Power',['records','pro','power','pdcurve','zones','zonetime','weekzones','intensity','efficiency','durability']],['Climbing',['climbs']],['Recovery',['recovery','hrzones']],['Goal',['kpi-top','season','goal','coach','data']]];
  let cur='Home',bar=null;const seen={};
  const $=i=>document.getElementById(i);
@@ -61,7 +62,7 @@ dialog.rd::backdrop{background:rgba(10,14,20,.55)}
  function init(){
   const fd=document.querySelector('.fd');if(!fd||bar)return;
   bar=document.createElement('nav');bar.className='ab';bar.setAttribute('aria-label','Pages');
-  bar.innerHTML='<div class="in"><div class="nm">FTP Dashboard</div><div class="ts" role="tablist">'+TABS.map(t=>'<button type="button" role="tab">'+t[0]+'</button>').join('')+'</div></div>';
+  bar.innerHTML='<div class="in"><div class="nm">FTP Dashboard</div><div class="ts" role="tablist">'+TABS.map(t=>'<button type="button" role="tab">'+t[0]+'</button>').join('')+'</div>'+(location.hostname.endsWith('github.io')||!document.getElementById('ridenotes')?'<a class="lk" href="https://claude.ai/artifact/XGAw1RAm8FtV3hmRTzFhkn" target="_blank" rel="noopener">Ride notes ↗</a>':'<a class="lk" href="https://zbyan123-bit.github.io/ftp-dashboard/" target="_blank" rel="noopener">Daily page ↗</a>')+'</div>';
   const hero=document.querySelector('.hero');(hero||fd).before(bar);
   const h=document.createElement('h1');h.id='pg';h.className='pg off';fd.prepend(h);
   const nav=fd.querySelector('.jump');if(nav)h.after(nav);

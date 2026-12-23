@@ -903,96 +903,17 @@ def form_section():
             '<h2 id="fm-h">Form (TSB) in zones, and where the plan takes it</h2></div>'
             f'<div class="card"><h3>Fitness, fatigue and form: last 8 weeks and the plan ahead</h3>{leg}{chart}<p class="zsum">{summ}</p>{tbl}<p class="zsum fine">{note}</p></div></section>')
 
-def weekzones_section():
-    wk = {}
-    for v in _rm.values():
-        if 'zones' not in v or len(v['zones']) != 7: continue
-        d = D(v['date']); mon = (d - dt.timedelta(d.weekday())).isoformat()
-        z = wk.setdefault(mon, [0] * 7)
-        for i in range(7): z[i] += v['zones'][i]
-    mons = sorted(wk)[-12:]
-    if len(mons) < 2: return ''
-    W, Hh, l_, r_, t_, b_ = 640, 260, 36, 8, 22, 30
-    mx = max(sum(wk[m]) for m in mons) / 3600
-    top = (int(mx / 2) + 1) * 2
-    bw = (W - l_ - r_) / len(mons)
-    sy = lambda h: t_ + (1 - h / top) * (Hh - t_ - b_)
-    o = [f'<svg viewBox="0 0 {W} {Hh}" width="100%" role="img" aria-label="Hours in each power zone by week" class="psvg">']
-    for h in range(0, top + 1, 2):
-        o.append(f'<line x1="{l_}" x2="{W - r_}" y1="{sy(h):.1f}" y2="{sy(h):.1f}" class="g"/><text x="{l_ - 6}" y="{sy(h) + 4:.1f}" text-anchor="end" class="ax">{h}</text>')
-    for k, m in enumerate(mons):
-        x = l_ + k * bw + bw * .15; w_ = bw * .7; acc = 0
-        for i in range(7):
-            hh = wk[m][i] / 3600
-            if hh <= 0: continue
-            y1, y0 = sy(acc + hh), sy(acc)
-            o.append(f'<rect x="{x:.1f}" y="{y1:.1f}" width="{w_:.1f}" height="{y0 - y1:.1f}" fill="{ZCOL[i]}"><title>Week of {fday(m)} · Z{i + 1}: {hh:.1f} h</title></rect>')
-            acc += hh
-        o.append(f'<text x="{x + w_ / 2:.1f}" y="{sy(acc) - 5:.1f}" text-anchor="middle" class="ax">{acc:.1f}</text>')
-        o.append(f'<text x="{x + w_ / 2:.1f}" y="{Hh - 10}" text-anchor="middle" class="ax">{D(m).day} {D(m):%b}</text>')
-    o.append('</svg>')
-    leg = ''.join(f'<span><i style="background:{ZCOL[i]}"></i>Z{i + 1}</span>' for i in range(7))
-    # last full-ish weeks: easy / tempo / hard share
-    tail = []
-    for m in mons[-4:]:
-        z = wk[m]; t = sum(z) or 1
-        tail.append(f'<tr><td>{fday(m)}</td><td class="n">{t / 3600:.1f} h</td><td class="n">{(z[0] + z[1]) / t * 100:.0f}%</td><td class="n">{z[2] / t * 100:.0f}%</td><td class="n">{sum(z[3:]) / t * 100:.0f}%</td></tr>')
-    tt = ('<div class="tbl"><table class="pt"><thead><tr><th>Week of</th><th class="n">Hours</th><th class="n">Z1–Z2</th><th class="n">Z3 (grey)</th><th class="n">Z4+</th></tr></thead><tbody>'
-          + ''.join(tail) + '</tbody></table></div>')
-    return ('<section id="weekzones" aria-labelledby="wz-h"><div class="sec-head"><span class="eyebrow">Weekly time in zones</span>'
-            '<h2 id="wz-h">Hours in each power zone, week by week</h2></div>'
-            f'<div class="card"><h3>Moving time by zone, last {len(mons)} weeks</h3><div class="zleg">{leg}</div>{chart_wrap(o)}'
-            f'{tt}<p class="zsum fine">From 1-second power, all rides with a power meter, zones at FTP {FTP} W (rides are re-scored when FTP changes). '
-            'The sync keeps about 13 weeks of rides, so older weeks are not shown. Weeks are Monday to Sunday.</p></div></section>')
-
 def chart_wrap(o):
     return ''.join(o)
 
 def mmss(s):
     return f'{s // 60}:{s % 60:02d}'
 
-def intervals_section():
-    rows = []
-    for rid, v in sorted(_rm.items(), key=lambda kv: kv[1].get('date', ''), reverse=True):
-        iv = v.get('intervals')
-        if not iv: continue
-        laps = [x for x in data['sweet_spot'] if x['date'] == v.get('date') and x['date'] >= '2026-12-21']  # blocks marked with the Garmin lap button
-        if laps:
-            iv = [dict(t='A', start=0, dur=round(x['minutes'] * 60), w=round(x['avg_w']), pct=round(x['avg_w'] / FTP * 100), hr=round(x['avg_hr'])) for x in laps] + [x for x in iv if x['t'] == 'B']
-        A = [x for x in iv if x['t'] == 'A']; B = [x for x in iv if x['t'] == 'B']
-        parts = []
-        if A:
-            parts.append(f'{len(A)} × {mmss(round(sum(x["dur"] for x in A) / len(A)))} at {round(sum(x["w"] for x in A) / len(A))} W ({round(sum(x["pct"] for x in A) / len(A))}% FTP)')
-        if B:
-            parts.append(f'{len(B)} hard effort{"s" if len(B) > 1 else ""}, avg {round(sum(x["w"] for x in B) / len(B))} W')
-        fade = ''
-        if len(A) >= 2:
-            d = (A[-1]['w'] - A[0]['w']) / A[0]['w'] * 100
-            hd = (A[-1]['hr'] - A[0]['hr']) if A[0].get('hr') and A[-1].get('hr') else None
-            fade = f'First to last: {d:+.0f}% power' + (f', {hd:+d} bpm' if hd is not None else '')
-        chips = ''.join(
-            f'<span class="ivc {"a" if x["t"] == "A" else "b"}" title="starts at {mmss(x["start"])} of moving time">{mmss(x["dur"])} · {x["w"]} W'
-            + (f' · {x["hr"]} bpm' if x.get('hr') else '') + '</span>' for x in iv)
-        rows.append(f'<tr><td>{fday(v["date"])}</td><td class="wrap"><b>{_h.escape(v.get("name", ""))}</b>{" · indoor" if v.get("indoor") else ""}'
-                    f'<div class="ivs">{chips}</div></td><td class="wrap">{"; ".join(parts)}<div class="fine">{fade}</div></td></tr>')
-        if len(rows) >= 8: break
-    if rows:
-        body = ('<div class="tbl"><table class="pt"><thead><tr><th>Date</th><th>Ride and efforts found</th><th>Summary</th></tr></thead><tbody>'
-                + ''.join(rows) + '</tbody></table></div>')
-    else:
-        body = '<p class="zsum">No intervals found yet. The sync is re-analysing past rides and they will appear after the next one or two runs (every 30 minutes).</p>'
-    return ('<section id="intervals" aria-labelledby="iv-h"><div class="sec-head"><span class="eyebrow">Interval detection</span>'
-            '<h2 id="iv-h">Hard efforts found inside your recent rides</h2></div>'
-            f'<div class="card"><h3>Efforts in your latest rides</h3>{body}'
-            '<p class="zsum fine">Sweet spot blocks you mark with the Garmin lap button are used as they are (from 21 Dec). The rest is detected from 1-second power. Orange = sustained effort: 30-s power at 82% of FTP or more for 4 min or longer (sweet spot and above). '
-            'Blue = short hard effort: 106% of FTP or more for 1 min or longer. Short coasts under 20 s do not split an interval. Times are moving time. '
-            'Rides with no such effort (steady Z2) are not listed.</p></div></section>')
-
 pro_sec, pro_today = _pro.build(_rm, whoop, static.get('power_curve', []), FTP, KG, asof, week)
 _tp = today_panel()
 if pro_today:
     _tp = _tp[:-len('</div>')] + pro_today + '</div>'
-html = html.replace('__PRO__', pro_sec + zones_section() + weekzones_section() + intervals_section())
+html = html.replace('__PRO__', pro_sec + zones_section())
 html = html.replace('<section id="ytd"', form_section() + '<section id="ytd"', 1)
 html = html.replace('__TODAY__', hero_panel() + '<div class="top">' + _tp + board_panel() + '</div>')
 html = html.rstrip() + '\n' + (ROOT / 'extras.html').read_text(encoding='utf-8') + (ROOT / 'season.html').read_text(encoding='utf-8') + (ROOT / 'skin.html').read_text(encoding='utf-8') + (ROOT / 'app.html').read_text(encoding='utf-8') if '</body>' not in html else html.replace('</body>', (ROOT / 'extras.html').read_text(encoding='utf-8') + (ROOT / 'season.html').read_text(encoding='utf-8') + (ROOT / 'skin.html').read_text(encoding='utf-8') + (ROOT / 'app.html').read_text(encoding='utf-8') + '</body>', 1)
