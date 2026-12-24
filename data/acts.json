@@ -934,5 +934,18 @@
 "np": 157,
 "avg_hr": 132.7,
 "max_hr": 148.0
+},
+{
+"id": 21450357267,
+"date": "2026-12-24",
+"name": "MyWhoosh - The Long View",
+"indoor": true,
+"hours": 1.511,
+"km": 42.05,
+"elev_m": 379,
+"avg_w": 153.3,
+"np": 156,
+"avg_hr": 144.0,
+"max_hr": 156.0
 }
 ]
