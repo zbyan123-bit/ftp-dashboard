@@ -903,13 +903,13 @@
 },
 {
 "date": "2026-12-25",
-"recovery": 26,
-"rhr": 53,
-"hrv": 65.4,
+"recovery": 44,
+"rhr": 52,
+"hrv": 68.7,
 "bedtime": "01:01",
 "bed_h": 1.02,
-"asleep_h": 4.2,
-"sleep_perf": 52,
-"consistency": 58
+"asleep_h": 8.48,
+"sleep_perf": 93,
+"consistency": 88
 }
 ]
