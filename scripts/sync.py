@@ -196,17 +196,23 @@ def whoop_sync(tok, changed):
         st = dt.datetime.fromisoformat(s['start'].replace('Z', '+00:00')).astimezone(tz)
         en = dt.datetime.fromisoformat(s['end'].replace('Z', '+00:00')).astimezone(tz)
         d = en.date().isoformat()
-        if d in have:
-            continue
         ss = (s.get('score') or {})
         stg = ss.get('stage_summary') or {}
         bh = st.hour + st.minute / 60
         bh = bh - 24 if bh > 12 else bh
-        rows.append(dict(date=d, recovery=round(sc['recovery_score']), rhr=round(sc['resting_heart_rate']),
+        row = dict(date=d, recovery=round(sc['recovery_score']), rhr=round(sc['resting_heart_rate']),
                          hrv=round(sc['hrv_rmssd_milli'], 1), bedtime=st.strftime('%H:%M'), bed_h=round(bh, 2),
                          asleep_h=round((stg.get('total_in_bed_time_milli', 0) - stg.get('total_awake_time_milli', 0)) / 3.6e6, 2),
                          sleep_perf=round(ss.get('sleep_performance_percentage') or 0),
-                         consistency=round(ss.get('sleep_consistency_percentage') or 0)))
+                         consistency=round(ss.get('sleep_consistency_percentage') or 0))
+        if d in have:  # WHOOP re-scores a morning when more sleep is added: keep the fuller night
+            old = next(x for x in rows if x['date'] == d)
+            upd = {k: v for k, v in row.items() if k != 'load_day_before'}
+            if row['asleep_h'] >= old.get('asleep_h', 0) and any(old.get(k) != v for k, v in upd.items()):
+                old.update(upd)
+                new += 1
+            continue
+        rows.append(row)
         have.add(d)
         new += 1
     if new:
