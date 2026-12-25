@@ -719,7 +719,7 @@ def ride_sum(d):
 
 for r in week:
     r['ride_sum'] = ''
-    r['q'] = json.dumps(q_done(r['date']) if (r.get('actual_h') or 0) > 0 else [0, 0, 0]); r['qp'] = json.dumps(q_plan(r))
+    r['q'] = json.dumps(q_done(r['date']) if (r.get('actual_h') or 0) > 0 else [0, 0, 0]); r['qp'] = json.dumps(r.pop('qp_fix', None) or q_plan(r))
     _qd, _qp = sum(json.loads(r['q'])), sum(json.loads(r['qp']))
     if (r.get('actual_h') or 0) > 0 and r['date'] > '2026-12-07' and _qp and _qd < .7 * _qp:  # hard session cut short
         r['status'] = 'off plan'
