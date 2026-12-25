@@ -486,5 +486,19 @@
   "max_w": 493,
   "km": 42.05,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-25",
+  "strava_id": 21460673116,
+  "name": "Afternoon Activity",
+  "indoor": true,
+  "moving_h": 0.714,
+  "np": 225,
+  "avg_w": 191.6,
+  "avg_hr": 156.3,
+  "max_hr": 190.0,
+  "max_w": 335,
+  "km": 22.45,
+  "np_source": "strava weighted average"
  }
 ]

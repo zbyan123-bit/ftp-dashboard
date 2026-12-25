@@ -947,5 +947,18 @@
 "np": 156,
 "avg_hr": 144.0,
 "max_hr": 156.0
+},
+{
+"id": 21460673116,
+"date": "2026-12-25",
+"name": "Afternoon Activity",
+"indoor": true,
+"hours": 0.714,
+"km": 22.45,
+"elev_m": 99,
+"avg_w": 191.6,
+"np": 225,
+"avg_hr": 156.3,
+"max_hr": 190.0
 }
 ]
