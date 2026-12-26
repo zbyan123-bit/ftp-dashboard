@@ -960,5 +960,18 @@
 "np": 225,
 "avg_hr": 156.3,
 "max_hr": 190.0
+},
+{
+"id": 21468849052,
+"date": "2026-12-26",
+"name": "MyWhoosh - 90 Minute Endurance",
+"indoor": true,
+"hours": 1.502,
+"km": 46.05,
+"elev_m": 125,
+"avg_w": 157.4,
+"np": 160,
+"avg_hr": 138.7,
+"max_hr": 150.0
 }
 ]
