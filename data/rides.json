@@ -514,5 +514,19 @@
   "max_w": 244,
   "km": 46.05,
   "np_source": "strava weighted average"
+ },
+ {
+  "date": "2026-12-27",
+  "strava_id": 21480890168,
+  "name": "Morning Ride",
+  "indoor": false,
+  "moving_h": 3.705,
+  "np": 180,
+  "avg_w": 156.4,
+  "avg_hr": 144.0,
+  "max_hr": 183.0,
+  "max_w": 948,
+  "km": 92.61,
+  "np_source": "strava weighted average"
  }
 ]

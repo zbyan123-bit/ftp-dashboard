@@ -973,5 +973,18 @@
 "np": 160,
 "avg_hr": 138.7,
 "max_hr": 150.0
+},
+{
+"id": 21480890168,
+"date": "2026-12-27",
+"name": "Morning Ride",
+"indoor": false,
+"hours": 3.705,
+"km": 92.61,
+"elev_m": 1004,
+"avg_w": 156.4,
+"np": 180,
+"avg_hr": 144.0,
+"max_hr": 183.0
 }
 ]
