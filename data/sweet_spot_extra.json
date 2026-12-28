@@ -154,5 +154,17 @@
   "max_hr": 168,
   "terrain": "Flat",
   "in_band": true
+ },
+ {
+  "key": "2026-12-28 #1",
+  "date": "2026-12-28",
+  "session": "Planned session, outdoor",
+  "effort": 1,
+  "minutes": 36.1,
+  "avg_w": 253.6,
+  "avg_hr": 165.5,
+  "max_hr": 173.0,
+  "terrain": "Climb",
+  "in_band": true
  }
 ]
