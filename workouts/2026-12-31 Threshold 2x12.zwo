@@ -1,0 +1,21 @@
+<workout_file>
+  <author>Coach</author>
+  <name>Threshold 2x12 (31 Dec)</name>
+  <description>Threshold 2 x 12 min at 265 and 270 W, then easy. FTP 275.</description>
+  <sportType>bike</sportType>
+  <tags/>
+  <workout>
+    <Warmup Duration="600" PowerLow="0.455" PowerHigh="0.636"/>
+    <SteadyState Duration="240" Power="0.727" Cadence="90"/>
+    <SteadyState Duration="60" Power="0.909" Cadence="90"/>
+    <SteadyState Duration="60" Power="0.545" Cadence="90"/>
+    <SteadyState Duration="60" Power="0.964" Cadence="90"/>
+    <SteadyState Duration="180" Power="0.545" Cadence="90"/>
+    <SteadyState Duration="720" Power="0.964" Cadence="90"/>
+    <SteadyState Duration="300" Power="0.509" Cadence="90"/>
+    <SteadyState Duration="720" Power="0.982" Cadence="90"/>
+    <SteadyState Duration="300" Power="0.509" Cadence="90"/>
+    <SteadyState Duration="1800" Power="0.545"/>
+    <Cooldown Duration="360" PowerLow="0.509" PowerHigh="0.400"/>
+  </workout>
+</workout_file>
