@@ -999,5 +999,18 @@
 "np": 182,
 "avg_hr": 143.2,
 "max_hr": 173.0
+},
+{
+"id": 21530483816,
+"date": "2026-12-31",
+"name": "MyWhoosh - Threshold 2x12",
+"indoor": true,
+"hours": 1.434,
+"km": 45.36,
+"elev_m": 146,
+"avg_w": 171.6,
+"np": 193,
+"avg_hr": 153.5,
+"max_hr": 191.0
 }
 ]
